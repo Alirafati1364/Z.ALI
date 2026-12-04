@@ -32,7 +32,7 @@
 
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   میز کار علی رأفتی — طراحی بازطراحی‌شده (نسخهٔ مدرن شیشه‌ای)
+   میز کار علی رأفتی — طراحی شیشه‌ای سرمه‌ای (همان طراحی اصلی فایل)
    فایل کاملاً مستقل است: هیچ فونت، اسکریپت یا تصویری از بیرون لازم ندارد
    ═══════════════════════════════════════════════════════════════ */
 :root {
@@ -240,21 +240,22 @@ body::before {
    ظاهر شیشه‌ای می‌ماند ولی بلور پیوستهٔ روی GPU دیگر لگ نمی‌سازد */
 @media (max-width: 699px) {
   .bar.stuck { -webkit-backdrop-filter: blur(9px) saturate(1.25); backdrop-filter: blur(9px) saturate(1.25); }
+  .panel { -webkit-backdrop-filter: blur(9px) saturate(1.25); backdrop-filter: blur(9px) saturate(1.25); }
   .shift-cal, .hero-cal { -webkit-backdrop-filter: blur(8px) saturate(1.25); backdrop-filter: blur(8px) saturate(1.25); }
 }
 /* لمس سریع‌تر: تأخیر دابل‌تپِ مرورگر روی کاشی‌ها و دکمه‌ها حذف می‌شود */
 .tile a, .chip, .t-btn, button, .hero-cal, .up-btn { touch-action: manipulation; }
 .bar-in {
   max-width: 980px; margin: 0 auto;
-  padding: 8px;
-  border-radius: 22px;
+  padding: 9px;
+  border-radius: 20px;
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-lift);
   /* بلورِ داخلِ این کادر حذف شد: وقتی نوار چسبان می‌شود، پدرش (.bar.stuck) همین کار را می‌کند —
      دو لایهٔ بلور روی هم فقط GPU هدر می‌داد و لگ اسکرول می‌ساخت؛ ظاهر تفاوت محسوسی ندارد */
 }
-.search-row { display: flex; gap: 6px; align-items: stretch; }
+.search-row { display: flex; gap: 5px; align-items: stretch; }
 /* نوار ابزار جمع‌وجور: همهٔ دکمه‌ها داخل یک مستطیل واحد کنار کادر جستجو */
 .tools {
   flex: none; display: flex; align-items: stretch;
@@ -262,7 +263,7 @@ body::before {
   background: var(--field); overflow: hidden;
 }
 .t-btn {
-  width: 34px; display: grid; place-items: center;
+  width: 31px; display: grid; place-items: center;
   border: 0; border-inline-start: 1px solid var(--line);
   background: none; color: var(--ink); cursor: pointer; font: inherit; font-size: 17px; padding: 0;
   transition: background .15s, transform .1s;
@@ -281,7 +282,7 @@ body::before {
   width: 100%;
   height: 42px;
   padding: 0 42px 0 40px;
-  border-radius: 13px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--field);
   color: var(--ink);
@@ -337,12 +338,12 @@ body.searching .status { display: block; }
 @media (max-width: 699px) { .chips { position: static; } .chip .n { display: none; } }
 .chip {
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 4px;
-  border-radius: 12px;
+  padding: 7px 3px;
+  border-radius: 11px;
   border: 1px solid hsl(var(--h) 45% 86%);
   background: hsl(var(--h) 75% 94%);
   color: var(--ink);
-  font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap;
+  font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap;
   cursor: pointer;
   transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
 }
@@ -394,11 +395,12 @@ body.searching .ticker, body.searching .tk-meta { display: none; }
 a.tk {
   min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 7px 7px 6px;
-  border-radius: 16px; border: 1px solid var(--line);
+  border-radius: 14px; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink); text-decoration: none;
   box-shadow: var(--shadow-soft);
   transition: transform .15s, border-color .15s;
 }
+a.tk:active { transform: scale(.95); }
 @media (hover: hover) { a.tk:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ink) 24%, transparent); } }
 /* خانهٔ بدون لینک (مس): چارت «دلار بر تن» رایگان نبود، پس نباید کلیک‌پذیر به نظر برسد */
 a.tk:not([href]) { cursor: default; }
@@ -466,12 +468,12 @@ a.tk:not([href]) { cursor: default; }
 #cats .cat-head .chev { display: none; }
 .badge {
   flex: none;
-  width: 38px; height: 38px;
+  width: 32px; height: 32px;
   display: grid; place-items: center;
-  border-radius: 13px;
+  border-radius: 11px;
   background: linear-gradient(140deg, hsl(var(--h) 85% 92%), hsl(var(--h) 65% 82%));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
-  font-size: 18px; line-height: 1;
+  font-size: 15px; line-height: 1;
 }
 [data-theme="dark"] .badge { background: linear-gradient(140deg, hsl(var(--h) 45% 28%), hsl(var(--h) 50% 16%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
 /* اوقات شرعی: نشان خیلی کوچک — بخش کم‌اهمیت‌تر */
@@ -479,7 +481,7 @@ a.tk:not([href]) { cursor: default; }
 #owq .cat-head { gap: 8px; padding: 8px 4px 4px; }
 .cat-name { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 800; overflow-wrap: break-word; }
 .count {
-  flex: none; padding: 3px 11px;
+  flex: none; padding: 2px 9px;
   border-radius: 999px;
   background: hsl(var(--h) 60% 92%); color: hsl(var(--h) 55% 30%);
   font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
@@ -497,9 +499,9 @@ body.searching .cat.collapsed .inner { visibility: visible; transition: none; }
 body.searching #mcal { display: none; }
 body.searching #favPanel { display: none; }
 
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 @media (min-width: 560px) {
-  .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 10px; }
 }
 
 /* ───────── کاشی لینک ───────── */
@@ -519,8 +521,8 @@ body.searching #favPanel { display: none; }
   flex: 1;
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; gap: 7px;
-  padding: 11px 4px 10px;
-  border-radius: 18px;
+  padding: 11px 5px 10px;
+  border-radius: 16px;
   background: linear-gradient(165deg, hsl(var(--h) 80% 97% / .92), hsl(var(--h) 65% 94% / .85));
   border: 1px solid var(--t-line);
   color: var(--ink);
@@ -529,30 +531,30 @@ body.searching #favPanel { display: none; }
   -webkit-touch-callout: none;   /* پیش‌نمایش لینک در لمس طولانی iOS باز نشود */
   transition: transform .16s, border-color .16s, box-shadow .16s;
 }
-.tile { border-radius: 18px; }
+.tile { border-radius: 16px; }
 [data-theme="dark"] .tile a { background: linear-gradient(165deg, hsl(var(--h) 32% 17% / .95), hsl(var(--h) 28% 13% / .9)); }
 .tile a::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: linear-gradient(160deg, hsl(var(--h) 80% 55% / .10), transparent 48%);
   transition: opacity .2s;
 }
-.tile a:active { transform: scale(.96); }
+.tile a:active { transform: scale(.95); box-shadow: 0 0 0 2px hsl(var(--h) 70% 60% / .35); }
 @media (hover: hover) {
   .tile a:hover { border-color: var(--t-hover); transform: translateY(-2px); box-shadow: 0 10px 20px -12px hsl(var(--h) 70% 50% / .55); }
   .tile a:hover::after { opacity: 1; }
 }
 .mono {
   position: relative; overflow: hidden;
-  width: 34px; height: 34px;
+  width: 30px; height: 30px;
   display: grid; place-items: center;
-  border-radius: 12px;
+  border-radius: 10px;
   background: linear-gradient(140deg, hsl(var(--h) 85% 89%), hsl(var(--h) 65% 78%));
   color: var(--m-ink);
-  font-size: 15.5px; font-weight: 800; line-height: 1;
+  font-size: 14px; font-weight: 800; line-height: 1;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 [data-theme="dark"] .mono { background: linear-gradient(140deg, hsl(var(--h) 40% 26%), hsl(var(--h) 50% 15%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
-.mono img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; opacity: 0; }
+.mono img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; opacity: 0; }
 .mono.has-icon { background: #fff; color: transparent; box-shadow: none; border: 1px solid hsl(var(--h) 40% 88%); }
 [data-theme="dark"] .mono.has-icon { border-color: hsl(var(--h) 26% 30%); }
 .mono.has-icon img { opacity: 1; }
@@ -610,7 +612,7 @@ body.dragging-tile .tile, body.dragging-tile #cats .cat { transition: none !impo
 /* دستگیرهٔ جابه‌جایی دسته و دکمهٔ تغییر نام — فقط در حالت ویرایش */
 .grip, .cat-ren {
   display: none;
-  flex: none; width: 34px; height: 34px;
+  flex: none; width: 31px; height: 31px;
   place-items: center;
   border: 1px solid var(--line); border-radius: 11px;
   background: var(--field); color: var(--muted);
@@ -664,7 +666,7 @@ body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
 /* ───────── پنل علاقه‌مندی‌ها ───────── */
 .fav-panel {
   margin: 14px 0; padding: 14px;
-  border: 1px solid #E4CDF2; border-radius: 24px;
+  border: 1px solid #E4CDF2; border-radius: 20px;
   background: linear-gradient(140deg, rgba(247, 240, 255, .9), rgba(240, 238, 255, .82));
   box-shadow: var(--shadow-soft);
 }
@@ -672,7 +674,7 @@ body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
 .fav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .fav-item {
   min-width: 0; min-height: 70px; padding: 10px 3px 9px;
-  border: 1px solid #E0D0EE; border-radius: 16px;
+  border: 1px solid #E0D0EE; border-radius: 14px;
   background: rgba(255, 255, 255, .92); color: #342044;
   text-decoration: none; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;
@@ -681,7 +683,7 @@ body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
 }
 .fav-item:hover { border-color: #B67FD4; transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(150, 80, 190, .4); }
 .fav-item:active { transform: scale(.96); }
-.fav-item .mono { flex: none; width: 30px; height: 30px; }
+.fav-item .mono { flex: none; width: 26px; height: 26px; }
 .fav-item .name { width: 100%; color: inherit; }
 .fav-empty { color: #766A80; font-size: 12px; line-height: 1.8; }
 [data-theme="dark"] .fav-panel { background: linear-gradient(140deg, #211A32, #1B2344); border-color: #51416A; }
@@ -781,7 +783,7 @@ body.searching #notePanel { display: none; }
 /* نتیجهٔ خالی */
 .empty { display: none; padding: 44px 16px; text-align: center; color: var(--muted); }
 body.no-results .empty { display: block; }
-.empty::before { content: "🔍"; display: block; margin-bottom: 10px; font-size: 32px; opacity: .75; }
+.empty::before { content: "🔍"; display: block; margin-bottom: 10px; font-size: 26px; opacity: .75; }
 .empty strong { display: block; margin-bottom: 6px; font-size: 17px; color: var(--ink); }
 .g-link {
   display: inline-block; margin-top: 14px; padding: 10px 18px;
@@ -821,7 +823,7 @@ body.no-results .empty { display: block; }
 .caltab:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .caltab[aria-pressed="true"] {
   background: var(--grad-on); color: var(--chip-on-ink);
-  box-shadow: 0 5px 14px -7px rgba(20, 33, 77, .65);
+  box-shadow: 0 5px 14px -7px rgba(0, 0, 0, .5);
 }
 
 .ev-toggle {
@@ -926,7 +928,7 @@ body.no-results .empty { display: block; }
 dialog.sheet {
   width: 100%; max-width: 580px; max-height: 88vh;
   margin: auto auto 0; padding: 0;
-  border: 0; border-radius: 28px 28px 0 0;
+  border: 0; border-radius: 22px 22px 0 0;
   background: var(--surface-solid); color: var(--ink);
   font-family: inherit; overflow: auto;
   box-shadow: 0 -18px 50px -20px rgba(5, 10, 25, .6);
@@ -1411,16 +1413,17 @@ body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px
         <div class="tile"><a href="https://user.imerat.ir/#!/login" data-search="مرآت بانک "><span class="mono" aria-hidden="true">م</span><span class="name">مرآت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-bourse" data-h="140" data-total="32" style="--h:140">
+    <section class="panel cat" id="c-bourse" data-h="140" data-total="33" style="--h:140">
       <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-bourse">
         <span class="badge" aria-hidden="true">📈</span>
         <span class="cat-name">بورس و کارگزاری</span>
-        <span class="count">۳۲</span>
+        <span class="count">۳۳</span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-bourse"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://mofidonline.com/" data-search="بورس آنلاین پلاس مفید"><span class="mono" aria-hidden="true">آ</span><span class="name">آنلاین پلاس مفید</span></a></div>
         <div class="tile"><a href="https://my.emofid.com/" data-search="خرید مفیدآپ بورس سهام"><span class="mono" aria-hidden="true">م</span><span class="name">مفید آپ</span></a></div>
+        <div class="tile"><a href="https://kiantrader.ir/pwa/login" data-search="کیان تریدر کارگزاری بورس خرید سهام kiantrader"><span class="mono" aria-hidden="true">ک</span><span class="name">کیان تریدر</span></a></div>
         <div class="tile"><a href="https://m.easytrader.ir/market-watch" data-search="بورس ایزی خرید تریدر مفید"><span class="mono" aria-hidden="true">ا</span><span class="name">ایزی تریدر</span></a></div>
         <div class="tile"><a href="https://pwa.bidartrader.ir/" data-search="خرید نقره اقتصادبیدار بورس سهام"><span class="mono" aria-hidden="true">ا</span><span class="name">اقتصادبیدار</span></a></div>
         <div class="tile"><a href="https://smobilepro.mobinsb.ir/" data-search="خرید بورس مبین سرمایه"><span class="mono" aria-hidden="true">م</span><span class="name">مبین سرمایه</span></a></div>
@@ -1859,6 +1862,17 @@ body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px
     store.set('theme', next);
     tick();
   });
+  /* اگر کاربر انتخاب دستی نداشته باشد، تغییر روز/شبِ خودِ گوشی بلافاصله روی صفحه هم اعمال می‌شود */
+  try {
+    var mqTheme = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    if (mqTheme && mqTheme.addEventListener && !localStorage.getItem('theme')) {
+      mqTheme.addEventListener('change', function (e) {
+        try { if (localStorage.getItem('theme')) return; } catch (err) { return; }
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        tick();
+      });
+    }
+  } catch (e) {}
 
   /* ── لینک‌های شخصی («لینک‌های من») ──
      کاشی‌ها قبل از شمارش، سنجاق و جستجو به صفحه اضافه می‌شوند تا مثل بقیهٔ لینک‌ها حساب شوند */
