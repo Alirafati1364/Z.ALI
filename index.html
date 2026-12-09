@@ -127,6 +127,7 @@ body::before {
   color: #fff; text-align: center;
   padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 18px;
   border-radius: 0 0 34px 34px;
+  transition: padding .26s ease;
   background:
     radial-gradient(130% 95% at 88% -14%, color-mix(in srgb, var(--sky) 55%, #fff) 0%, transparent 56%),
     radial-gradient(120% 90% at 8% -12%, color-mix(in srgb, var(--sky) 60%, #0EA596) 0%, transparent 52%),
@@ -166,6 +167,21 @@ body::before {
   -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
   box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
+/* پنل خوش‌آمد هم تاشو شد: نوار باریک با سلامِ کوتاه و ساعتِ زنده؛ بدنهٔ کامل زیرش */
+.hdr-toggle {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 6px 2px; border: 0; background: none;
+  color: #fff; font: inherit; text-align: start; cursor: pointer;
+}
+.hdr-toggle .g1 { font-size: 15px; }
+.hdr-toggle .chev { width: 17px; height: 17px; color: rgba(255, 255, 255, .85); }
+.hdr-time {
+  margin-inline-start: auto; direction: ltr;
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, .95); text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+}
+.hdr.collapsed { padding-bottom: 8px; }
 /* سلام و خوش‌آمد: یک خط، یک اندازه و طلایی — بالاترین قسمت */
 .g1, .g2 {
   display: inline; font-size: clamp(18px, 5.4vw, 23px); font-weight: 800; letter-spacing: 0; white-space: nowrap;
@@ -225,7 +241,7 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 30;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 12px;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 14px 8px;
   background: transparent;
   border-bottom: 1px solid transparent;
   transition: background-color .25s, border-color .25s;
@@ -319,22 +335,32 @@ body.searching .clear { display: grid; }
 [data-theme="dark"] .i-sun { display: block; }
 [data-theme="dark"] .i-moon { display: none; }
 
-.status { display: none; padding: 10px 6px 2px; font-size: 13px; color: var(--muted); }
+.status { display: none; padding: 8px 6px 2px; font-size: 13px; color: var(--muted); }
 body.voice-active .status { display: block; }
 body.searching .status { display: block; }
 /* حین جستجو هم تب‌های دسته‌ها پیدای می‌مانند؛ شمارندهٔ نتایج هر دسته را نشان می‌دهند */
 
-/* ───────── نوار دسته‌ها: جدول مرتب و درشت؛ همهٔ دسته‌ها همیشه مرئی ───────── */
-.chips {
-  position: sticky; top: var(--bar-h, 120px); z-index: 25;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px;
-  margin: 0 -16px 8px; padding: 10px 16px 12px;
-  background: var(--bar);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  border-bottom: 1px solid var(--line);
+/* ───────── پنل یکپارچهٔ جستجو + دسته‌ها ─────────
+   نوار جستجو و نوار دسته‌ها یکی شدند: کادر جستجو و ابزارها همیشه جلوی چشم‌اند و
+   فلشِ داخل کادر جستجو جدول دسته‌ها را زیرشان باز و بسته می‌کند؛ با لمس هر دسته
+   پنل خودکار جمع می‌شود و اگر هنگام بازبودن اسکرول واقعی کنی هم جمع می‌شود */
+.chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px; }
+.bar .chips-grid { padding: 8px 0 4px; }
+#bar.notrans .body { transition: none; }
+.chips-toggle {
+  position: absolute; left: 3px; top: 50%;
+  width: 36px; height: 36px; margin-top: -18px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: none; color: var(--muted); cursor: pointer;
 }
-/* روی موبایل جدول چندردیفی اگر چسبان باشد ارتفاع زیادی می‌گیرد؛ مرتب بالای صفحه می‌ماند و با اسکرول می‌رود */
-@media (max-width: 699px) { .chips { position: static; } .chip .n { display: none; } }
+.chips-toggle:hover { color: var(--ink); }
+.chips-toggle[aria-expanded="true"] { color: var(--focus); }
+body.searching .chips-toggle { display: none; }
+/* حین جستجو جدول دسته‌ها خودکار باز می‌ماند تا شمارندهٔ نتایج هر دسته دیده شود */
+body.searching .bar.collapsed .body { grid-template-rows: 1fr; }
+body.searching .bar.collapsed .inner { visibility: visible; transition: none; }
+@media (max-width: 699px) { .chip .n { display: none; } }
 .chip {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   padding: 8px 4px;
@@ -375,7 +401,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
    یک مجموعهٔ قیمت در HTML هست و جاوااسکریپت ۷ نسخهٔ کپی می‌سازد؛ چرخش ۱۲٫۵٪
    (به‌اندازهٔ دقیقاً یک مجموعه) حلقه را بی‌درز نگه می‌دارد. در RTL حرکت به سمت
    راست است تا کلمه‌های بعدی به نقطهٔ نگاه بیایند؛ با هاور/فوکوس مکث می‌کند */
-.ticker { margin: 6px 0 4px; }
+.tkpanel .ticker { margin: 4px 0 0; }
 .tk-tape { display: flex; overflow: hidden; padding: 2px 0 5px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
@@ -389,7 +415,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 @keyframes tkScroll { from { transform: translateX(0); } to { transform: translateX(12.5%); } }
 .tk-tape:hover .tk-track, .tk-tape:focus-within .tk-track { animation-play-state: paused; }
 body.searching .tk-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .tk-track { animation: none; } .tk-tape { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .tk-tape { overflow-x: auto; } }
 body.searching .ticker, body.searching .tk-meta { display: none; }
 a.tk {
   min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -415,7 +441,7 @@ a.tk:not([href]) { cursor: default; }
 [data-theme="dark"] .tk-c.down { color: #FF8080; }
 .tk-v { font-size: 14.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk.stale .tk-v { opacity: .5; }
-.tk-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 12px; font-size: 10.5px; color: var(--muted); }
+.tk-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 4px; font-size: 10.5px; color: var(--muted); }
 .tk-meta button { display: flex; align-items: center; gap: 5px; padding: 4px 8px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color .2s, background .2s; }
 .tk-meta button:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .tk-meta .rf { font-size: 14px; line-height: 1; }
@@ -425,15 +451,17 @@ a.tk:not([href]) { cursor: default; }
 /* ───────── پنل‌های دسته (کارت‌های شیشه‌ای) ───────── */
 .panel {
   --h: 210;
-  margin: 14px 0;
-  padding: 4px 14px 14px;
+  margin: 10px 0;
+  padding: 3px 14px 12px;
   border-radius: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-soft);
   scroll-margin-top: calc(var(--bar-h, 120px) + var(--chips-h, 56px) + 18px);
-  transition: box-shadow .25s;
+  transition: box-shadow .25s, padding .26s ease;
 }
+/* پنلِ جمع سرصفحهٔ باریک‌تری دارد تا فهرستِ دسته‌های بسته یک‌دست و جمع‌وجور باشد */
+.panel.collapsed { padding-bottom: 6px; }
 @media (hover: hover) { .panel:hover { box-shadow: var(--shadow-lift); } }
 /* سرعت لود: بخش‌های پایین صفحه تا رسیدن اسکرول رندر نمی‌شوند (content-visibility)؛
    ارتفاع تقریبی ذخیره می‌شود تا پرش اسکرول نداشته باشیم */
@@ -454,48 +482,59 @@ a.tk:not([href]) { cursor: default; }
 .cat-head {
   appearance: none; -webkit-appearance: none;
   width: 100%;
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 4px 8px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 4px 6px;
   border: 0; background: none;
   color: inherit; font: inherit; text-align: start;
   cursor: pointer;
 }
 .cat-head.static { cursor: default; }
-/* دسته‌ها دیگر تاشو نیستند؛ سرصفحه‌ها فقط اطلاعاتاند و تب‌های بالای صفحه ناوبری را انجام می‌دهند */
-#cats .cat-head { cursor: default; }
-#cats .cat-head .chev { display: none; }
+/* دسته‌ها تاشو شدند: لمس سرصفحهٔ هر دسته همان گروه را باز و بسته می‌کند؛ تب‌های بالای صفحه هم برای ناوبری‌اند */
+#cats .cat-head { cursor: pointer; }
+#cats .cat-head .chev { display: block; }
 .badge {
   flex: none;
-  width: 38px; height: 38px;
+  width: 33px; height: 33px;
   display: grid; place-items: center;
-  border-radius: 13px;
+  border-radius: 11px;
   background: linear-gradient(140deg, hsl(var(--h) 85% 92%), hsl(var(--h) 65% 82%));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
-  font-size: 18px; line-height: 1;
+  font-size: 16px; line-height: 1;
 }
 [data-theme="dark"] .badge { background: linear-gradient(140deg, hsl(var(--h) 45% 28%), hsl(var(--h) 50% 16%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
 /* اوقات شرعی: نشان خیلی کوچک — بخش کم‌اهمیت‌تر */
 #owq .badge { width: 20px; height: 20px; border-radius: 7px; font-size: 10px; }
 #owq .cat-head { gap: 8px; padding: 8px 4px 4px; }
-.cat-name { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 800; overflow-wrap: break-word; }
+.cat-name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 800; overflow-wrap: break-word; }
 .count {
-  flex: none; padding: 3px 11px;
+  flex: none; padding: 2px 9px;
   border-radius: 999px;
   background: hsl(var(--h) 60% 92%); color: hsl(var(--h) 55% 30%);
-  font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 [data-theme="dark"] .count { background: hsl(var(--h) 40% 22%); color: hsl(var(--h) 70% 84%); }
-.chev { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .25s; }
-.cat.collapsed .chev { transform: rotate(90deg); }
+.chev { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .25s; }
+/* فلش همهٔ پنل‌ها عمودی است: بسته ▼ (رو به پایین)، باز ▲ (رو به بالا) — چرخش ۱۸۰ درجه */
+[aria-expanded="true"] .chev { transform: rotate(180deg); }
+/* وقتی بدنهٔ بعضی پنل‌ها در ویرایش/جستجو اجباری باز می‌شود، فلش هم رو به بالا باشد */
+body.edit-mode .cat.collapsed .cat-head .chev,
+body.searching .cat.collapsed .cat-head .chev { transform: rotate(180deg); }
 
 .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s ease; }
 .inner { min-height: 0; overflow: hidden; padding: 2px 0 0; }
-.cat.collapsed .body { grid-template-rows: 0fr; }
-.cat.collapsed .inner { visibility: hidden; transition: visibility 0s .26s; }
+.collapsed .body { grid-template-rows: 0fr; }
+.collapsed .inner { visibility: hidden; transition: visibility 0s .26s; }
+.cat-head.fold { cursor: pointer; }
+/* در حالت ویرایش همهٔ دسته‌ها باز می‌شوند تا کشیدن‌ورهاکردن کار کند */
+body.edit-mode .cat.collapsed .body { grid-template-rows: 1fr; }
+body.edit-mode .cat.collapsed .inner { visibility: visible; transition: none; }
+/* هنگام ناوبری از تب‌ها بازشدن گروه مقصد آنی است تا ارتفاع صفحه و اسکرول درست حساب شود */
+body.nav-render .body { transition: none; }
 body.searching .cat.collapsed .body { grid-template-rows: 1fr; }
 body.searching .cat.collapsed .inner { visibility: visible; transition: none; }
 body.searching #mcal { display: none; }
 body.searching #favPanel { display: none; }
+body.searching #tkPanel { display: none; }
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 @media (min-width: 560px) {
@@ -761,6 +800,16 @@ body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
 #quickNote:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3.5px var(--focus-ring); }
 .note-saved { height: 20px; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--focus); opacity: 0; transition: opacity .3s; }
 .note-saved.show { opacity: 1; }
+/* بردن یادداشت‌ها بیرون از برنامه: اشتراک‌گذاری (صفحهٔ اشتراک اندروید؛ مقصد می‌تواند Samsung Notes باشد) و فایل پشتیبان متنی */
+.note-xfer { display: flex; gap: 8px; margin-top: 8px; }
+.note-btn {
+  flex: 1; padding: 9px 10px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--field); color: var(--ink);
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.note-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.note-btn:active { transform: scale(.97); }
 body.searching #notePanel { display: none; }
 @media (min-width: 700px) { .panel { scroll-margin-top: calc(var(--bar-h, 120px) + var(--chips-h, 56px) + 18px); } }
 
@@ -1178,7 +1227,12 @@ body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px
 
   .panel.flash { animation: panelFlash 1.5s ease-out; }
   @keyframes panelFlash { 0% { box-shadow: 0 0 0 3px hsl(var(--h) 85% 55% / .85); } 100% { box-shadow: 0 0 0 3px hsl(var(--h) 85% 55% / 0); } }
+
+  /* چشمک دسته‌ها: به‌محض فرود اسکرول، کل پنل مقصد یک‌بار خاموش و روشن می‌شود (مثل نسخه‌های قبل) */
+  .panel.blink { animation: panelBlink .6s ease both; animation-delay: 0s; }
 }
+/* فریم‌های چشمک بیرون از مدیا‌کوئری تعریف می‌شوند تا در حالت «کاهش حرکت» هم وجود داشته باشند */
+@keyframes panelBlink { 0% { opacity: 0; } 45% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -1187,6 +1241,9 @@ body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px
   }
   html { scroll-behavior: auto; }
   .tk-meta button.loading .rf { animation: none !important; opacity: .5; }
+  /* استثناها: نوار قیمت (محتوای زندهٔ صفحه) و چشمک دسته‌ها در هر حالتی باید کار کنند */
+  .tk-track { animation: tkScroll 28s linear infinite !important; }
+  .panel.blink { animation: panelBlink .6s ease both !important; }
 }
 </style>
 <style id="polish">
@@ -1259,7 +1316,7 @@ body {
   box-shadow: inset 0 -3px 0 hsl(var(--h) 70% 58% / .95);
 }
 [data-theme="dark"] .chip { background: rgba(255, 255, 255, .055); box-shadow: inset 0 -3px 0 hsl(var(--h) 65% 62% / .9); }
-.chips { gap: 8px; }
+.chips-grid { gap: 8px; }
 
 /* نوار قیمت‌ها */
 a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 48, .04); }
@@ -1297,11 +1354,17 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
 </svg>
 
-<header class="hero">
+<header class="hero hdr collapsed" id="hdr">
   <span class="orb o1" aria-hidden="true"></span>
   <span class="orb o2" aria-hidden="true"></span>
+  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrBody">
+    <span class="g1" id="g1">میز کار</span>
+    <span class="hdr-time" id="hdrTime" dir="ltr"></span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="body" id="hdrBody"><div class="inner">
   <button class="install-btn" id="installBtn" type="button" hidden>📲 نصب برنامه</button>
-  <h1 id="greet"><span class="g1" id="g1">میز کار</span><span class="g2" id="g2">علی رأفتی</span></h1>
+  <h1 id="greet"><span class="g2" id="g2">علی رأفتی</span></h1>
   <div class="shift-cal">
     <button class="shift-side" id="shiftPill" type="button" aria-label="جزئیات شیفت کاری"><span id="shiftIcon" aria-hidden="true">🌙</span><span class="shift-lines"><span id="shiftText"></span><span id="shiftText2"></span></span></button>
     <button class="wx-side" id="wxPill" type="button" hidden aria-label="نمایش جزئیات آب‌وهوای مشهد">
@@ -1316,14 +1379,16 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     <span class="hero-dates"><span class="date" id="date"></span><span class="date-g" id="dateG"></span></span>
     <span class="time" id="time"></span>
   </a>
+  </div></div>
 </header>
 
-<div class="bar" id="bar">
+<div class="bar collapsed" id="bar">
   <div class="bar-in">
     <div class="search-row">
       <div class="search">
         <svg class="s-icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input id="searchInput" type="search" dir="auto" placeholder="جستجو…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="جستجو در همهٔ لینک‌ها">
+        <button class="chips-toggle" id="chipsToggle" type="button" aria-expanded="false" aria-controls="chipsBody" aria-label="بازکردن یا بستن جدول دسته‌ها" title="نمایش دسته‌ها"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="clear" id="clearBtn" type="button" aria-label="پاک کردن جستجو"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="tools" role="toolbar" aria-label="ابزارهای نوار بالا">
@@ -1339,10 +1404,34 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       </div>
     </div>
     <div class="status" id="status" aria-live="polite"></div>
+    <div class="body" id="chipsBody"><div class="inner"><nav class="chips-grid" id="chips" aria-label="دسته‌ها">
+
+      <button class="chip" type="button" data-target="c-mine" style="--h:150" hidden>لینک‌های من<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-bank" style="--h:222">شبکه بانکی<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-bourse" style="--h:140">بورس و کارگزاری<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-operators" style="--h:18">اپراتورها<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-travel" style="--h:190">نقشه، سفر و حمل‌ونقل<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-prices" style="--h:52">قیمت طلا و دلار<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-forex" style="--h:82">بروکرها و صرافی‌ها<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-gov" style="--h:245">خدمات دولتی و شهروندی<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-social" style="--h:172">شبکه‌های اجتماعی<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-shops" style="--h:330">فروشگاه‌های اینترنتی<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-cars" style="--h:48">خدمات خودرو<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-ai" style="--h:262">هوش مصنوعی<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-google" style="--h:200">سرویس‌های گوگل<b class="n"></b></button>
+      <button class="chip" type="button" data-target="c-picks" style="--h:292">سایت‌های پیشنهادی<b class="n"></b></button>
+    </nav></div></div>
   </div>
 </div>
 
 <main>
+  <section class="panel tkpanel collapsed" id="tkPanel">
+    <button class="cat-head tk-head" type="button" aria-expanded="false" aria-controls="tkBody">
+      <span class="badge" aria-hidden="true">💱</span>
+      <span class="cat-name">قیمت لحظه‌ای بازارها</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="body" id="tkBody"><div class="inner">
   <div class="ticker" id="ticker" aria-label="قیمت بازارها">
     <div class="tk-tape">
       <div class="tk-track" id="tkTrack">
@@ -1362,32 +1451,19 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       </div>
     </div>
   </div>
-  <div class="tk-meta">
-    <button id="tkRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها"><span id="tkTime"></span><span class="rf">↻</span></button>
-  </div>
+    <div class="tk-meta">
+      <button id="tkRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها"><span id="tkTime"></span><span class="rf">↻</span></button>
+    </div>
+    </div></div>
+  </section>
 
-  <nav class="chips" id="chips" aria-label="دسته‌ها">
-      <button class="chip" type="button" data-target="c-mine" style="--h:150" hidden>لینک‌های من<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-bank" style="--h:222">شبکه بانکی<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-bourse" style="--h:140">بورس و کارگزاری<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-operators" style="--h:18">اپراتورها<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-travel" style="--h:190">نقشه، سفر و حمل‌ونقل<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-prices" style="--h:52">قیمت طلا و دلار<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-forex" style="--h:82">بروکرها و صرافی‌ها<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-gov" style="--h:245">خدمات دولتی و شهروندی<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-social" style="--h:172">شبکه‌های اجتماعی<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-shops" style="--h:330">فروشگاه‌های اینترنتی<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-cars" style="--h:48">خدمات خودرو<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-ai" style="--h:262">هوش مصنوعی<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-google" style="--h:200">سرویس‌های گوگل<b class="n"></b></button>
-      <button class="chip" type="button" data-target="c-picks" style="--h:292">سایت‌های پیشنهادی<b class="n"></b></button>
-  </nav>
 
-  <section class="panel calpanel" id="mcal" style="--h:222">
+  <section class="panel calpanel collapsed" id="mcal" style="--h:222">
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🗓️</span>
       <span class="cat-name">تقویم</span>
     </div>
+    <div class="body" id="mcalBody"><div class="inner">
     <div class="caltabs" role="group" aria-label="انتخاب تقویم">
       <button class="caltab" type="button" data-k="mine" aria-pressed="true">تقویم من</button>
       <a class="caltab" href="https://www.time.ir/">time.ir ↗</a>
@@ -1417,14 +1493,16 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     <p class="note">مناسبت‌ها بر پایهٔ تقویم رسمی ۱۴۰۵ است و جمعه‌ها تعطیل هفتگی حساب شده‌اند. تاریخ مناسبت‌های قمری ممکن است با رؤیت هلال یک روز جابه‌جا شود. اوقات شرعی و آب‌وهوای مشهد پایین‌تر همین صفحه نمایش داده می‌شود؛ برای مناسبت‌های کامل‌تر، زبانهٔ باد صبا یا لینک time.ir را بزن.</p>
     </div>
     </div>
+    </div></div>
   </section>
 
-  <section class="panel owq" id="owq">
+  <section class="panel owq collapsed" id="owq">
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🕌</span>
       <span class="cat-name">اوقات شرعی مشهد</span>
       <span class="count" id="owqNext" hidden>—</span>
     </div>
+    <div class="body" id="owqBody"><div class="inner">
     <div class="owq-grid" id="owqGrid" aria-label="زمان‌های شرعی امروز"></div>
     <div class="geo-row">
       <button class="geo-btn" id="geoBtn" type="button">📍 موقعیت من</button>
@@ -1435,10 +1513,11 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       <div class="qb-info"><b>قبله‌یاب</b><span id="qbTxt">—</span></div>
     </div>
     <p class="owq-note">محاسبهٔ کاملاً آفلاین به وقت رسمی مشهد (UTC+۳:۳۰) با مختصات مشهد (۳۶٫۲۹۷۲ شمالی، ۵۹٫۶۰۶۷ شرقی) یا موقعیت GPS تو، بر پایهٔ روش انستیتو ژئوفیزیک دانشگاه تهران — اذان صبح ۱۷٫۷ درجه و مغرب ۴٫۵ درجه زیر افق؛ نیمه‌شب شرعی وسط فاصلهٔ مغرب تا اذان صبح فرداست. در لحظهٔ هر اذان یک یادآور کوچک پایین صفحه ظاهر می‌شود.</p>
+    </div></div>
   </section>
 
   <section class="panel cat note-panel" id="notePanel" style="--h:210">
-    <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-notes">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-notes">
       <span class="badge" aria-hidden="true">📝</span>
       <span class="cat-name">دفترچهٔ من — کارها و یادداشت</span>
       <span class="count" id="taskCount" hidden>۰</span>
@@ -1455,17 +1534,23 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       <label class="note-label" for="quickNote">یادداشت سریع <span>خودکار ذخیره می‌شود</span></label>
       <textarea id="quickNote" rows="4" placeholder="هر چیزی که نمی‌خواهی فراموش کنی…" aria-label="یادداشت سریع"></textarea>
       <div class="note-saved" id="noteSaved" role="status"></div>
+      <div class="note-xfer">
+        <button class="note-btn" id="noteShare" type="button">📤 اشتراک‌گذاری</button>
+        <button class="note-btn" id="noteBackup" type="button">💾 پشتیبان (فایل متنی)</button>
+      </div>
     </div></div>
   </section>
 
-  <section class="fav-panel" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
+  <section class="fav-panel collapsed" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
     <div class="fav-head">📌 سایت‌های موردعلاقه</div>
+    <div class="body" id="favBody"><div class="inner">
     <div class="fav-grid" id="favGrid"></div>
+    </div></div>
   </section>
 
   <div id="cats">
-    <section class="panel cat" id="c-mine" data-h="150" data-total="0" style="--h:150" hidden>
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-mine">
+    <section class="panel cat collapsed" id="c-mine" data-h="150" data-total="0" style="--h:150" hidden>
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-mine">
         <span class="badge" aria-hidden="true">⭐</span>
         <span class="cat-name">لینک‌های من</span>
         <span class="count">۰</span>
@@ -1473,8 +1558,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       </button>
       <div class="body" id="b-mine"><div class="inner"><div class="grid"></div></div></div>
     </section>
-    <section class="panel cat" id="c-bank" data-h="222" data-total="20" style="--h:222">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-bank">
+    <section class="panel cat collapsed" id="c-bank" data-h="222" data-total="20" style="--h:222">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-bank">
         <span class="badge" aria-hidden="true">💳</span>
         <span class="cat-name">شبکه بانکی</span>
         <span class="count">۲۰</span>
@@ -1503,8 +1588,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://user.imerat.ir/#!/login" data-search="مرآت بانک "><span class="mono" aria-hidden="true">م</span><span class="name">مرآت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-bourse" data-h="140" data-total="33" style="--h:140">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-bourse">
+    <section class="panel cat collapsed" id="c-bourse" data-h="140" data-total="33" style="--h:140">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-bourse">
         <span class="badge" aria-hidden="true">📈</span>
         <span class="cat-name">بورس و کارگزاری</span>
         <span class="count">۳۳</span>
@@ -1546,8 +1631,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://rahavard365.com/asset/1560/chart" data-search="بورس نمودار رهاورد ارز نمودار طلا شاخص چارت"><span class="mono" aria-hidden="true">ر</span><span class="name">رهاورد ۳۶۵</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-operators" data-h="18" data-total="9" style="--h:18">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-operators">
+    <section class="panel cat collapsed" id="c-operators" data-h="18" data-total="9" style="--h:18">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-operators">
         <span class="badge" aria-hidden="true">📶</span>
         <span class="cat-name">اپراتورها</span>
         <span class="count">۹</span>
@@ -1565,8 +1650,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://internet.tci.ir/panel/" data-search="اپراتور مخابرات اینترنت adsl 2020 تلفن۲۰۲۰"><span class="mono" aria-hidden="true">ا</span><span class="name">اینترنت مخابرات</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-travel" data-h="190" data-total="5" style="--h:190">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-travel">
+    <section class="panel cat collapsed" id="c-travel" data-h="190" data-total="5" style="--h:190">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-travel">
         <span class="badge" aria-hidden="true">🗺️</span>
         <span class="cat-name">نقشه، سفر و حمل‌ونقل</span>
         <span class="count">۵</span>
@@ -1580,8 +1665,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://app.snapp.taxi/?superapp_service=home" data-search="سفر خرید اسنپ"><span class="mono" aria-hidden="true">ا</span><span class="name">اسنپ</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-prices" data-h="52" data-total="3" style="--h:52">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-prices">
+    <section class="panel cat collapsed" id="c-prices" data-h="52" data-total="3" style="--h:52">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-prices">
         <span class="badge" aria-hidden="true">💰</span>
         <span class="cat-name">قیمت طلا و دلار</span>
         <span class="count">۳</span>
@@ -1593,8 +1678,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://milli.gold/app/home" data-search="خرید قیمت میلی طلا"><span class="mono" aria-hidden="true">ق</span><span class="name">قیمت طلا میلی</span></a></div>
         </div></div></div>
     </section>
-    <section class="panel cat" id="c-forex" data-h="82" data-total="16" style="--h:82">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-forex">
+    <section class="panel cat collapsed" id="c-forex" data-h="82" data-total="16" style="--h:82">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-forex">
         <span class="badge" aria-hidden="true">💱</span>
         <span class="cat-name">بروکرها و صرافی‌ها</span>
         <span class="count">۱۶</span>
@@ -1622,8 +1707,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-gov" data-h="245" data-total="10" style="--h:245">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-gov">
+    <section class="panel cat collapsed" id="c-gov" data-h="245" data-total="10" style="--h:245">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-gov">
         <span class="badge" aria-hidden="true">🏛️</span>
         <span class="cat-name">خدمات دولتی و شهروندی</span>
         <span class="count">۱۰</span>
@@ -1642,8 +1727,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://sakha.epolice.ir/portal/login" data-search="پلیس خودرو سخا"><span class="mono" aria-hidden="true">س</span><span class="name">سخا</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-social" data-h="172" data-total="9" style="--h:172">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-social">
+    <section class="panel cat collapsed" id="c-social" data-h="172" data-total="9" style="--h:172">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-social">
         <span class="badge" aria-hidden="true">💬</span>
         <span class="cat-name">شبکه‌های اجتماعی</span>
         <span class="count">۹</span>
@@ -1661,8 +1746,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://www.instagram.com/" data-search="پیام رسان اینستاگرام"><span class="mono" aria-hidden="true">ا</span><span class="name">اینستاگرام</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-shops" data-h="330" data-total="14" style="--h:330">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-shops">
+    <section class="panel cat collapsed" id="c-shops" data-h="330" data-total="14" style="--h:330">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-shops">
         <span class="badge" aria-hidden="true">🛒</span>
         <span class="cat-name">فروشگاه‌های اینترنتی</span>
         <span class="count">۱۴</span>
@@ -1685,8 +1770,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://pwa.tara.mobi/" data-search="تارا قسط خرید"><span class="mono" aria-hidden="true">ت</span><span class="name">تارا</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-cars" data-h="48" data-total="8" style="--h:48">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-cars">
+    <section class="panel cat collapsed" id="c-cars" data-h="48" data-total="8" style="--h:48">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-cars">
         <span class="badge" aria-hidden="true">🚗</span>
         <span class="cat-name">خدمات خودرو</span>
         <span class="count">۸</span>
@@ -1703,8 +1788,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://eservice.mashhad.ir/fa/FAQ/2863192" data-search="آنی رو سمیع عوارض خودرو شهرداری پرداخت"><span class="mono" aria-hidden="true">ع</span><span class="name">عوارض خودرو</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-ai" data-h="262" data-total="12" style="--h:262">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-ai">
+    <section class="panel cat collapsed" id="c-ai" data-h="262" data-total="12" style="--h:262">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-ai">
         <span class="badge" aria-hidden="true">🤖</span>
         <span class="cat-name">هوش مصنوعی</span>
         <span class="count">۱۲</span>
@@ -1725,8 +1810,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://copilot.microsoft.com/" data-search="هوش مصنوعی کوپایلوت copilot مایکروسافت"><span class="mono" aria-hidden="true">ک</span><span class="name">کوپایلوت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-google" data-h="200" data-total="13" style="--h:200">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-google">
+    <section class="panel cat collapsed" id="c-google" data-h="200" data-total="13" style="--h:200">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-google">
         <span class="badge" aria-hidden="true">🌎</span>
         <span class="cat-name">سرویس‌های گوگل</span>
         <span class="count">۱۳</span>
@@ -1748,8 +1833,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://docs.google.com/" data-search="داکس اسناد گوگل"><span class="mono" aria-hidden="true">د</span><span class="name">داکس</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat" id="c-picks" data-h="292" data-total="21" style="--h:292">
-      <button class="cat-head" type="button" aria-expanded="true" aria-controls="b-picks">
+    <section class="panel cat collapsed" id="c-picks" data-h="292" data-total="21" style="--h:292">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-picks">
         <span class="badge" aria-hidden="true">💗</span>
         <span class="cat-name">سایت‌های پیشنهادی</span>
         <span class="count">۲۱</span>
@@ -1940,6 +2025,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       $('#date').textContent = p.weekday + ' ' + p.day + ' ' + p.month + ' ' + p.year;
       if (gFmt) $('#dateG').textContent = gFmt.format(d);
       $('#time').textContent = timeFmt.format(d);
+      var ht = $('#hdrTime'); if (ht) ht.textContent = timeFmt.format(d);
     }
   }
   tick(); setInterval(tick, 30000);
@@ -2227,9 +2313,10 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     var wrap = $('#cats');
     catOrder.forEach(function (id) { var s = document.getElementById(id); if (s && s.parentNode === wrap) wrap.appendChild(s); });
     var chipsBox = $('#chips');
+    var chipsGrid = chipsBox && $('.chips-grid', chipsBox);
     catOrder.forEach(function (id) {
       var ch = chipsBox && $('.chip[data-target="' + id + '"]', chipsBox);
-      if (ch) chipsBox.appendChild(ch);
+      if (ch) (chipsGrid || chipsBox).appendChild(ch);
     });
     $$('#cats .body').forEach(function (b) {
       var g = $('.grid', b); if (!g) return;
@@ -2315,7 +2402,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       var wrap = $('#cats');
       fileCatIds.forEach(function (id) { var s = document.getElementById(id); if (s && s.parentNode === wrap) wrap.appendChild(s); });
       var chipsBox = $('#chips');
-      fileChipIds.forEach(function (id) { var ch = chipsBox && $('.chip[data-target="' + id + '"]', chipsBox); if (ch) chipsBox.appendChild(ch); });
+      var chipsGrid = chipsBox && $('.chips-grid', chipsBox);
+      fileChipIds.forEach(function (id) { var ch = chipsBox && $('.chip[data-target="' + id + '"]', chipsBox); if (ch) (chipsGrid || chipsBox).appendChild(ch); });
       applySavedOrder();
     }
   })();
@@ -2366,9 +2454,10 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   });
   function syncChipsOrder() {
     var box = $('#chips');
+    var grid = box && $('.chips-grid', box);
     $$('#cats .cat').forEach(function (sec) {
       var ch = box && $('.chip[data-target="' + sec.id + '"]', box);
-      if (ch) box.appendChild(ch);
+      if (ch) (grid || box).appendChild(ch);
     });
   }
 
@@ -2647,6 +2736,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
       setIcon($('.mono', t), url, function () { if (favs.indexOf(url) > -1) renderFavs(); });
       var c = $('#' + catId) || $('#c-mine');
+      c.classList.remove('collapsed');
+      var adHead = $('.cat-head', c); if (adHead) adHead.setAttribute('aria-expanded', 'true');
       c.scrollIntoView({ block: 'start' });
       c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
       setTimeout(function () { c.classList.remove('flash'); }, 1600);
@@ -2821,16 +2912,29 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   /* ── چیپ‌های دسته و نوار چسبان ── */
   var bar = $('#bar'), chips = $$('.chip');
   function syncBar() {
-    var de = document.documentElement, ch = $('#chips');
+    var de = document.documentElement;
     de.style.setProperty('--bar-h', bar.offsetHeight + 'px');
-    de.style.setProperty('--chips-h', ch && window.matchMedia('(min-width: 700px)').matches ? ch.offsetHeight + 'px' : '0px');
+    /* دسته‌ها حالا داخل خودِ نوار بالا زندگی می‌کنند؛ ارتفاع‌شان داخل bar-h حساب می‌شود */
+    de.style.setProperty('--chips-h', '0px');
   }
   syncBar(); window.addEventListener('resize', syncBar);
-  if (window.ResizeObserver) {
-    new ResizeObserver(syncBar).observe(bar);
-    var chipsNav = $('#chips');
-    if (chipsNav) new ResizeObserver(syncBar).observe(chipsNav);
+  if (window.ResizeObserver) new ResizeObserver(syncBar).observe(bar);
+
+  /* پنل یکپارچهٔ جستجو + دسته‌ها: فلشِ داخل کادر جستجو بدنهٔ دسته‌ها را باز و بسته می‌کند.
+     instant=بدون انیمیشن (برای لحظهٔ پرش به دسته تا ارتفاع نوار همان لحظه نهایی شود) */
+  var chipsOpenY = -1;
+  function setChipsOpen(open, instant) {
+    var tg = $('#chipsToggle');
+    if (instant) bar.classList.add('notrans');
+    bar.classList.toggle('collapsed', !open);
+    if (tg) tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (instant) { void bar.offsetHeight; bar.classList.remove('notrans'); }
+    chipsOpenY = open ? window.pageYOffset : -1;
+    syncBar();
   }
+  window.addEventListener('scroll', function () {
+    if (chipsOpenY >= 0 && Math.abs(window.pageYOffset - chipsOpenY) > 200) setChipsOpen(false);
+  }, { passive: true });
 
   /* شمارندهٔ چیپ‌ها؛ بعد از افزودن یا حذف لینک هم تازه می‌شود */
   function refreshCounts() {
@@ -2879,21 +2983,32 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     var want = parseFloat(getComputedStyle(c).scrollMarginTop) || 0;
     return Math.max(0, Math.round(c.getBoundingClientRect().top + window.pageYOffset - want));
   }
-  function navDone(epoch) {
-    if (epoch !== navEpoch) return;
+  var navDoneAt = -1;
+  /* چشمک دسته: به‌محض فرود اسکرول، کل پنل مقصد یک‌بار خاموش و روشن می‌شود —
+     فقط یک‌بار در هر ناوبری (سپر navDoneAt) تا ضمانت ۵ ثانیه‌ای دوبار نزند */
+  function navDone(epoch, sec) {
+    if (epoch !== navEpoch || epoch === navDoneAt) return;
+    navDoneAt = epoch;
+    if (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 60) { sec.classList.remove('blink'); void sec.offsetWidth; sec.classList.add('blink'); }
+    }
     setTimeout(function () { if (epoch === navEpoch) document.body.classList.remove('nav-render'); }, 350);
   }
   chips.forEach(function (ch) {
     ch.addEventListener('click', function () {
       var c = document.getElementById(ch.getAttribute('data-target')); if (!c) return;
+      setChipsOpen(false, true);
       var epoch = ++navEpoch;
       /* همهٔ بخش‌ها واقعی رندر شوند تا ارتفاع صفحه وسط اسکرول عوض نشود؛
          خواندن اجباری layout همین حالا مختصات واقعی را می‌سازد — کلید درست‌شدن شروع سرد */
       document.body.classList.add('nav-render');
+      /* گروه مقصد از پیش باز شود: هم ارتفاع صفحه درست حساب می‌شود هم چشمک روی محتوای واقعی می‌افتد */
+      c.classList.remove('collapsed');
+      var chHead = $('.cat-head', c); if (chHead) chHead.setAttribute('aria-expanded', 'true');
       void document.body.offsetHeight;
       syncBar();
-      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
-      setTimeout(function () { c.classList.remove('flash'); }, 1600);
+      /* چشمک موقع کلیک زده نمی‌شود (مقصد هنوز بیرون از دید است)؛ در لحظهٔ فرود در navDone زده می‌شود */
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           if (epoch === navEpoch) window.scrollTo({ top: catTop(c), behavior: 'smooth' });
@@ -2904,9 +3019,9 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         if (epoch !== navEpoch) { clearInterval(poll); return; }
         var want = parseFloat(getComputedStyle(c).scrollMarginTop) || 0;
         var diff = Math.abs(c.getBoundingClientRect().top - want);
-        if (diff <= 8) { clearInterval(poll); navDone(epoch); return; }      /* فرود درست */
+        if (diff <= 8) { clearInterval(poll); navDone(epoch, c); return; }      /* فرود درست */
         if (fingerDown) return;                                              /* انگشت روی صفحه است؛ بعداً چک */
-        if (Date.now() - lastUserScroll < 500) { clearInterval(poll); navDone(epoch); return; }  /* کاربر خودش اسکرول کرد */
+        if (Date.now() - lastUserScroll < 500) { clearInterval(poll); navDone(epoch, c); return; }  /* کاربر خودش اسکرول کرد */
         var y = window.pageYOffset;
         if (Math.abs(y - lastY) > 1 || Date.now() - t0 < 400) { lastY = y; return; }  /* هنوز در حال اسکرول */
         if (tries++ < 3) {                                                   /* ایستاده ولی خطا: پرش اصلاحی */
@@ -2914,9 +3029,9 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
           lastY = window.pageYOffset;
           return;
         }
-        clearInterval(poll); navDone(epoch);
+        clearInterval(poll); navDone(epoch, c);
       }, 150);
-      setTimeout(function () { if (epoch === navEpoch) { clearInterval(poll); navDone(epoch); } }, 5000);
+      setTimeout(function () { if (epoch === navEpoch) { clearInterval(poll); navDone(epoch, c); } }, 5000);
     });
   });
 
@@ -2931,6 +3046,42 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+
+  /* ── آکاردئون همهٔ کارت‌ها: پیش‌فرض همه جمع‌اند ──
+     • لمس سرصفحهٔ هر گروه یا کارت (دسته‌ها، تقویم، اوقات شرعی، یادداشت، سنجاق‌شده‌ها) همان بخش را باز و بسته می‌کند
+     • در حالت ویرایش و هنگام جستجو بخش‌ها خودکار باز می‌شوند
+     • انتخاب دسته از نوار بالا، گروه مقصد را خودکار باز می‌کند و بعد از فرود چشمک می‌زند */
+  var CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function setFold(sec, open) {
+    sec.classList.toggle('collapsed', !open);
+    var h = $('.cat-head', sec) || $('.fav-head', sec) || $('.hdr-toggle', sec);
+    if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function makeFold(head, sec) {
+    head.classList.add('fold');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
+    head.addEventListener('click', function (ev) {
+      if (ev.target.closest('.cat-ren, .grip')) return;             /* تغییر نام / جابه‌جایی دسته */
+      if (document.body.classList.contains('edit-mode')) return;    /* در ویرایش همه بازند */
+      setFold(sec, sec.classList.contains('collapsed'));
+    });
+    head.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); head.click(); }
+    });
+  }
+  $$('#cats .panel.cat').forEach(function (sec) { var h = $('.cat-head', sec); if (h) makeFold(h, sec); });
+  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#tkPanel', '.cat-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
+    var sec = $(p[0]); if (!sec) return;
+    var h = $(p[1], sec); if (!h) return;
+    if (!$('.chev', h)) h.insertAdjacentHTML('beforeend', CHEV_SVG);
+    makeFold(h, sec);
+  });
+  var chipsTg = $('#chipsToggle');
+  if (chipsTg) chipsTg.addEventListener('click', function () {
+    setChipsOpen(bar.classList.contains('collapsed'));
+  });
 
   /* ── شیفت کاری و تقویم مناسبت‌ها ── */
   var EVENTS = [
@@ -3360,10 +3511,67 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       head.setAttribute('aria-expanded', col ? 'false' : 'true');
       store.set('note_collapsed', col ? '1' : '');
     }
-    if (store.get('note_collapsed', '') === '1') setNoteCollapsed(true);
+    setNoteCollapsed(true);   /* مثل بقیهٔ کارت‌ها، پیش‌فرض جمع */
     head.addEventListener('click', function () { setNoteCollapsed(!panel.classList.contains('collapsed')); });
 
     renderTasks();
+
+    /* ── خروجی یادداشت‌ها: اشتراک‌گذاری و پشتیبان متنی ──
+       navigator.share در اندروید صفحهٔ اشتراک سیستم را باز می‌کند و می‌توان مقصد را
+       Samsung Notes گذاشت؛ اگر در دسترس نبود، متن کپی یا به‌صورت فایل ذخیره می‌شود */
+    function notesText() {
+      var out = [];
+      if (tasks.length) {
+        out.push('کارها:');
+        tasks.forEach(function (t) { out.push((t.d ? '☑ ' : '☐ ') + t.t); });
+        out.push('');
+      }
+      var qn = $('#quickNote') ? ($('#quickNote').value || '') : '';
+      qn = qn.trim();
+      if (qn) { out.push('یادداشت:'); out.push(qn); }
+      return out.join('\n').trim();
+    }
+    function noteMsg(msg) {
+      var sv = $('#noteSaved');
+      if (!sv) return;
+      sv.textContent = msg;
+      sv.classList.add('show');
+      setTimeout(function () { sv.classList.remove('show'); }, 2400);
+    }
+    function noteBackupFile() {
+      var txt = notesText();
+      if (!txt) { noteMsg('چیزی برای پشتیبان‌گیری نیست'); return; }
+      try {
+        var d = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; };
+        var name = 'mezkar-notes-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.txt';
+        var blob = new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 900);
+        noteMsg('فایل «' + name + '» ذخیره شد');
+      } catch (e) { noteMsg('ذخیرهٔ فایل ممکن نشد'); }
+    }
+    var shareBtn = $('#noteShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var txt = notesText();
+      if (!txt) { noteMsg('چیزی برای اشتراک‌گذاری نیست'); return; }
+      if (navigator.share) {
+        navigator.share({ title: 'کارها و یادداشت‌های میزکار', text: txt }).then(function () {
+          noteMsg('اشتراک‌گذاری انجام شد');
+        }, function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          noteMsg('متن کپی شد — در Samsung Notes بچسبانید');
+        }, function () { noteBackupFile(); });
+      } else {
+        noteBackupFile();
+      }
+    });
+    var bkBtn = $('#noteBackup');
+    if (bkBtn) bkBtn.addEventListener('click', function () { noteBackupFile(); });
   })();
 
   /* ── نوار قیمت بازارها ──
