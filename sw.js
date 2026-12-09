@@ -48,7 +48,8 @@ self.addEventListener('fetch', function (e) {
   /* صفحهٔ اصلی: اول شبکه تا برنامهٔ نصب‌شده همیشه تازه‌ترین نسخه را ببیند (قبلاً کش اول بود و
      نسخهٔ قدیمی یک باز شدن عقب می‌ماند)؛ هر پاسخ تازه در پس‌زمینه کش می‌شود و اگر اینترنت نبود،
      همان نسخهٔ کش‌شدهٔ آخر باز می‌شود تا برنامه همیشه آفلاین هم کار کند */
-  if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  var basePath = new URL(self.registration.scope).pathname;
+  if (url.pathname === basePath || url.pathname === basePath + 'index.html') {
     e.respondWith(
       fetch(e.request).then(function (r) {
         if (r && r.ok) {
