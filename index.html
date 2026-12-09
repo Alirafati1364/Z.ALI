@@ -167,23 +167,18 @@ body::before {
   -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
   box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-/* پنل خوش‌آمد هم تاشو شد: نوار باریک با سلامِ کوتاه و ساعتِ زنده؛ بدنهٔ کامل زیرش */
+/* پنل خوش‌آمد تاشو است: سلامِ «علی جان، خوش آمدید» همان نوار همیشه‌نمایان است — درشت و طلایی؛
+   فلشِ انتهای ردیف بدنه را باز و بسته می‌کند (تاریخ، ساعت، تقویم و آب‌وهوا داخل بدنه‌اند) */
 .hdr-toggle {
   appearance: none; -webkit-appearance: none;
   width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 6px 2px; border: 0; background: none;
+  padding: 4px 2px; border: 0; background: none;
   color: #fff; font: inherit; text-align: start; cursor: pointer;
 }
-.hdr-toggle .g1 { font-size: 15px; }
-.hdr-toggle .chev { width: 17px; height: 17px; color: rgba(255, 255, 255, .85); }
-.hdr-time {
-  margin-inline-start: auto; direction: ltr;
-  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, .95); text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
-}
+.hdr-toggle .chev { width: 18px; height: 18px; margin-inline-start: auto; color: rgba(255, 255, 255, .85); }
 .hdr.collapsed { padding-bottom: 8px; }
 /* سلام و خوش‌آمد: یک خط، یک اندازه و طلایی — بالاترین قسمت */
-.g1, .g2 {
+.g2 {
   display: inline; font-size: clamp(18px, 5.4vw, 23px); font-weight: 800; letter-spacing: 0; white-space: nowrap;
   background: linear-gradient(185deg, #FFF8D9 8%, #FFD97A 48%, #F2B94B 95%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -259,7 +254,7 @@ body::before {
   .shift-cal, .hero-cal { -webkit-backdrop-filter: blur(8px) saturate(1.25); backdrop-filter: blur(8px) saturate(1.25); }
 }
 /* لمس سریع‌تر: تأخیر دابل‌تپِ مرورگر روی کاشی‌ها و دکمه‌ها حذف می‌شود */
-.tile a, .chip, .t-btn, button, .hero-cal, .up-btn { touch-action: manipulation; }
+.tile a, .chip, .s-btn, button, .hero-cal, .up-btn { touch-action: manipulation; }
 .bar-in {
   max-width: 980px; margin: 0 auto;
   padding: 8px;
@@ -271,32 +266,30 @@ body::before {
      دو لایهٔ بلور روی هم فقط GPU هدر می‌داد و لگ اسکرول می‌ساخت؛ ظاهر تفاوت محسوسی ندارد */
 }
 .search-row { display: flex; gap: 6px; align-items: stretch; }
-/* نوار ابزار جمع‌وجور: همهٔ دکمه‌ها داخل یک مستطیل واحد کنار کادر جستجو */
-.tools {
-  flex: none; display: flex; align-items: stretch;
-  border-radius: 13px; border: 1px solid var(--line);
-  background: var(--field); overflow: hidden;
-}
-.t-btn {
-  width: 34px; display: grid; place-items: center;
-  border: 0; border-inline-start: 1px solid var(--line);
-  background: none; color: var(--ink); cursor: pointer; font: inherit; font-size: 17px; padding: 0;
+/* دکمه‌های همیشه‌در-دسترس داخل کادر جستجو: صوتی، تم و برگشت‌به‌بالا حتی وقتی پنل جمع است پیدا هستند؛
+   فلشِ انتهای کادر هم بدنهٔ دسته‌ها را باز و بسته می‌کند */
+.s-btn {
+  position: absolute; top: 50%; margin-top: -17px;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 10px;
+  background: none; color: var(--ink); cursor: pointer; font: inherit; font-size: 16px; padding: 0;
   transition: background .15s, transform .1s;
 }
-.t-btn:first-child { border-inline-start: 0; }
-.t-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.t-btn:active { transform: scale(.92); }
-.t-btn svg { width: 18px; height: 18px; }
-.t-btn[aria-pressed="true"] { background: var(--chip-on-bg); color: var(--chip-on-ink); }
-.t-btn .vb { font-size: 16px; line-height: 1; }
-.t-btn.listening { background: #FDE7E7; color: #B4233B; animation: micPulse 1s infinite alternate; }
+.s-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.s-btn:active { transform: scale(.92); }
+.s-btn svg { width: 18px; height: 18px; }
+#themeBtn { left: 40px; }
+#upBtn { left: 76px; }
+#voiceBtn { left: 112px; }
+.s-btn.listening { background: #FDE7E7; color: #B4233B; animation: micPulse 1s infinite alternate; }
 @keyframes micPulse { to { box-shadow: inset 0 0 0 3px rgba(217, 72, 95, .3); } }
 .search { position: relative; flex: 1; min-width: 0; }
 
 #searchInput {
   width: 100%;
   height: 42px;
-  padding: 0 42px 0 40px;
+  padding: 0 42px 0 150px;
   border-radius: 13px;
   border: 1px solid var(--line);
   background: var(--field);
@@ -341,9 +334,10 @@ body.searching .status { display: block; }
 /* حین جستجو هم تب‌های دسته‌ها پیدای می‌مانند؛ شمارندهٔ نتایج هر دسته را نشان می‌دهند */
 
 /* ───────── پنل یکپارچهٔ جستجو + دسته‌ها ─────────
-   نوار جستجو و نوار دسته‌ها یکی شدند: کادر جستجو و ابزارها همیشه جلوی چشم‌اند و
-   فلشِ داخل کادر جستجو جدول دسته‌ها را زیرشان باز و بسته می‌کند؛ با لمس هر دسته
-   پنل خودکار جمع می‌شود و اگر هنگام بازبودن اسکرول واقعی کنی هم جمع می‌شود */
+   کادر جستجو همیشه جلوی چشم است: داخلش دکمه‌های صوتی، تم و برگشت‌به‌بالا (وقتی پنل جمع است هم پیدا هستند)
+   و فلشِ انتهای ردیف که بدنهٔ دسته‌ها را باز و بسته می‌کند. با لمس هر دسته پنل جمع می‌شود، با اسکرولِ
+   واقعی هنگام بازبودن هم جمع می‌شود و با برگشتن به بالای صفحه، گروه‌هایی که با چیپ‌ها خودکار باز
+   شده بودند هم دوباره جمع می‌شوند */
 .chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px; }
 .bar .chips-grid { padding: 8px 0 4px; }
 #bar.notrans .body { transition: none; }
@@ -468,10 +462,6 @@ a.tk:not([href]) { cursor: default; }
 @supports (content-visibility: auto) {
   #cats .panel, .fav-panel { content-visibility: auto; contain-intrinsic-size: auto 500px; }
 }
-/* در حالت ویرایش همه‌چیز رندر می‌شود تا ارتفاع‌ها ثابت بمانند و کشیدنِ کاشی با جابه‌جایی ناگهانی چیدمان خراب نشود */
-@supports (content-visibility: auto) {
-  body.edit-mode #cats .panel, body.edit-mode .fav-panel { content-visibility: visible; }
-}
 /* هنگام پرش با تب دسته‌ها هم همه‌چیز رندر می‌شود تا ارتفاع تخمینی باعث فرود در دستهٔ اشتباه نشود
    (دلیلِ «کلیکِ اولِ اشتباه» همین بود: وسط اسکرول نرم، ارتفاع واقعی جای تخمین ۵۰۰px را می‌گرفت)
    نکته: سلکتور باید id داشته باشد وگرنه از «#cats .panel» ضعیف‌تر است و اصلاً اعمال نمی‌شود */
@@ -516,8 +506,6 @@ a.tk:not([href]) { cursor: default; }
 .chev { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .25s; }
 /* فلش همهٔ پنل‌ها عمودی است: بسته ▼ (رو به پایین)، باز ▲ (رو به بالا) — چرخش ۱۸۰ درجه */
 [aria-expanded="true"] .chev { transform: rotate(180deg); }
-/* وقتی بدنهٔ بعضی پنل‌ها در ویرایش/جستجو اجباری باز می‌شود، فلش هم رو به بالا باشد */
-body.edit-mode .cat.collapsed .cat-head .chev,
 body.searching .cat.collapsed .cat-head .chev { transform: rotate(180deg); }
 
 .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s ease; }
@@ -525,9 +513,6 @@ body.searching .cat.collapsed .cat-head .chev { transform: rotate(180deg); }
 .collapsed .body { grid-template-rows: 0fr; }
 .collapsed .inner { visibility: hidden; transition: visibility 0s .26s; }
 .cat-head.fold { cursor: pointer; }
-/* در حالت ویرایش همهٔ دسته‌ها باز می‌شوند تا کشیدن‌ورهاکردن کار کند */
-body.edit-mode .cat.collapsed .body { grid-template-rows: 1fr; }
-body.edit-mode .cat.collapsed .inner { visibility: visible; transition: none; }
 /* هنگام ناوبری از تب‌ها بازشدن گروه مقصد آنی است تا ارتفاع صفحه و اسکرول درست حساب شود */
 body.nav-render .body { transition: none; }
 body.searching .cat.collapsed .body { grid-template-rows: 1fr; }
@@ -602,87 +587,7 @@ body.searching #tkPanel { display: none; }
   font-size: 12px; font-weight: 600; line-height: 1.5;
 }
 
-/* دکمهٔ حذف — فقط در «حالت ویرایش» دیده می‌شود تا همیشه جلوی چشم نباشد */
-.del-btn {
-  position: absolute; z-index: 3; top: 5px; left: 5px;
-  width: 24px; height: 24px;
-  display: none; place-items: center;
-  border: 1px solid var(--line); border-radius: 9px;
-  background: var(--surface-solid); color: #B3423B;
-  font-size: 15px; line-height: 1; cursor: pointer; opacity: .82;
-  transition: opacity .15s, transform .15s, background .15s;
-}
-.del-btn:hover { opacity: 1; transform: scale(1.08); background: #FBE9E7; }
-[data-theme="dark"] .del-btn { background: rgba(30, 38, 74, .9); color: #FF9E93; }
-[data-theme="dark"] .del-btn:hover { background: #5A2C28; }
 
-/* دکمهٔ ویرایش (فقط روی لینک‌های شخصی، کنار دکمهٔ حذف — فقط در حالت ویرایش) */
-.edit-btn {
-  position: absolute; z-index: 3; top: 5px; left: 33px;
-  width: 24px; height: 24px;
-  display: none; place-items: center;
-  border: 1px solid var(--line); border-radius: 9px;
-  background: var(--surface-solid); color: #0B7A6E;
-  font-size: 13px; line-height: 1; cursor: pointer; opacity: .82;
-  transition: opacity .15s, transform .15s, background .15s;
-}
-.edit-btn:hover { opacity: 1; transform: scale(1.08); background: #E0F5F2; }
-[data-theme="dark"] .edit-btn { background: rgba(30, 38, 74, .9); color: #5EDBC9; }
-[data-theme="dark"] .edit-btn:hover { background: #1D4A44; }
-body.edit-mode .del-btn, body.edit-mode .edit-btn { display: grid; }
-
-/* ───────── حالت ویرایش: جابه‌جایی دستی کاشی‌ها و دسته‌ها ───────── */
-body.edit-mode .tile { cursor: grab; touch-action: none; }
-body.edit-mode .tile a { pointer-events: none; }
-body.edit-mode .tile a:active { transform: none; }
-body.edit-mode #cats .cat { outline: 1.5px dashed hsl(var(--h) 60% 55% / .55); outline-offset: 5px; }
-body.edit-mode #cats .tile { outline: 1.5px dashed hsl(var(--h) 55% 50% / .45); outline-offset: 2px; }
-body.dragging-tile { user-select: none; -webkit-user-select: none; }
-body.dragging-tile .tile a, body.dragging-tile a.tk { pointer-events: none; }
-/* برای روانی کشیدن: در حالت ویرایش ترنزیشن کاشی/دسته خاموش است و کاشیِ درحال‌کشیدن لایهٔ مستقل می‌گیرد */
-body.edit-mode .tile, body.edit-mode #cats .cat,
-body.dragging-tile .tile, body.dragging-tile #cats .cat { transition: none !important; }
-.tile.dragging { z-index: 60; will-change: transform; }
-#cats .cat.dragging { will-change: transform; }
-.tile.dragging a { box-shadow: 0 18px 42px -12px rgba(10, 16, 40, .5); }
-#cats .cat.dragging { position: relative; z-index: 40; opacity: .98; box-shadow: 0 20px 48px -16px rgba(10, 16, 40, .45); }
-/* دستگیرهٔ جابه‌جایی دسته و دکمهٔ تغییر نام — فقط در حالت ویرایش */
-.grip, .cat-ren {
-  display: none;
-  flex: none; width: 34px; height: 34px;
-  place-items: center;
-  border: 1px solid var(--line); border-radius: 11px;
-  background: var(--field); color: var(--muted);
-  font-size: 15px; line-height: 1;
-  cursor: grab; touch-action: none;
-  -webkit-user-select: none; user-select: none;
-  -webkit-touch-callout: none;
-}
-body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
-.grip:active { transform: scale(.94); }
-.cat-ren { color: #0B7A6E; cursor: pointer; }
-[data-theme="dark"] .cat-ren { color: #5EDBC9; }
-/* هایلایت کاشی پس از «جابه‌جایی» از منوی لمس طولانی */
-.flash-tile a { animation: tileFlash 1.4s ease-out; }
-@keyframes tileFlash { 0% { box-shadow: 0 0 0 3px var(--focus-ring); } 100% { box-shadow: 0 0 0 3px transparent; } }
-/* نوار شناور حالت ویرایش */
-#editBar {
-  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  z-index: 55;
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px;
-  border-radius: 18px;
-  background: var(--chip-on-bg); color: var(--chip-on-ink);
-  box-shadow: 0 16px 40px -14px rgba(5, 10, 25, .55);
-}
-#editBar[hidden] { display: none; }
-#editBar .eb-msg { flex: 1; font-size: 12.5px; font-weight: 700; line-height: 1.7; }
-#editBar button {
-  flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35);
-  background: rgba(255, 255, 255, .14); color: inherit; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
-}
-[data-theme="dark"] #editBar button { border-color: rgba(10, 16, 34, .3); background: rgba(10, 16, 34, .08); }
-#editBar #ebDone { background: var(--focus); color: #fff; border-color: transparent; }
 /* منوی لمس طولانی روی کاشی */
 .ctx-list { display: flex; flex-direction: column; margin-top: 4px; }
 .ctx-item {
@@ -708,6 +613,10 @@ body.edit-mode .grip, body.edit-mode .cat-ren { display: grid; }
   box-shadow: var(--shadow-soft);
 }
 .fav-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 900; color: #5D3475; }
+/* فلشِ این پنل هم مثل بقیه در انتهای ردیف (مرز کادر) می‌نشیند */
+.fav-head .chev { margin-inline-start: auto; color: #8A5BA8; }
+[data-theme="dark"] .fav-head .chev { color: #C9A0E0; }
+.fav-panel.collapsed .fav-head { margin-bottom: 0; }
 .fav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .fav-item {
   min-width: 0; min-height: 70px; padding: 10px 3px 9px;
@@ -824,7 +733,7 @@ body.searching #notePanel { display: none; }
 .backup-row button:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
 .backup-row button:active { transform: scale(.96); }
 
-/* یادداشت بالای فرم افزودن لینک */
+/* یادداشت بالای فرم دیالوگ‌ها */
 .dlg-note { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.9; }
 
 /* نتیجهٔ خالی */
@@ -1134,24 +1043,15 @@ dialog.sheet::before {
 .qb-info b { display: block; font-size: 11.5px; margin-bottom: 1px; }
 .qb-info span { display: block; font-size: 10px; line-height: 1.8; color: var(--muted); }
 
-/* ───────── نمای فهرستی کاشی‌ها ───────── */
-/* نوار ابزار در همهٔ عرض‌ها یک ردیف است: دکمه‌های کوچک داخل همان مستطیل ابزار؛ ردیف دوم حذف شد */
+/* روی صفحه‌های خیلی باریک، دکمه‌های داخل کادر جستجو کوچک‌تر می‌شوند تا جای متن جستجو کم نشود */
 @media (max-width: 349px) {
-  .t-btn { width: 29px; font-size: 15px; }
-  .t-btn svg { width: 16px; height: 16px; }
-  #searchInput { padding: 0 38px 0 34px; font-size: 14px; }
+  .s-btn { width: 30px; height: 30px; margin-top: -15px; font-size: 15px; }
+  .s-btn svg { width: 16px; height: 16px; }
+  #themeBtn { left: 40px; }
+  #upBtn { left: 72px; }
+  #voiceBtn { left: 104px; }
+  #searchInput { padding: 0 38px 0 138px; font-size: 14px; }
 }
-body.list-view #cats .grid { display: flex; flex-direction: column; gap: 7px; }
-body.list-view .tile a {
-  flex-direction: row; align-items: center; gap: 12px;
-  padding: 9px 12px; padding-inline-end: 50px;
-  text-align: start; border-radius: 16px;
-}
-body.list-view .tile .mono { flex: none; }
-body.list-view .tile .name { flex: 1; -webkit-line-clamp: 1; font-size: 13.5px; padding: 0; }
-body.list-view .del-btn, body.list-view .edit-btn { top: 50%; margin-top: -12px; }
-body.list-view .del-btn { left: 9px; }
-body.list-view .edit-btn { left: 39px; }
 
 /* ───────── توست اطلاع‌رسانی ───────── */
 .toast-wrap {
@@ -1160,8 +1060,7 @@ body.list-view .edit-btn { left: 39px; }
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   width: max-content; max-width: min(92vw, 440px); pointer-events: none;
 }
-/* در حالت ویرایش توست بالای نوار شناور می‌ایستد تا روی دکمه‌ها نیفتد */
-body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
 .toast {
   max-width: 100%; padding: 10px 18px; border-radius: 999px; text-align: center;
   background: #14214D; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.7;
@@ -1170,19 +1069,6 @@ body.edit-mode .toast-wrap { bottom: calc(74px + env(safe-area-inset-bottom, 0px
 }
 [data-theme="dark"] .toast { background: #E9EDFF; color: #0A1022; }
 .toast.show { opacity: 1; transform: none; }
-.toast.undo {
-  display: flex; align-items: center; gap: 12px; text-align: right; pointer-events: auto;
-  padding: 8px 8px 8px 10px;
-}
-.toast.undo .undo-msg { flex: 1; text-align: right; }
-.toast .undo-btn {
-  flex: none; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45);
-  background: rgba(255,255,255,.14); color: inherit; font: inherit; font-size: 12.5px; font-weight: 800;
-  cursor: pointer; transition: background .15s, transform .15s;
-}
-.toast .undo-btn:hover { background: rgba(255,255,255,.28); transform: scale(1.05); }
-[data-theme="dark"] .toast .undo-btn { border-color: rgba(10,16,34,.35); background: rgba(10,16,34,.08); }
-[data-theme="dark"] .toast .undo-btn:hover { background: rgba(10,16,34,.18); }
 
 /* ───────── راهنمای میانبرها (پانوشت) ───────── */
 .kbd-hint { margin-top: 8px; font-size: 11.5px; line-height: 2; color: var(--muted); }
@@ -1323,8 +1209,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
 [data-theme="dark"] a.tk { background: rgba(255, 255, 255, .05); box-shadow: none; }
 .tk-v { font-weight: 800; letter-spacing: -.01em; }
 
-/* نوار ابزار */
-.bar .search-row { border-radius: 20px; box-shadow: var(--shadow-lift); }
+/* کادر جستجو تنها بدنهٔ ردیف بالای پنل است؛ سایهٔ بیرونی اضافه حذف شد */
 
 /* ورود نرم محتوا */
 @media (prefers-reduced-motion: no-preference) {
@@ -1357,14 +1242,16 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
 <header class="hero hdr collapsed" id="hdr">
   <span class="orb o1" aria-hidden="true"></span>
   <span class="orb o2" aria-hidden="true"></span>
-  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrBody">
-    <span class="g1" id="g1">میز کار</span>
-    <span class="hdr-time" id="hdrTime" dir="ltr"></span>
+  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrBody" aria-label="بازکردن یا بستن پنل خوش‌آمد">
+    <span class="g2" id="g2">علی جان، خوش آمدید</span>
     <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="body" id="hdrBody"><div class="inner">
   <button class="install-btn" id="installBtn" type="button" hidden>📲 نصب برنامه</button>
-  <h1 id="greet"><span class="g2" id="g2">علی رأفتی</span></h1>
+  <a class="hero-cal" href="https://badesaba.ir/" aria-label="تقویم، ساعت و آب‌وهوا در باد صبا">
+    <span class="hero-dates"><span class="date" id="date"></span><span class="date-g" id="dateG"></span></span>
+    <span class="time" id="time"></span>
+  </a>
   <div class="shift-cal">
     <button class="shift-side" id="shiftPill" type="button" aria-label="جزئیات شیفت کاری"><span id="shiftIcon" aria-hidden="true">🌙</span><span class="shift-lines"><span id="shiftText"></span><span id="shiftText2"></span></span></button>
     <button class="wx-side" id="wxPill" type="button" hidden aria-label="نمایش جزئیات آب‌وهوای مشهد">
@@ -1375,10 +1262,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     </button>
   </div>
   <div class="occ" id="occ" hidden></div>
-  <a class="hero-cal" href="https://badesaba.ir/" aria-label="تقویم، ساعت و آب‌وهوا در باد صبا">
-    <span class="hero-dates"><span class="date" id="date"></span><span class="date-g" id="dateG"></span></span>
-    <span class="time" id="time"></span>
-  </a>
   </div></div>
 </header>
 
@@ -1388,19 +1271,14 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       <div class="search">
         <svg class="s-icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input id="searchInput" type="search" dir="auto" placeholder="جستجو…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="جستجو در همهٔ لینک‌ها">
-        <button class="chips-toggle" id="chipsToggle" type="button" aria-expanded="false" aria-controls="chipsBody" aria-label="بازکردن یا بستن جدول دسته‌ها" title="نمایش دسته‌ها"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="clear" id="clearBtn" type="button" aria-label="پاک کردن جستجو"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="tools" role="toolbar" aria-label="ابزارهای نوار بالا">
-        <button class="t-btn" id="voiceBtn" type="button" aria-label="جستجوی صوتی" title="جستجوی صوتی">🎙️</button>
-        <button class="t-btn" id="addLinkBtn" type="button" aria-label="افزودن لینک جدید" title="افزودن لینک جدید به «لینک‌های من»">＋</button>
-        <button class="t-btn" id="editBtn" type="button" aria-label="حالت ویرایش: مرتب‌سازی و حذف کاشی‌ها" title="حالت ویرایش: مرتب‌سازی و حذف کاشی‌ها" aria-pressed="false">✎</button>
-        <button class="t-btn up-btn" id="upBtn" type="button" aria-label="برگشت به بالای صفحه" title="برگشت به بالای صفحه"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
-        <button class="t-btn" id="viewBtn" type="button" aria-label="تغییر نمای کاشی‌ها" title="نمایش فهرستی" aria-pressed="false"><span class="vb" aria-hidden="true">☰</span></button>
-        <button class="t-btn" id="themeBtn" type="button" aria-label="تغییر تم روشن/تیره" title="تغییر تم روشن/تیره">
+        <button class="s-btn up-btn" id="upBtn" type="button" aria-label="برگشت به بالای صفحه" title="برگشت به بالای صفحه"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+        <button class="s-btn" id="themeBtn" type="button" aria-label="تغییر تم روشن/تیره" title="تغییر تم روشن/تیره">
           <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
+        <button class="s-btn" id="voiceBtn" type="button" aria-label="جستجوی صوتی" title="جستجوی صوتی">🎙️</button>
+        <button class="chips-toggle" id="chipsToggle" type="button" aria-expanded="false" aria-controls="chipsBody" aria-label="بازکردن یا بستن پنل دسته‌ها" title="دسته‌ها"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
     <div class="status" id="status" aria-live="polite"></div>
@@ -1516,7 +1394,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     </div></div>
   </section>
 
-  <section class="panel cat note-panel" id="notePanel" style="--h:210">
+  <section class="panel cat note-panel collapsed" id="notePanel" style="--h:210">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-notes">
       <span class="badge" aria-hidden="true">📝</span>
       <span class="cat-name">دفترچهٔ من — کارها و یادداشت</span>
@@ -1542,7 +1420,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   </section>
 
   <section class="fav-panel collapsed" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
-    <div class="fav-head">📌 سایت‌های موردعلاقه</div>
+    <div class="fav-head">📌 سایت‌های موردعلاقه<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="body" id="favBody"><div class="inner">
     <div class="fav-grid" id="favGrid"></div>
     </div></div>
@@ -1601,6 +1479,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://m.easytrader.ir/market-watch" data-search="بورس ایزی خرید تریدر مفید"><span class="mono" aria-hidden="true">ا</span><span class="name">ایزی تریدر</span></a></div>
         <div class="tile"><a href="https://kiantrader.ir/pwa/login" data-search="کیان تریدر کیان کارگزاری بورس سهام خرید"><span class="mono" aria-hidden="true">ک</span><span class="name">کیان تریدر</span></a></div>
         <div class="tile"><a href="https://pwa.bidartrader.ir/" data-search="خرید نقره اقتصادبیدار بورس سهام"><span class="mono" aria-hidden="true">ا</span><span class="name">اقتصادبیدار</span></a></div>
+        <div class="tile"><a href="https://my.ebidar.com/dashboard/home" data-search="پنل ابیدار مای ابیدار بیدار تریدر داشبورد کارگزاری سهام"><span class="mono" aria-hidden="true">ا</span><span class="name">پنل ابیدار</span></a></div>
         <div class="tile"><a href="https://smobilepro.mobinsb.ir/" data-search="خرید بورس مبین سرمایه"><span class="mono" aria-hidden="true">م</span><span class="name">مبین سرمایه</span></a></div>
         <div class="tile"><a href="https://online.agah.com/" data-search="خرید آگاه بورس سهام"><span class="mono" aria-hidden="true">آ</span><span class="name">آساتریدر</span></a></div>
         <div class="tile"><a href="https://my.agah.com/" data-search="خرید آگاه من بورس سهام"><span class="mono" aria-hidden="true">آ</span><span class="name">آگاه من</span></a></div>
@@ -1873,25 +1752,13 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
 
 <footer class="foot">
   <p id="summary"></p>
-  <p class="kbd-hint">میانبرهای صفحه‌کلید: <kbd>/</kbd> جستجو، <kbd>t</kbd> تم روشن و تیره، <kbd>e</kbd> حالت ویرایش و مرتب‌سازی، <kbd>n</kbd> لینک جدید، <kbd>l</kbd> نمای شبکه‌ای و فهرستی، <kbd>u</kbd> برگشت به بالا، <kbd>?</kbd> راهنما</p>
+  <p class="kbd-hint">میانبرهای صفحه‌کلید: <kbd>/</kbd> جستجو، <kbd>t</kbd> تم روشن و تیره، <kbd>u</kbd> برگشت به بالا، <kbd>?</kbd> راهنما</p>
   <p class="geo-line">📍 موقعیت پیش‌فرض برنامه: مشهد — ۳۶٫۲۹۷۲ شمالی، ۵۹٫۶۰۶۷ شرقی (با دکمهٔ «موقعیت من» در اوقات شرعی قابل تغییر است)</p>
   <div class="backup-row">
-    <button type="button" id="bkExport">↓ پشتیبان‌گیری از تنظیمات</button>
-    <button type="button" id="bkImport">↑ بازیابی پشتیبان</button>
     <button type="button" id="bkRestore" hidden>↺ برگرداندن لینک‌های حذف‌شده</button>
-    <input type="file" id="bkFile" accept=".json,application/json" hidden>
   </div>
   <p>🌸 اختصاصی علی رأفتی</p>
 </footer>
-
-<!-- نوار حالت ویرایش: جابه‌جایی کاشی‌ها و دسته‌ها با کشیدن -->
-<div id="editBar" hidden>
-  <span class="eb-msg">کاشی‌ها را بکش و رها کن؛ دسته‌ها را با ⠿ جابه‌جا کن و با ✎ نامشان را عوض کن</span>
-  <span class="eb-btns">
-    <button type="button" id="ebReset">بازنشانی ترتیب</button>
-    <button type="button" id="ebDone">تمام شد ✓</button>
-  </span>
-</div>
 
 <dialog class="sheet" id="shiftDlg"><div class="sheet-in">
   <div class="sheet-head"><h2>شیفت کاری</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1915,17 +1782,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   </div>
 </div></dialog>
 
-<dialog class="sheet" id="addDlg"><div class="sheet-in">
-  <div class="sheet-head"><h2 id="addDlgTitle">افزودن لینک</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <p class="dlg-note">دسته را از فهرست انتخاب کن تا لینک به همان دسته اضافه شود؛ مثل بقیهٔ سایت‌ها می‌توانی سنجاقشان کنی، در جستجو پیدا می‌شوند و هر وقت خواستی ویرایش یا حذفشان کنی. فقط روی همین دستگاه ذخیره می‌شوند.</p>
-  <form class="form" id="addForm" novalidate>
-    <label>اسم لینک<input type="text" id="addName" maxlength="60" placeholder="مثلاً: سایت شرکت اتوبوس" autocomplete="off"></label>
-    <label>آدرس<input type="url" id="addUrl" dir="ltr" inputmode="url" placeholder="example.com"></label>
-    <label>دسته<select id="addCat"></select></label>
-    <div class="btns"><button class="btn primary" type="submit" id="addSave">افزودن</button><button class="btn" type="button" data-close>انصراف</button></div>
-  </form>
-</div></dialog>
-
 <dialog class="sheet" id="wxDlg"><div class="sheet-in">
   <div class="sheet-head"><h2 id="wxDlgTitle">آب‌وهوای مشهد</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <p class="big" id="wxNow">در حال دریافت…</p>
@@ -1939,9 +1795,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   <div class="sheet-head"><h2>راهنمای میانبرها و موقعیت</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="kbd-row"><kbd>/</kbd><div class="what">رفتن به جستجو</div></div>
   <div class="kbd-row"><kbd>t</kbd><div class="what">تغییر تم روشن و تیره</div></div>
-  <div class="kbd-row"><kbd>e</kbd><div class="what">حالت ویرایش: مرتب‌سازی کاشی‌ها و دسته‌ها، حذف و تغییر نام</div></div>
-  <div class="kbd-row"><kbd>n</kbd><div class="what">افزودن لینک جدید</div></div>
-  <div class="kbd-row"><kbd>l</kbd><div class="what">تغییر نمای شبکه‌ای و فهرستی</div></div>
   <div class="kbd-row"><kbd>u</kbd><div class="what">برگشت به بالای صفحه</div></div>
   <div class="kbd-row"><kbd>?</kbd><div class="what">نمایش همین راهنما</div></div>
   <p class="owq-note">📍 موقعیت جغرافیایی پیش‌فرض برنامه: مشهد — ۳۶٫۲۹۷۲ شمالی، ۵۹٫۶۰۶۷ شرقی. اوقات شرعی، جهت قبله و آب‌وهوا بر همین پایه حساب می‌شوند؛ با دکمهٔ «📍 موقعیت من» در بخش اوقات شرعی می‌توانی موقعیت خودت را جایگزین کنی و با چیپ کنارش به مشهد برگردی. اگر مرورگر اجازهٔ GPS نداد (مثلاً فایل به‌صورت محلی باز شده باشد)، برنامه خودکار با موقعیت تقریبی اینترنت (IP) ادامه می‌دهد؛ دقتش حدود یک شهر است.</p>
@@ -1952,30 +1805,9 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   <div class="sheet-head"><h2 id="ctxName">کاشی</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="ctx-list">
     <button class="ctx-item" type="button" id="ctxPin">📌 سنجاق کردن</button>
-    <button class="ctx-item" type="button" id="ctxEdit" hidden>✎ ویرایش لینک</button>
-    <button class="ctx-item danger" type="button" id="ctxDel">🗑 حذف…</button>
-    <button class="ctx-item" type="button" id="ctxSort">↕ جابه‌جایی کاشی‌ها</button>
     <button class="ctx-item" type="button" data-close>انصراف</button>
   </div>
 </div></dialog>
-
-<!-- تأیید حذف -->
-<dialog class="sheet" id="delDlg"><div class="sheet-in">
-  <div class="sheet-head"><h2>حذف لینک</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <p class="big" id="delMsg"></p>
-  <p class="dlg-note" id="delNote"></p>
-  <div class="btns"><button class="btn danger" type="button" id="delYes">حذف</button><button class="btn" type="button" data-close>انصراف</button></div>
-</div></dialog>
-
-<!-- تغییر نام دسته -->
-<dialog class="sheet" id="renDlg"><div class="sheet-in">
-  <div class="sheet-head"><h2>تغییر نام دسته</h2><button class="x-btn" type="button" data-close aria-label="بستن"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <form class="form" id="renForm" novalidate>
-    <label>اسم جدید دسته<input type="text" id="renName" maxlength="40" autocomplete="off"></label>
-    <div class="btns"><button class="btn primary" type="submit">ذخیره</button><button class="btn" type="button" data-close>انصراف</button></div>
-  </form>
-</div></dialog>
-
 
 <script>
 (function () {
@@ -2014,18 +1846,17 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   var themeMeta = $('meta[name="theme-color"]');
   function tick() {
     var d = new Date();
-    var g = greeting(d.getHours());
+    var g = greeting(d.getHours());   /* فقط برای رنگ آسمان و تم؛ متنِ سلام دیگر وابسته به ساعت نیست */
     var sky = skyFor(g);
     $('.hero').style.setProperty('--sky', sky);
     if (themeMeta) themeMeta.setAttribute('content', sky);
-    $('#g1').textContent = g; $('#g2').textContent = NAME + ' جان، خوش آمدید';
+    $('#g2').textContent = NAME + ' جان، خوش آمدید';
     if (dateFmt) {
       var p = {};
       dateFmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
       $('#date').textContent = p.weekday + ' ' + p.day + ' ' + p.month + ' ' + p.year;
       if (gFmt) $('#dateG').textContent = gFmt.format(d);
       $('#time').textContent = timeFmt.format(d);
-      var ht = $('#hdrTime'); if (ht) ht.textContent = timeFmt.format(d);
     }
   }
   tick(); setInterval(tick, 30000);
@@ -2064,33 +1895,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     a.appendChild(m);
     a.appendChild(el('span', 'name', l.n));
     t.appendChild(a);
-    var d = el('button', 'del-btn', '×');
-    d.type = 'button';
-    d.setAttribute('aria-label', 'حذف ' + l.n);
-    d.addEventListener('click', function (ev) {
-      ev.preventDefault(); ev.stopPropagation();
-      confirmDelete(l.n, DEL_NOTE_CUSTOM, function () { deleteCustomTile(l, t); });
-    });
-    t.appendChild(d);
-    var ed = el('button', 'edit-btn', '✎');
-    ed.type = 'button';
-    ed.setAttribute('aria-label', 'ویرایش ' + l.n);
-    ed.title = 'ویرایش این لینک';
-    ed.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openEdit(l, t); });
-    t.appendChild(ed);
     return t;
-  }
-  /* ویرایش لینک شخصی: همان فرمِ «افزودن لینک» با مقادیر پرشده باز می‌شود */
-  var editTarget = null;   /* { l, t } هنگام ویرایش */
-  function openEdit(l, t) {
-    editTarget = { l: l, t: t };
-    $('#addDlgTitle').textContent = 'ویرایش لینک';
-    $('#addSave').textContent = 'ذخیرهٔ تغییرات';
-    $('#addName').value = l.n;
-    $('#addUrl').value = l.u;
-    fillCatSelect(l.cat || 'c-mine');
-    openSheet($('#addDlg'));
-    setTimeout(function () { $('#addName').focus(); }, 80);
   }
   customLinks.forEach(function (l) {
     var bid = 'b-' + String(l.cat || 'c-mine').slice(2);
@@ -2108,16 +1913,12 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     }
     if (!placed && typeof l.pos === 'number' && l.pos >= 0) { g.insertBefore(t, g.children[Math.min(l.pos, g.children.length)] || null); placed = true; }
     if (!placed) g.appendChild(t);
-    if (placed) t.setAttribute('data-keep-pos', '1');   /* مرتب‌سازِ ترتیبِ ذخیره‌شده این کاشی را جابه‌جا نکند */
   });
   if (customLinks.some(function (l) { return !l.cat || l.cat === 'c-mine'; })) showMine(true);
 
   /* ── کاشی‌ها ── */
   var cats = $$('#cats .cat');
   var tiles = $$('#cats .tile');
-  /* ترتیب پیش‌فرض فایل — قبل از هر جابه‌جایی ذخیره‌شده ثبت می‌شود تا «بازنشانی» همیشه ممکن باشد */
-  var fileCatIds = cats.map(function (s) { return s.id; });
-  var fileChipIds = $$('#chips .chip').map(function (c) { return c.getAttribute('data-target'); });
 
   /* ── حذف لینک‌های از پیش تعریف‌شده (فقط روی همین دستگاه؛ با دکمهٔ ↺ پایین صفحه برمی‌گردند) ── */
   var hiddenTiles = [];
@@ -2137,89 +1938,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   function saveDeletedCustom() { store.set('custom_deleted', JSON.stringify(deletedCustom)); }
   function restoreBtnSync() { var b = $('#bkRestore'); if (b) b.hidden = !(hiddenTiles.length || deletedCustom.length); }
 
-  /* ── حذف با تأیید + توست «برگردان» ──
-     هر دو نوع لینک (شخصی و اصلی) از همین دو تابع حذف می‌شوند؛
-     حذف بی‌درنگ انجام نمی‌شود: اول پنجرهٔ تأیید می‌آید، بعد توستِ «برگردان» */
-  var DEL_NOTE_CUSTOM = 'لینک شخصی است؛ بعد از حذف با دکمهٔ «برگردان» یا ↺ پایین صفحه برمی‌گردد.';
-  var DEL_NOTE_PREDEF = 'این لینک از لینک‌های اصلی برنامه است و فقط روی همین دستگاه پنهان می‌شود؛ با دکمهٔ ↺ پایین صفحه برمی‌گردد.';
-  function deleteCustomTile(l, t) {
-    var wasPinned = favs.indexOf(l.u) > -1;
-    customLinks = customLinks.filter(function (x) { return x.u !== l.u; });
-    /* جای قبلی برای بازگشت دقیق: کاشیِ قبلی (با href) و شمارهٔ جایگاه در شبکه */
-    var g0 = t.parentNode;
-    var sib = g0 ? Array.prototype.slice.call(g0.children) : [];
-    var idx = sib.indexOf(t);
-    var pa = idx > 0 && sib[idx - 1] ? $('a', sib[idx - 1]) : null;
-    deletedCustom.push({ n: l.n, u: l.u, cat: l.cat || 'c-mine', pos: idx > -1 ? idx : null, prev: pa ? pa.getAttribute('href') : '' });
-    saveCustomLinks(); saveDeletedCustom();
-    if (wasPinned) { favs.splice(favs.indexOf(l.u), 1); store.set('pinned_sites', JSON.stringify(favs)); }
-    var ti = tiles.indexOf(t); if (ti > -1) tiles.splice(ti, 1);
-    var home = t.parentNode, next = t.nextSibling;
-    t.remove();
-    refreshCounts(); renderFavs();
-    if (!customLinks.length && !document.body.classList.contains('searching')) showMine(false);
-    restoreBtnSync();
-    showUndoToast('«' + l.n + '» حذف شد', function () {
-      var di = deletedCustom.map(function (x) { return x.u; }).indexOf(l.u);
-      if (di > -1) { deletedCustom.splice(di, 1); saveDeletedCustom(); }
-      customLinks.push(l); saveCustomLinks();
-      if (wasPinned) { favs.push(l.u); store.set('pinned_sites', JSON.stringify(favs)); renderFavs(); }
-      if (home) home.insertBefore(t, next || null);
-      if (tiles.indexOf(t) < 0) tiles.push(t);
-      refreshCounts(); renderFavs();
-      if (!l.cat || l.cat === 'c-mine') showMine(true);
-      restoreBtnSync();
-      showToast('«' + l.n + '» برگشت ✓');
-    });
-  }
-  function deletePredefinedTile(t, href, nm) {
-    if (hiddenTiles.indexOf(href) < 0) hiddenTiles.push(href);
-    saveHidden();
-    var i = tiles.indexOf(t); if (i > -1) tiles.splice(i, 1);
-    var fi = favs.indexOf(href); var wasPinned = fi > -1;
-    if (wasPinned) { favs.splice(fi, 1); store.set('pinned_sites', JSON.stringify(favs)); renderFavs(); }
-    var home = t.parentNode, next = t.nextSibling;
-    t.remove();
-    refreshCounts();
-    restoreBtnSync();
-    showUndoToast('«' + nm + '» حذف شد', function () {
-      var hi = hiddenTiles.indexOf(href);
-      if (hi > -1) { hiddenTiles.splice(hi, 1); saveHidden(); }
-      if (wasPinned) { favs.push(href); store.set('pinned_sites', JSON.stringify(favs)); renderFavs(); }
-      if (home) home.insertBefore(t, next || null);
-      if (tiles.indexOf(t) < 0) tiles.splice(Math.min(i < 0 ? tiles.length : i, tiles.length), 0, t);
-      refreshCounts();
-      restoreBtnSync();
-      showToast('«' + nm + '» برگشت ✓');
-    });
-  }
-  var pendingDelete = null;
-  function confirmDelete(name, note, fn) {
-    pendingDelete = fn;
-    $('#delMsg').textContent = '«' + name + '» حذف شود؟';
-    $('#delNote').textContent = note;
-    openSheet($('#delDlg'));
-  }
-  $('#delYes').addEventListener('click', function () {
-    var d = $('#delDlg'); if (d.close) d.close(); else d.removeAttribute('open');
-    var f = pendingDelete; pendingDelete = null;
-    if (f) f();
-  });
-  function attachHide(t) {
-    var a = $('a', t);
-    if (!a || $('.del-btn', t) || $('.hide-btn', t)) return;   /* لینک شخصی دکمهٔ حذف خودش را دارد */
-    var href = a.getAttribute('href');
-    var nmEl = $('.name', t); var nm = nmEl ? nmEl.textContent.trim() : href;
-    var h = el('button', 'del-btn', '×');
-    h.type = 'button';
-    h.setAttribute('aria-label', 'حذف ' + nm);
-    h.title = 'حذف این لینک';
-    h.addEventListener('click', function (ev) {
-      ev.preventDefault(); ev.stopPropagation();
-      confirmDelete(nm, DEL_NOTE_PREDEF, function () { deletePredefinedTile(t, href, nm); });
-    });
-    t.appendChild(h);
-  }
   tiles.slice().forEach(function (t) {
     var a = $('a', t);
     if (a && hiddenTiles.indexOf(a.getAttribute('href')) > -1) {
@@ -2240,19 +1958,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     setTimeout(function () { location.reload(); }, 700);
   });
 
-  /* فهرست دسته‌ها برای فرم «افزودن/ویرایش لینک» */
-  function fillCatSelect(sel) {
-    var s = $('#addCat'); if (!s) return;
-    s.textContent = '';
-    $$('#cats .cat').forEach(function (sec) {
-      var nm = $('.cat-name', sec); if (!nm) return;
-      var o = el('option', '', nm.textContent.trim());
-      o.value = sec.id;
-      if (sel ? sec.id === sel : sec.id === 'c-mine') o.selected = true;
-      s.appendChild(o);
-    });
-  }
-  /* افزودن دستی لینک ساده‌تر شود: شمارندهٔ دسته و حرف اولِ کاشی خودکار پر می‌شوند */
   cats.forEach(function (c) { var n = $$('.tile', c).length; c.setAttribute('data-total', n); $('.count', c).textContent = fa(n); });
   tiles.forEach(function (t) { var m = $('.mono', t); if (m && !m.textContent.trim()) m.textContent = Array.from($('.name', t).textContent.trim())[0] || '•'; });
 
@@ -2291,305 +1996,13 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     renderFavs();
     showToast(favs.indexOf(href) > -1 ? '📌 سنجاق شد — بالای صفحه نمایش داده می‌شود' : 'از سنجاق‌ها برداشته شد');
   }
-  tiles.forEach(attachHide);
-
-  /* ── ترتیب دستی کاشی‌ها و دسته‌ها (ذخیره روی همین دستگاه) ──
-     ترتیب از آخر به اول اعمال می‌شود: هر کاشیِ موجود در فهرست، به انتهای شبکه منتقل می‌شود؛
-     کاشی‌های بیرون از فهرست (مثل لینک‌های بازیابی‌شده) اگر «جای ذخیره‌شده» دارند همان‌جا می‌مانند
-     وگرنه به انتهای دسته می‌روند — نه اولِ دسته */
-  var tileOrder = {};
-  try {
-    var _to = JSON.parse(store.get('tile_order', '{}'));
-    if (_to && typeof _to === 'object' && !Array.isArray(_to)) tileOrder = _to;
-  } catch (e) {}
-  function saveTileOrder() { store.set('tile_order', JSON.stringify(tileOrder)); }
-  var catOrder = [];
-  try {
-    var _co = JSON.parse(store.get('cat_order', '[]'));
-    if (Array.isArray(_co)) catOrder = _co.filter(function (x) { return typeof x === 'string'; });
-  } catch (e) {}
-  function saveCatOrder() { store.set('cat_order', JSON.stringify(catOrder)); }
-  function applySavedOrder() {
-    var wrap = $('#cats');
-    catOrder.forEach(function (id) { var s = document.getElementById(id); if (s && s.parentNode === wrap) wrap.appendChild(s); });
-    var chipsBox = $('#chips');
-    var chipsGrid = chipsBox && $('.chips-grid', chipsBox);
-    catOrder.forEach(function (id) {
-      var ch = chipsBox && $('.chip[data-target="' + id + '"]', chipsBox);
-      if (ch) (chipsGrid || chipsBox).appendChild(ch);
-    });
-    $$('#cats .body').forEach(function (b) {
-      var g = $('.grid', b); if (!g) return;
-      var list = Array.isArray(tileOrder[b.id]) ? tileOrder[b.id] : [];
-      list.forEach(function (href) {
-        $$('.tile', g).some(function (x) {
-          var a = $('a', x);
-          if (a && a.getAttribute('href') === href) { g.appendChild(x); return true; }
-          return false;
-        });
-      });
-      /* کاشی‌های بیرون از فهرست: بازیابی‌شدهٔ صاحب‌جایگاه بعداً کنار همسایهٔ قدیمش می‌نشیند؛ بقیه به ته دسته می‌روند */
-      $$('.tile', g).forEach(function (x) {
-        if (x.hasAttribute('data-keep-pos')) return;
-        var a = $('a', x);
-        if (!a || list.indexOf(a.getAttribute('href')) < 0) g.appendChild(x);
-      });
-      /* بازیابی‌شده‌ها بعد از همهٔ مرتب‌سازی‌ها کنار «کاشیِ قبلی» قدیم‌شان می‌نشینند؛
-         اگر href در ترتیب ذخیره‌شده باشد، همان ترتیبِ ذخیره‌شده ملاک است */
-      $$('.tile[data-keep-pos]', g).forEach(function (x) {
-        var a = $('a', x); if (!a) return;
-        var href = a.getAttribute('href');
-        if (list.indexOf(href) > -1) return;
-        var rec = null;
-        customLinks.forEach(function (cl) { if (cl.u === href) rec = cl; });
-        if (!rec || !rec.prev) return;
-        var ref = null;
-        $$('.tile', g).some(function (y) {
-          if (y === x) return false;
-          var ya = $('a', y);
-          if (ya && ya.getAttribute('href') === rec.prev) { ref = y; return true; }
-          return false;
-        });
-        if (ref) g.insertBefore(x, ref.nextSibling);
-      });
-    });
-  }
-  function saveOrders() {
-    tileOrder = {};
-    $$('#cats .body').forEach(function (b) {
-      var g = $('.grid', b); if (!g) return;
-      tileOrder[b.id] = $$('.tile a', g).map(function (a) { return a.getAttribute('href'); });
-    });
-    saveTileOrder();
-    catOrder = $$('#cats .cat').map(function (s) { return s.id; });
-    saveCatOrder();
-  }
-  applySavedOrder();
-  tiles = $$('#cats .tile');   /* ترتیب آرایهٔ کاشی‌ها با ترتیب تازهٔ صفحه هماهنگ شود */
-
-  /* ── نام شخصی دسته‌ها (در حالت ویرایش با ✎ کنار شمارنده عوض می‌شود) ── */
-  var catNames = {};
-  try {
-    var _cn = JSON.parse(store.get('cat_names', '{}'));
-    if (_cn && typeof _cn === 'object' && !Array.isArray(_cn)) catNames = _cn;
-  } catch (e) {}
-  function saveCatNames() { store.set('cat_names', JSON.stringify(catNames)); }
-  function applyCatNames() {
-    $$('#cats .cat').forEach(function (sec) {
-      var nm = catNames[sec.id]; if (!nm) return;
-      var n0 = $('.cat-name', sec); if (n0) n0.textContent = nm;
-      var ch = $('.chip[data-target="' + sec.id + '"]');
-      if (ch && ch.firstChild && ch.firstChild.nodeType === 3) ch.firstChild.nodeValue = nm;
-    });
-  }
-  /* یک‌بار در نسخهٔ ۳۶: ترتیب و نام‌های ذخیره‌شدهٔ قدیمی با چیدمان تازهٔ فایل هم‌رو می‌شوند
-     (اولویت‌های تازه: بانکی، بورس، اپراتورها، نقشه، طلا و دلار، بروکرها و صرافی‌ها، دولت، …)
-     بعد از همین یک بار، ترتیب و نام شخصی خودِ کاربر دوباره ملاک است */
-  (function () {
-    var VER = 'layout-v36';
-    if (store.get('layout_ver') !== VER) {
-      store.set('layout_ver', VER);
-      catOrder = []; saveCatOrder();
-      delete catNames['c-forex']; delete catNames['c-prices']; saveCatNames();
-      var to = tileOrder['b-operators'];
-      if (Array.isArray(to)) {
-        var i = to.indexOf('https://my.rightel.ir/main/dashboard');
-        if (i > 0) to.splice(i, 1);
-        if (i !== 0) to.unshift('https://my.rightel.ir/main/dashboard');
-        saveTileOrder();
-      }
-      /* دسته‌ها و چیپ‌ها دوباره به ترتیب پیش‌فرض فایل برگردند (applySavedOrder با فهرست خالی چیزی جابه‌جا نمی‌کند) */
-      var wrap = $('#cats');
-      fileCatIds.forEach(function (id) { var s = document.getElementById(id); if (s && s.parentNode === wrap) wrap.appendChild(s); });
-      var chipsBox = $('#chips');
-      var chipsGrid = chipsBox && $('.chips-grid', chipsBox);
-      fileChipIds.forEach(function (id) { var ch = chipsBox && $('.chip[data-target="' + id + '"]', chipsBox); if (ch) (chipsGrid || chipsBox).appendChild(ch); });
-      applySavedOrder();
-    }
-  })();
-  /* یک‌بار: «کیان تریدر» بعد از سه لینک مفید (برای گوشی‌هایی که چیدمان ذخیره‌شده دارند)؛ ترتیب شخصی بقیه دست‌نخورده می‌ماند */
-  (function () {
-    if (store.get('mig_kian_v1') === '1') return;
-    store.set('mig_kian_v1', '1');
-    var KIAN = 'https://kiantrader.ir/pwa/login', EASY = 'https://m.easytrader.ir/market-watch';
-    var to = tileOrder['b-bourse'];
-    if (!Array.isArray(to)) return;
-    var k = to.indexOf(KIAN); if (k > -1) to.splice(k, 1);
-    var e = to.indexOf(EASY);
-    if (e > -1) to.splice(e + 1, 0, KIAN); else to.push(KIAN);
-    saveTileOrder(); applySavedOrder();
-  })();
-  applyCatNames();
-  var renSec = null;
-  document.addEventListener('click', function (ev) {
-    var r = ev.target.closest('#cats .cat-head .cat-ren');
-    if (!r) return;
-    ev.preventDefault(); ev.stopPropagation();
-    renSec = r.closest('.cat');
-    $('#renName').value = catNames[renSec.id] || $('.cat-name', renSec).textContent.trim();
-    openSheet($('#renDlg'));
-    setTimeout(function () { $('#renName').focus(); }, 80);
-  });
-  $('#renForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!renSec) return;
-    var v = $('#renName').value.trim(); if (!v) return;
-    catNames[renSec.id] = v; saveCatNames(); applyCatNames();
-    var d = $('#renDlg'); if (d.close) d.close(); else d.removeAttribute('open');
-    showToast('نام دسته به «' + v + '» تغییر کرد ✓');
-  });
-
-  /* ── حالت ویرایش، کشیدن‌ورهاکردن و منوی لمس طولانی ──
-     • دکمهٔ ✎ نوار بالا: حالت ویرایش را روشن/خاموش می‌کند (مثل دکمهٔ ＋ افزودن لینک، یک گزینهٔ مجزا)
-     • در حالت ویرایش: کاشی‌ها با کشیدن جابه‌جا می‌شوند، × حذف و ✎ ویرایش هر کاشی پیدا می‌شود،
-       دسته‌ها با دستگیرهٔ ⠿ جابه‌جا و با ✎ تغییر نام می‌شوند؛ ترتیب بعد از رهاکردن ذخیره می‌شود
-     • در حالت عادی: نگه‌داشتن انگشت (یا کلیک راست) روی هر کاشی منوی سنجاق/ویرایش/حذف/جابه‌جایی را باز می‌کند */
-  $$('#cats .cat-head').forEach(function (h) {
-    var g = el('span', 'grip', '⠿');
-    g.setAttribute('aria-hidden', 'true');
-    g.title = 'جابه‌جایی این دسته';
-    h.insertBefore(g, h.firstChild);
-    var cnt = $('.count', h);
-    if (cnt) { var rn = el('span', 'cat-ren', '✎'); rn.title = 'تغییر نام این دسته'; h.insertBefore(rn, cnt); }
-  });
-  function syncChipsOrder() {
-    var box = $('#chips');
-    var grid = box && $('.chips-grid', box);
-    $$('#cats .cat').forEach(function (sec) {
-      var ch = box && $('.chip[data-target="' + sec.id + '"]', box);
-      if (ch) (grid || box).appendChild(ch);
-    });
-  }
-
-  var editBtnEl = $('#editBtn');
-  function setEdit(on) {
-    document.body.classList.toggle('edit-mode', on);
-    if (editBtnEl) editBtnEl.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var bar = $('#editBar'); if (bar) bar.hidden = !on;
-    if (on) { if (input.value) clearSearch(); showToast('حالت ویرایش فعال شد — کاشی را بکش و رها کن، با × حذف کن'); }
-  }
-  if (editBtnEl) editBtnEl.addEventListener('click', function () { setEdit(!document.body.classList.contains('edit-mode')); });
-  var ebDone = $('#ebDone');
-  if (ebDone) ebDone.addEventListener('click', function () {
-    setEdit(false);
-    saveOrders();
-    showToast('ترتیب کاشی‌ها و دسته‌ها ذخیره شد ✓');
-  });
-  var ebReset = $('#ebReset');
-  if (ebReset) ebReset.addEventListener('click', function () {
-    tileOrder = {}; catOrder = []; saveTileOrder(); saveCatOrder();
-    showToast('ترتیب پیش‌فرض برمی‌گردد؛ صفحه دوباره باز می‌شود…');
-    setTimeout(function () { location.reload(); }, 800);
-  });
-
-  /* موتور کشیدن با Pointer Events: هم موس و هم لمس.
-     روان‌سازی: مختصات همزادها فقط در شروع کشیدن و بعد از هر جابه‌جایی خوانده می‌شود (مختصات سند)؛
-     فریم‌های میانی محض حساب‌اند — بدون خواندن DOM — پس layout thrashing و لگ و تیک حذف می‌شود */
-  var dragState = null;
-  function docRects(els) {   /* مستطیل عناصر در مختصات سند؛ همه با هم و در یک پاس خوانده می‌شوند */
-    var sx = window.scrollX, sy = window.scrollY, out = new Array(els.length);
-    for (var i = 0; i < els.length; i++) {
-      var r = els[i].getBoundingClientRect();
-      out[i] = { left: r.left + sx, right: r.right + sx, top: r.top + sy, bottom: r.bottom + sy };
-    }
-    return out;
-  }
-  function measureDragged(s) {   /* تبدیل موقتاً برداشته می‌شود، جای پایهٔ کاشی و مختصات همزادها یک‌جا تازه می‌شود */
-    s.el.style.transform = '';
-    var rects = docRects(s.sibEls.concat([s.el]));
-    s.sibRects = rects.slice(0, s.sibEls.length);
-    var r = rects[rects.length - 1];
-    s.baseX = r.left; s.baseY = r.top;
-    s.el.style.transform = 'translate(' + (s.lastX - s.sx) + 'px,' + (s.lastY - s.sy) + 'px)';
-  }
-  function dragStep() {
-    if (!dragState) return;
-    var s = dragState;
-    if (s.started) {
-      var m = 64, y = s.lastY, sp = 0;
-      if (y < m) sp = -Math.min(22, (m - y) / 3);
-      else if (y > window.innerHeight - m) sp = Math.min(22, (y - (window.innerHeight - m)) / 3);
-      if (sp) window.scrollBy(0, sp);   /* خودکار اسکرول لبهٔ صفحه */
-      placeDragged();   /* هر فریم: فقط نوشتن transform + محاسبهٔ مقصد از مختصات ذخیره‌شده */
-    }
-    requestAnimationFrame(dragStep);
-  }
-  function placeDragged() {
-    var s = dragState; if (!s || !s.started) return;
-    s.el.style.transform = 'translate(' + (s.lastX - s.sx) + 'px,' + (s.lastY - s.sy) + 'px)';
-    var px = s.lastX + window.scrollX, py = s.lastY + window.scrollY, ti = -1;
-    for (var i = 0; i < s.sibRects.length; i++) {
-      var rr = s.sibRects[i];
-      if (px >= rr.left && px <= rr.right && py >= rr.top && py <= rr.bottom) { ti = i; break; }
-    }
-    if (ti < 0) return;
-    var tgt = s.sibEls[ti];
-    var list = document.body.classList.contains('list-view');
-    /* قاعدهٔ لانچر: جابه‌جایی در جهت حرکت انگشت — وقتی کاشی به سمت همزاد می‌رود، با همان جابه‌جا می‌شود؛
-       بعد از جابه‌جایی جهتِ حرکتِ همین‌جهتی دیگر شرط جابه‌جایی را ندارد، پس نوسان رخ نمی‌دهد */
-    var elIsBefore = !!(s.el.compareDocumentPosition(tgt) & 4);   /* کاشیِ کشیده‌شده قبل از هدف در DOM است؟ */
-    var dxs = s.lastX - s.sx, dys = s.lastY - s.sy, swap;
-    if (s.kind === 'cat' || list) {                    /* عمودی */
-      swap = elIsBefore ? dys > 0 : dys < 0;
-      if (swap) s.el.parentNode.insertBefore(s.el, elIsBefore ? tgt.nextSibling : tgt);
-    } else if (Math.abs(dys) > Math.abs(dxs)) {        /* حرکت غالب عمودی در شبکه */
-      swap = elIsBefore ? dys > 0 : dys < 0;
-      if (swap) s.el.parentNode.insertBefore(s.el, elIsBefore ? tgt.nextSibling : tgt);
-    } else {                                           /* افقی — در RTL راست‌تر = قبل‌تر در DOM */
-      swap = elIsBefore ? dxs < 0 : dxs > 0;
-      if (swap) s.el.parentNode.insertBefore(s.el, elIsBefore ? tgt.nextSibling : tgt);
-    }
-    if (swap) {
-      if (s.kind === 'cat') syncChipsOrder();
-      measureDragged(s);   /* بعد از جابه‌جایی: یک پاس خواندن برای جای پایه و مختصات تازهٔ همزادها */
-    }
-  }
-  function onDragMove(ev) {
-    var s = dragState; if (!s || ev.pointerId !== s.id) return;
-    ev.preventDefault();
-    s.lastX = ev.clientX; s.lastY = ev.clientY;
-    if (!s.started) {
-      if (Math.abs(ev.clientX - s.sx) < 7 && Math.abs(ev.clientY - s.sy) < 7) return;
-      s.started = true;
-      s.el.classList.add('dragging');
-      document.body.classList.add('dragging-tile');
-      measureDragged(s);   /* تنها خواندن DOM در سراسر کشیدن (به‌جز بعد از جابه‌جایی‌ها) */
-    }
-    /* جای‌گذاری همان فریم را rAF انجام می‌دهد؛ اینجا فقط مختصات تازه می‌شود */
-  }
-  function onDragEnd(ev) {
-    var s = dragState; if (!s || (ev.pointerId !== undefined && ev.pointerId !== s.id)) return;
-    window.removeEventListener('pointermove', onDragMove);
-    window.removeEventListener('pointerup', onDragEnd);
-    window.removeEventListener('pointercancel', onDragEnd);
-    dragState = null;
-    if (!s.started) return;
-    s.el.classList.remove('dragging');
-    s.el.style.transform = '';
-    document.body.classList.remove('dragging-tile');
-    saveOrders();
-  }
-  function beginDrag(elm, ev, kind) {
-    if (dragState) return;
-    cancelLP();
-    var sibs = kind === 'tile' ? $$('.tile', elm.parentNode) : $$('#cats .cat');
-    var list = [];
-    for (var i = 0; i < sibs.length; i++) if (sibs[i] !== elm) list.push(sibs[i]);
-    dragState = { el: elm, kind: kind, sibEls: list, sibRects: [], baseX: 0, baseY: 0,
-      sx: ev.clientX, sy: ev.clientY, lastX: ev.clientX, lastY: ev.clientY, started: false, id: ev.pointerId };
-    window.addEventListener('pointermove', onDragMove, { passive: false });
-    window.addEventListener('pointerup', onDragEnd);
-    window.addEventListener('pointercancel', onDragEnd);
-    requestAnimationFrame(dragStep);
-  }
-
-  /* لمس طولانی: منوی کاشی — حذف بدون شلوغ‌کردن کاشی‌ها */
+  /* لمس طولانی: منوی کاشی — فقط «سنجاق کردن» و «انصراف» */
   var lpTimer = null, lpX = 0, lpY = 0, suppressNextClick = false;
   function cancelLP() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
   function startLongPress(ev) {
     cancelLP();
     var t = ev.target.closest('#cats .tile');
-    if (!t || ev.target.closest('.del-btn,.edit-btn')) return;
+    if (!t) return;
     if (ev.pointerType === 'mouse' && ev.button !== 0) return;
     lpX = ev.clientX; lpY = ev.clientY;
     lpTimer = setTimeout(function () {
@@ -2600,14 +2013,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   }
   document.addEventListener('pointerdown', function (ev) {
     suppressNextClick = false;
-    if (!document.body.classList.contains('edit-mode')) { startLongPress(ev); return; }
-    var grip = ev.target.closest('#cats .cat-head .grip');
-    if (grip) { ev.preventDefault(); beginDrag(grip.closest('.cat'), ev, 'cat'); return; }
-    var t = ev.target.closest('#cats .tile');
-    if (t && !ev.target.closest('.del-btn,.edit-btn')) {
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-      beginDrag(t, ev, 'tile');
-    }
+    startLongPress(ev);
   });
   document.addEventListener('pointermove', function (ev) {
     if (lpTimer && (Math.abs(ev.clientX - lpX) > 11 || Math.abs(ev.clientY - lpY) > 11)) cancelLP();
@@ -2621,128 +2027,29 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   }, true);
   document.addEventListener('contextmenu', function (ev) {
     var t = ev.target.closest('#cats .tile');
-    if (!t || ev.target.closest('.del-btn,.edit-btn')) return;
+    if (!t) return;
     ev.preventDefault();
-    if (document.body.classList.contains('edit-mode')) return;
     suppressNextClick = true;
     openTileMenu(t);
   });
 
   /* منوی کاشی */
-  var ctxTile = null, ctxCustom = null;
+  var ctxTile = null;
   function openTileMenu(t) {
     var a = $('a', t); if (!a) return;
     ctxTile = t;
     var href = a.getAttribute('href');
     var nmEl = $('.name', t);
-    ctxCustom = null;
-    customLinks.some(function (x) { if (x.u === href) { ctxCustom = x; return true; } return false; });
     $('#ctxName').textContent = (nmEl ? nmEl.textContent.trim() : href) || 'کاشی';
     $('#ctxPin').textContent = favs.indexOf(href) > -1 ? '★ برداشتن از سنجاق‌ها' : '📌 سنجاق کردن';
-    $('#ctxEdit').hidden = !ctxCustom;
     var dlg = $('#ctxDlg');
     if (dlg.open) return;
     openSheet(dlg);
   }
   function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
   $('#ctxPin').addEventListener('click', function () { closeDlg($('#ctxDlg')); var a = ctxTile && $('a', ctxTile); if (a) togglePin(a.getAttribute('href')); });
-  $('#ctxEdit').addEventListener('click', function () { closeDlg($('#ctxDlg')); if (ctxCustom && ctxTile) openEdit(ctxCustom, ctxTile); });
-  $('#ctxDel').addEventListener('click', function () { closeDlg($('#ctxDlg')); requestDeleteFor(ctxTile); });
-  $('#ctxSort').addEventListener('click', function () {
-    closeDlg($('#ctxDlg'));
-    if (!document.body.classList.contains('edit-mode')) setEdit(true);
-    if (ctxTile) {
-      ctxTile.scrollIntoView({ block: 'center' });
-      ctxTile.classList.add('flash-tile');
-      setTimeout(function () { ctxTile.classList.remove('flash-tile'); }, 1500);
-    }
-  });
-  function requestDeleteFor(t) {
-    if (!t) return;
-    var a = $('a', t); if (!a) return;
-    var href = a.getAttribute('href');
-    var nmEl = $('.name', t); var nm = nmEl ? nmEl.textContent.trim() : href;
-    var l = null;
-    customLinks.some(function (x) { if (x.u === href) { l = x; return true; } return false; });
-    if (l) confirmDelete(l.n, DEL_NOTE_CUSTOM, function () { deleteCustomTile(l, t); });
-    else confirmDelete(nm, DEL_NOTE_PREDEF, function () { deletePredefinedTile(t, href, nm); });
-  }
 
   renderFavs();
-
-  /* ── افزودن لینک از داخل خود صفحه (دستهٔ «لینک‌های من») ── */
-  (function () {
-    var dlg = $('#addDlg'), form = $('#addForm');
-    $('#addLinkBtn').addEventListener('click', function () {
-      editTarget = null;
-      $('#addDlgTitle').textContent = 'افزودن لینک';
-      $('#addSave').textContent = 'افزودن';
-      form.reset();
-      fillCatSelect(null);
-      openSheet(dlg);
-      setTimeout(function () { $('#addName').focus(); }, 80);
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = $('#addName').value.trim();
-      var url = $('#addUrl').value.trim();
-      if (!name) { $('#addName').focus(); return; }
-      if (!url) { $('#addUrl').focus(); return; }
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url.replace(/^\/+/, '');
-      var u;
-      try { u = new URL(url); } catch (e2) { showToast('آدرس معتبر نیست؛ مثلاً: digikala.com'); return; }
-      url = u.href;
-      var catId = ($('#addCat') && $('#addCat').value) || 'c-mine';
-      if (editTarget) {   /* ── ذخیرهٔ تغییرات لینک شخصی ── */
-        var oldL = editTarget.l, oldT = editTarget.t, oldU = oldL.u;
-        var dupE = oldU !== url && (customLinks.some(function (x) { return x.u === url; }) ||
-          tiles.some(function (tt) { var aa = $('a', tt); return aa && aa.getAttribute('href') === url && tt !== oldT; }));
-        if (dupE) { showToast('این آدرس قبلاً اضافه شده است.'); return; }
-        oldL.n = name; oldL.u = url; oldL.cat = catId;
-        saveCustomLinks();
-        var nt = buildCustomTile(oldL);
-        var idx = tiles.indexOf(oldT); if (idx > -1) tiles[idx] = nt;
-        oldT.replaceWith(nt);
-        var ng = $('#b-' + catId.slice(2) + ' .grid');
-        if (ng && ng !== nt.parentNode) ng.appendChild(nt);
-        if (customLinks.some(function (x) { return !x.cat || x.cat === 'c-mine'; })) showMine(true); else showMine(false);
-        nt._hay = norm(nt.textContent + ' ' + url);
-        if (favs.indexOf(oldU) > -1 && oldU !== url) { favs.splice(favs.indexOf(oldU), 1); store.set('pinned_sites', JSON.stringify(favs)); }
-        renderFavs(); refreshCounts();
-        if (document.body.classList.contains('searching')) runSearch();
-        setIcon($('.mono', nt), url, function () { if (favs.indexOf(url) > -1) renderFavs(); });
-        showToast('تغییرات لینک ذخیره شد ✓');
-        editTarget = null;
-        if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
-        return;
-      }
-      var dup = customLinks.some(function (x) { return x.u === url; }) ||
-        tiles.some(function (tt) { var aa = $('a', tt); return aa && aa.getAttribute('href') === url; });
-      if (dup) { showToast('این لینک قبلاً اضافه شده است.'); return; }
-      var catName = 'لینک‌های من';
-      var catSec = $('#' + catId);
-      if (catSec && $('.cat-name', catSec)) catName = $('.cat-name', catSec).textContent.trim();
-      var l = { n: name, u: url, cat: catId };
-      customLinks.push(l); saveCustomLinks();
-      var t = buildCustomTile(l);
-      var g = $('#b-' + catId.slice(2) + ' .grid') || $('#b-mine .grid');
-      g.appendChild(t);
-      if (catId === 'c-mine') showMine(true);
-      tiles.push(t);
-      t._hay = norm(t.textContent + ' ' + url);
-      refreshCounts();
-      showToast('لینک به «' + catName + '» اضافه شد ✓');
-      if (document.body.classList.contains('searching')) runSearch();
-      if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
-      setIcon($('.mono', t), url, function () { if (favs.indexOf(url) > -1) renderFavs(); });
-      var c = $('#' + catId) || $('#c-mine');
-      c.classList.remove('collapsed');
-      var adHead = $('.cat-head', c); if (adHead) adHead.setAttribute('aria-expanded', 'true');
-      c.scrollIntoView({ block: 'start' });
-      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
-      setTimeout(function () { c.classList.remove('flash'); }, 1600);
-    });
-  })();
 
   /* آیکون سایت (ترکیبی) با صف
      • اول یک آزمایش کوچک (حداکثر ۲٫۵ ثانیه) معلوم می‌کند فاویکون گوگل در دسترس است یا نه؛ اگر نبود، مستقیم سراغ فاویکون خود سایت‌ها می‌رویم
@@ -2929,7 +2236,11 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     bar.classList.toggle('collapsed', !open);
     if (tg) tg.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (instant) { void bar.offsetHeight; bar.classList.remove('notrans'); }
-    chipsOpenY = open ? window.pageYOffset : -1;
+    /* مبنای «اسکرول واقعی کاربر» بعد از جاافتادن کامل چیدمان ثبت می‌شود، نه لحظهٔ کلیک؛
+       چون باز شدن پنلِ چسبان ارتفاع صفحه را عوض می‌کند و مرورگر اسکرول را چندصد پیکسل
+       جابه‌جا می‌کند — با مبنای قدیمی این جابه‌جایی به‌اشتباه «اسکرول کاربر» حساب و پنل بی‌دلیل جمع می‌شد */
+    chipsOpenY = -1;
+    if (open) setTimeout(function () { chipsOpenY = window.pageYOffset; }, 340);
     syncBar();
   }
   window.addEventListener('scroll', function () {
@@ -2969,6 +2280,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
      بعد از اسکرول هم فرود پایش می‌شود و اگر «ایستاده ولی سر جایش نیست» فوراً اصلاح می‌شود؛
      اسکرول واقعی خود کاربر (لمس بیش از ۱۴px یا چرخ موس) پایش را متوقف می‌کند تا با او نزنیم */
   var navEpoch = 0;
+  var navActive = false;      /* ناوبری چیپ در جریان است؛ در این فاصله گروه‌ها بسته نمی‌شوند */
+  var autoOpened = {};        /* گروه‌هایی که با کلیک چیپ‌ها خودکار باز شده‌اند (نه به‌دست کاربر) */
   var fingerDown = false, lastUserScroll = 0, touchY0 = null;
   document.addEventListener('pointerdown', function () { fingerDown = true; }, { passive: true });
   document.addEventListener('pointerup', function () { fingerDown = false; }, { passive: true });
@@ -2989,6 +2302,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   function navDone(epoch, sec) {
     if (epoch !== navEpoch || epoch === navDoneAt) return;
     navDoneAt = epoch;
+    navActive = false;
     if (sec) {
       var r = sec.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 60) { sec.classList.remove('blink'); void sec.offsetWidth; sec.classList.add('blink'); }
@@ -3000,11 +2314,13 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       var c = document.getElementById(ch.getAttribute('data-target')); if (!c) return;
       setChipsOpen(false, true);
       var epoch = ++navEpoch;
+      navActive = true;
       /* همهٔ بخش‌ها واقعی رندر شوند تا ارتفاع صفحه وسط اسکرول عوض نشود؛
          خواندن اجباری layout همین حالا مختصات واقعی را می‌سازد — کلید درست‌شدن شروع سرد */
       document.body.classList.add('nav-render');
       /* گروه مقصد از پیش باز شود: هم ارتفاع صفحه درست حساب می‌شود هم چشمک روی محتوای واقعی می‌افتد */
       c.classList.remove('collapsed');
+      autoOpened[c.id] = true;
       var chHead = $('.cat-head', c); if (chHead) chHead.setAttribute('aria-expanded', 'true');
       void document.body.offsetHeight;
       syncBar();
@@ -3041,6 +2357,9 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     ticking = false;
     bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && window.scrollY > 10);
     $('#upBtn').classList.toggle('dim', window.scrollY < 40);
+    /* برگشتن به بالای صفحه (اسکرول دستی یا دکمهٔ ⬆): گروه‌هایی که با چیپ‌ها خودکار باز شده بودند
+       دوباره جمع می‌شوند؛ وسط ناوبری چیپ هم بسته نمی‌شوند تا مقصد نیمه‌راه نبند */
+    if (window.scrollY < 160 && !navActive) closeAutoOpened();
     syncActive();
   }
   window.addEventListener('scroll', function () {
@@ -3049,7 +2368,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
 
   /* ── آکاردئون همهٔ کارت‌ها: پیش‌فرض همه جمع‌اند ──
      • لمس سرصفحهٔ هر گروه یا کارت (دسته‌ها، تقویم، اوقات شرعی، یادداشت، سنجاق‌شده‌ها) همان بخش را باز و بسته می‌کند
-     • در حالت ویرایش و هنگام جستجو بخش‌ها خودکار باز می‌شوند
+     • هنگام جستجو بخش‌های دسته‌ها خودکار باز می‌شوند
      • انتخاب دسته از نوار بالا، گروه مقصد را خودکار باز می‌کند و بعد از فرود چشمک می‌زند */
   var CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function setFold(sec, open) {
@@ -3057,14 +2376,21 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     var h = $('.cat-head', sec) || $('.fav-head', sec) || $('.hdr-toggle', sec);
     if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  /* گروه‌های بازشدهٔ خودکار با چیپ‌ها را جمع می‌کند؛ گروه‌های دستی کاربر دست‌نخورده می‌مانند */
+  function closeAutoOpened() {
+    for (var id in autoOpened) {
+      var s = document.getElementById(id);
+      if (s) setFold(s, false);
+      delete autoOpened[id];
+    }
+  }
   function makeFold(head, sec) {
     head.classList.add('fold');
     head.setAttribute('role', 'button');
     head.setAttribute('tabindex', '0');
     head.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     head.addEventListener('click', function (ev) {
-      if (ev.target.closest('.cat-ren, .grip')) return;             /* تغییر نام / جابه‌جایی دسته */
-      if (document.body.classList.contains('edit-mode')) return;    /* در ویرایش همه بازند */
+      if (autoOpened[sec.id]) delete autoOpened[sec.id];            /* باز/بستهٔ دستی دیگر شمارِ ناوبری نیست */
       setFold(sec, sec.classList.contains('collapsed'));
     });
     head.addEventListener('keydown', function (ev) {
@@ -3973,37 +3299,8 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       setTimeout(function () { t.remove(); }, 260);
     }, ms || 3200);
   }
-  /* توست با دکمهٔ «برگردان» — حذف اشتباهی را همان لحظه قابل لغو می‌کند */
-  function showUndoToast(msg, onUndo, ms) {
-    if (!toastWrap) {
-      toastWrap = el('div', 'toast-wrap');
-      toastWrap.setAttribute('role', 'status');
-      toastWrap.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toastWrap);
-    }
-    var t = el('div', 'toast undo');
-    t.appendChild(el('div', 'undo-msg', msg));
-    var btn = el('button', 'undo-btn', 'برگردان');
-    btn.type = 'button';
-    var timer = setTimeout(function () {
-      t.classList.remove('show');
-      setTimeout(function () { t.remove(); }, 260);
-    }, ms || 7000);
-    btn.addEventListener('click', function (ev) {
-      ev.preventDefault(); ev.stopPropagation();
-      clearTimeout(timer);
-      t.classList.remove('show');
-      setTimeout(function () { t.remove(); }, 260);
-      onUndo();
-    });
-    t.appendChild(btn);
-    toastWrap.appendChild(t);
-    while (toastWrap.children.length > 3) toastWrap.removeChild(toastWrap.firstChild);
-    requestAnimationFrame(function () { t.classList.add('show'); });
-  }
-
   /* ── میانبرهای کیبورد ──
-     / جستجو (قبلاً تعریف شده) · t تم · e حالت ویرایش · n لینک جدید · l نمای فهرستی · u برگشت به بالا · ? راهنما */
+     / جستجو (قبلاً تعریف شده) · t تم · u برگشت به بالا · ? راهنما */
   document.addEventListener('keydown', function (e) {
     var a = document.activeElement;
     if (!a || /INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable) return;
@@ -4013,36 +3310,12 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     if (k === 't') {
       $('#themeBtn').click();
       showToast('تم ' + (document.documentElement.getAttribute('data-theme') === 'dark' ? 'تیره' : 'روشن') + ' شد');
-    } else if (k === 'e') {
-      $('#editBtn').click();   /* حالت ویرایش: مرتب‌سازی و حذف کاشی‌ها */
-    } else if (k === 'n') {
-      $('#addLinkBtn').click();
-    } else if (k === 'l') {
-      $('#viewBtn').click();   /* توست و ذخیره را خود همین دکمه انجام می‌دهد */
     } else if (k === 'u') {
       window.scrollTo({ top: 0 });
     } else if (e.key === '?' || (e.shiftKey && k === '/')) {
       openSheet($('#kbdDlg'));
     }
   });
-
-  /* ── نمای شبکه‌ای / فهرستی (ذخیره روی همین دستگاه) ── */
-  (function () {
-    var btn = $('#viewBtn'); if (!btn) return;
-    function apply() {
-      var lv = store.get('view_mode', '') === 'list';
-      document.body.classList.toggle('list-view', lv);
-      btn.setAttribute('aria-pressed', lv ? 'true' : 'false');
-      btn.title = lv ? 'نمایش شبکه‌ای' : 'نمایش فهرستی';
-    }
-    btn.addEventListener('click', function () {
-      var lv = !document.body.classList.contains('list-view');
-      store.set('view_mode', lv ? 'list' : '');
-      apply();
-      showToast(lv ? 'نمای فهرستی فعال شد' : 'نمای شبکه‌ای فعال شد');
-    });
-    apply();
-  })();
 
   /* ── اوقات شرعی مشهد (محاسبهٔ کاملاً آفلاین، بدون اینترنت) ──
      مختصات مشهد: ۳۶٫۲۹۷۲ شمالی، ۵۹٫۶۰۶۷ شرقی
@@ -4466,41 +3739,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     syncGeoChip(); refreshQibla();
     if (geo.src !== 'mashhad') fetchWx();   /* آب‌وهوا با مختصات ذخیره‌شده تازه شود */
   })();
-
-  /* ── پشتیبان‌گیری و بازیابی تنظیمات (سنجاق‌ها، شیفت، دفترچه، لینک‌های شخصی) ── */
-  var BK_KEYS = ['theme', 'pinned_sites', 'shift_cfg', 'note_collapsed', 'tasks_v1', 'quick_note', 'custom_links', 'view_mode', 'geo_pos', 'hidden_tiles', 'custom_deleted', 'tile_order', 'cat_order', 'cat_names'];
-  $('#bkExport').addEventListener('click', function () {
-    var pack = { v: 1, app: 'mezkar-ali', date: new Date().toISOString(), data: {} };
-    BK_KEYS.forEach(function (k) { var v = store.get(k, ''); if (v) pack.data[k] = v; });
-    try {
-      var blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'mezkar-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-      document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-      showToast('فایل پشتیبان ساخته شد ✓');
-    } catch (e) { alert('پشتیبان‌گیری در این مرورگر ممکن نشد.'); }
-  });
-  $('#bkImport').addEventListener('click', function () { $('#bkFile').click(); });
-  $('#bkFile').addEventListener('change', function () {
-    var f = this.files && this.files[0];
-    this.value = '';
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () {
-      try {
-        var j = JSON.parse(r.result);
-        var d = j && j.data && typeof j.data === 'object' && !Array.isArray(j.data) ? j.data : null;
-        if (!d) throw new Error('bad');
-        var n = 0;
-        BK_KEYS.forEach(function (k) { if (typeof d[k] === 'string' && d[k]) { store.set(k, d[k]); n++; } });
-        alert(n ? 'بازیابی انجام شد؛ صفحه دوباره باز می‌شود.' : 'در این فایل چیزی برای بازیابی نبود.');
-        if (n) location.reload();
-      } catch (e) { showToast('فایل پشتیبان معتبر نیست.'); }
-    };
-    r.readAsText(f);
-  });
 
   /* ── جمع‌بندی پایین صفحه ── */
   $('#summary').textContent = fa(tiles.length) + ' میانبر در ' + fa(cats.filter(function (c) { return !c.hidden; }).length) + ' دسته';

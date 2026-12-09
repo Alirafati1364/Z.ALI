@@ -1,6 +1,6 @@
 /* سرویس‌ورکر «میز کار علی رأفتی» — کار آفلاین و اطلاع نسخهٔ جدید
    فقط درخواست‌های همین دامنه را می‌گیرد؛ APIها و فاویکون‌های بیرونی مستقیم رد می‌شوند */
-var CACHE = 'mezkar-ali-v50';
+var CACHE = 'mezkar-ali-v53';
 var ASSETS = [
   './',
   './index.html',
@@ -45,31 +45,19 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;   /* API و فاویکون‌های بیرونی: بدون دخالت */
 
-  /* صفحهٔ اصلی: اول کش (لود فوری)، بعد به‌روزرسانی بی‌صدا در پس‌زمینه؛
-     اگر نسخهٔ تازه‌تر رسید، یک بار «نسخهٔ جدیدتر آماده است» اعلام می‌شود */
+  /* صفحهٔ اصلی: اول شبکه تا برنامهٔ نصب‌شده همیشه تازه‌ترین نسخه را ببیند (قبلاً کش اول بود و
+     نسخهٔ قدیمی یک باز شدن عقب می‌ماند)؛ هر پاسخ تازه در پس‌زمینه کش می‌شود و اگر اینترنت نبود،
+     همان نسخهٔ کش‌شدهٔ آخر باز می‌شود تا برنامه همیشه آفلاین هم کار کند */
   if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     e.respondWith(
-      caches.match('./index.html').then(function (cached) {
-        /* بدنهٔ هر Response فقط یک بار خوانده می‌شود؛ پس برای مقایسه نسخهٔ جدا (clone) نگه می‌داریم */
-        var oldCopy = cached ? cached.clone() : null;
-        var bg = null;
-        var net = fetch(e.request).then(function (r) {
-          if (!r || !r.ok) return r;
-          var forCache = r.clone(), forCompare = r.clone();
-          bg = caches.open(CACHE).then(function (c) { return c.put('./index.html', forCache); }).then(function () {
-            if (!oldCopy) return;
-            return Promise.all([oldCopy.text(), forCompare.text()]).then(function (t) {
-              if (t[0] === t[1]) return;
-              return self.clients.matchAll({ includeUncontrolled: true }).then(function (cs) {
-                cs.forEach(function (c) { c.postMessage({ type: 'updated' }); });
-              });
-            });
-          }).catch(function () {});
-          return r;
-        }).catch(function () { return Response.error(); });
-        /* سرویس‌ورکر تا تمام‌شدن به‌روزرسانی پس‌زمینه زنده بماند */
-        e.waitUntil(net.then(function () { return bg; }).catch(function () {}));
-        return cached || net;
+      fetch(e.request).then(function (r) {
+        if (r && r.ok) {
+          var cp = r.clone();
+          e.waitUntil(caches.open(CACHE).then(function (c) { return c.put('./index.html', cp); }).catch(function () {}));
+        }
+        return r;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (c) { return c || Response.error(); });
       })
     );
     return;
