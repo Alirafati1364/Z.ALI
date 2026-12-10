@@ -167,15 +167,14 @@ body::before {
   -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
   box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-/* پنل خوش‌آمد تاشو است: سلامِ «علی جان، خوش آمدید» همان نوار همیشه‌نمایان است — درشت و طلایی؛
-   فلشِ انتهای ردیف بدنه را باز و بسته می‌کند (تاریخ، ساعت، تقویم و آب‌وهوا داخل بدنه‌اند) */
+/* پنل خوش‌آمد تاشو است: سلامِ زمان‌محور («علی جان، صبح/ظهر/عصر/شب بخیر») همان نوار همیشه‌نمایان است —
+   درشت و طلایی؛ لمسِ خودِ ردیف بدنه را باز و بسته می‌کند (تاریخ، ساعت، تقویم و آب‌وهوا داخل بدنه‌اند) */
 .hdr-toggle {
   appearance: none; -webkit-appearance: none;
   width: 100%; display: flex; align-items: center; gap: 10px;
   padding: 4px 2px; border: 0; background: none;
   color: #fff; font: inherit; text-align: start; cursor: pointer;
 }
-.hdr-toggle .chev { width: 18px; height: 18px; margin-inline-start: auto; color: rgba(255, 255, 255, .85); }
 .hdr.collapsed { padding-bottom: 8px; }
 /* سلام و خوش‌آمد: یک خط، یک اندازه و طلایی — بالاترین قسمت */
 .g2 {
@@ -267,7 +266,7 @@ body::before {
 }
 .search-row { display: flex; gap: 6px; align-items: stretch; }
 /* دکمه‌های همیشه‌در-دسترس داخل کادر جستجو: صوتی، تم و برگشت‌به‌بالا حتی وقتی پنل جمع است پیدا هستند؛
-   فلشِ انتهای کادر هم بدنهٔ دسته‌ها را باز و بسته می‌کند */
+   لمسِ خودِ کادر هم بدنهٔ دسته‌ها را باز می‌کند */
 .s-btn {
   position: absolute; top: 50%; margin-top: -17px;
   width: 34px; height: 34px;
@@ -335,22 +334,12 @@ body.searching .status { display: block; }
 
 /* ───────── پنل یکپارچهٔ جستجو + دسته‌ها ─────────
    کادر جستجو همیشه جلوی چشم است: داخلش دکمه‌های صوتی، تم و برگشت‌به‌بالا (وقتی پنل جمع است هم پیدا هستند)
-   و فلشِ انتهای ردیف که بدنهٔ دسته‌ها را باز و بسته می‌کند. با لمس هر دسته پنل جمع می‌شود، با اسکرولِ
+   و لمسِ خودِ کادر بدنهٔ دسته‌ها را باز می‌کند (لمسِ بیرون از نوار دوباره جمعش می‌کند). با لمس هر دسته پنل جمع می‌شود، با اسکرولِ
    واقعی هنگام بازبودن هم جمع می‌شود و با برگشتن به بالای صفحه، گروه‌هایی که با چیپ‌ها خودکار باز
    شده بودند هم دوباره جمع می‌شوند */
 .chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px; }
 .bar .chips-grid { padding: 8px 0 4px; }
 #bar.notrans .body { transition: none; }
-.chips-toggle {
-  position: absolute; left: 3px; top: 50%;
-  width: 36px; height: 36px; margin-top: -18px;
-  display: grid; place-items: center;
-  border: 0; border-radius: 50%;
-  background: none; color: var(--muted); cursor: pointer;
-}
-.chips-toggle:hover { color: var(--ink); }
-.chips-toggle[aria-expanded="true"] { color: var(--focus); }
-body.searching .chips-toggle { display: none; }
 /* حین جستجو جدول دسته‌ها خودکار باز می‌ماند تا شمارندهٔ نتایج هر دسته دیده شود */
 body.searching .bar.collapsed .body { grid-template-rows: 1fr; }
 body.searching .bar.collapsed .inner { visibility: visible; transition: none; }
@@ -481,7 +470,6 @@ a.tk:not([href]) { cursor: default; }
 .cat-head.static { cursor: default; }
 /* دسته‌ها تاشو شدند: لمس سرصفحهٔ هر دسته همان گروه را باز و بسته می‌کند؛ تب‌های بالای صفحه هم برای ناوبری‌اند */
 #cats .cat-head { cursor: pointer; }
-#cats .cat-head .chev { display: block; }
 .badge {
   flex: none;
   width: 33px; height: 33px;
@@ -503,10 +491,6 @@ a.tk:not([href]) { cursor: default; }
   font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 [data-theme="dark"] .count { background: hsl(var(--h) 40% 22%); color: hsl(var(--h) 70% 84%); }
-.chev { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .25s; }
-/* فلش همهٔ پنل‌ها عمودی است: بسته ▼ (رو به پایین)، باز ▲ (رو به بالا) — چرخش ۱۸۰ درجه */
-[aria-expanded="true"] .chev { transform: rotate(180deg); }
-body.searching .cat.collapsed .cat-head .chev { transform: rotate(180deg); }
 
 .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s ease; }
 .inner { min-height: 0; overflow: hidden; padding: 2px 0 0; }
@@ -613,9 +597,6 @@ body.searching #tkPanel { display: none; }
   box-shadow: var(--shadow-soft);
 }
 .fav-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 900; color: #5D3475; }
-/* فلشِ این پنل هم مثل بقیه در انتهای ردیف (مرز کادر) می‌نشیند */
-.fav-head .chev { margin-inline-start: auto; color: #8A5BA8; }
-[data-theme="dark"] .fav-head .chev { color: #C9A0E0; }
 .fav-panel.collapsed .fav-head { margin-bottom: 0; }
 .fav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .fav-item {
@@ -791,8 +772,6 @@ body.no-results .empty { display: block; }
   transition: border-color .2s;
 }
 .ev-toggle:hover { border-color: color-mix(in srgb, var(--ink) 24%, transparent); }
-.evchev { transition: transform .2s; }
-.ev-toggle[aria-expanded="true"] .evchev { transform: rotate(180deg); }
 
 .mcal-head { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
 .mcal-title { flex: 1; text-align: center; font-size: 15.5px; font-weight: 800; }
@@ -1244,7 +1223,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   <span class="orb o2" aria-hidden="true"></span>
   <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrBody" aria-label="بازکردن یا بستن پنل خوش‌آمد">
     <span class="g2" id="g2">علی جان، خوش آمدید</span>
-    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="body" id="hdrBody"><div class="inner">
   <button class="install-btn" id="installBtn" type="button" hidden>📲 نصب برنامه</button>
@@ -1270,7 +1248,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     <div class="search-row">
       <div class="search">
         <svg class="s-icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="searchInput" type="search" dir="auto" placeholder="جستجو…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="جستجو در همهٔ لینک‌ها">
+        <input id="searchInput" type="search" dir="auto" placeholder="جستجو…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="جستجو در همهٔ لینک‌ها — لمس آن پنل دسته‌ها را هم باز می‌کند" aria-controls="chipsBody" aria-expanded="false">
         <button class="clear" id="clearBtn" type="button" aria-label="پاک کردن جستجو"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
         <button class="s-btn up-btn" id="upBtn" type="button" aria-label="برگشت به بالای صفحه" title="برگشت به بالای صفحه"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
         <button class="s-btn" id="themeBtn" type="button" aria-label="تغییر تم روشن/تیره" title="تغییر تم روشن/تیره">
@@ -1278,7 +1256,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
           <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <button class="s-btn" id="voiceBtn" type="button" aria-label="جستجوی صوتی" title="جستجوی صوتی">🎙️</button>
-        <button class="chips-toggle" id="chipsToggle" type="button" aria-expanded="false" aria-controls="chipsBody" aria-label="بازکردن یا بستن پنل دسته‌ها" title="دسته‌ها"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
     <div class="status" id="status" aria-live="polite"></div>
@@ -1307,7 +1284,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     <button class="cat-head tk-head" type="button" aria-expanded="false" aria-controls="tkBody">
       <span class="badge" aria-hidden="true">💱</span>
       <span class="cat-name">قیمت لحظه‌ای بازارها</span>
-      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="body" id="tkBody"><div class="inner">
   <div class="ticker" id="ticker" aria-label="قیمت بازارها">
@@ -1365,7 +1341,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       <span style="--c:#E0A100">روز دارای مناسبت (نقطه)</span>
     </div>
     <div class="det" id="mDet"></div>
-    <button class="ev-toggle" id="evToggle" type="button" aria-expanded="false" aria-controls="evBox"><span id="evLabel">رویدادهای این ماه</span><span class="evchev" aria-hidden="true">▾</span></button>
+    <button class="ev-toggle" id="evToggle" type="button" aria-expanded="false" aria-controls="evBox"><span id="evLabel">رویدادهای این ماه</span></button>
     <div id="evBox" hidden>
     <div id="monEvents"></div>
     <p class="note">مناسبت‌ها بر پایهٔ تقویم رسمی ۱۴۰۵ است و جمعه‌ها تعطیل هفتگی حساب شده‌اند. تاریخ مناسبت‌های قمری ممکن است با رؤیت هلال یک روز جابه‌جا شود. اوقات شرعی و آب‌وهوای مشهد پایین‌تر همین صفحه نمایش داده می‌شود؛ برای مناسبت‌های کامل‌تر، زبانهٔ باد صبا یا لینک time.ir را بزن.</p>
@@ -1399,7 +1375,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       <span class="badge" aria-hidden="true">📝</span>
       <span class="cat-name">دفترچهٔ من — کارها و یادداشت</span>
       <span class="count" id="taskCount" hidden>۰</span>
-      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="body" id="b-notes"><div class="inner">
       <form class="task-form" id="taskForm">
@@ -1420,7 +1395,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   </section>
 
   <section class="fav-panel collapsed" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
-    <div class="fav-head">📌 سایت‌های موردعلاقه<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fav-head">📌 سایت‌های موردعلاقه</div>
     <div class="body" id="favBody"><div class="inner">
     <div class="fav-grid" id="favGrid"></div>
     </div></div>
@@ -1432,7 +1407,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">⭐</span>
         <span class="cat-name">لینک‌های من</span>
         <span class="count">۰</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-mine"><div class="inner"><div class="grid"></div></div></div>
     </section>
@@ -1441,7 +1415,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">💳</span>
         <span class="cat-name">شبکه بانکی</span>
         <span class="count">۲۰</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-bank"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://app.blubank.com/" data-search="بانک بلو سامان اپلیکیشن"><span class="mono" aria-hidden="true">ب</span><span class="name">بلوبانک</span></a></div>
@@ -1471,7 +1444,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">📈</span>
         <span class="cat-name">بورس و کارگزاری</span>
         <span class="count">۳۳</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-bourse"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://mofidonline.com/" data-search="بورس آنلاین پلاس مفید"><span class="mono" aria-hidden="true">آ</span><span class="name">آنلاین پلاس مفید</span></a></div>
@@ -1515,7 +1487,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">📶</span>
         <span class="cat-name">اپراتورها</span>
         <span class="count">۹</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-operators"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://my.rightel.ir/main/dashboard" data-search="رایتل اپراتور سیم‌کارت موبایل rightel"><span class="mono" aria-hidden="true">ر</span><span class="name">رایتل</span></a></div>
@@ -1534,7 +1505,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🗺️</span>
         <span class="cat-name">نقشه، سفر و حمل‌ونقل</span>
         <span class="count">۵</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-travel"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://fids.airport.ir/102/" data-search="سفر اطلاعات پرواز"><span class="mono" aria-hidden="true">ا</span><span class="name">اطلاعات پرواز</span></a></div>
@@ -1549,7 +1519,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">💰</span>
         <span class="cat-name">قیمت طلا و دلار</span>
         <span class="count">۳</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-prices"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://www.tgju.org/" data-search="خرید قیمت دلار طلا"><span class="mono" aria-hidden="true">ق</span><span class="name">قیمت دلار و طلا</span></a></div>
@@ -1562,7 +1531,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">💱</span>
         <span class="cat-name">بروکرها و صرافی‌ها</span>
         <span class="count">۱۶</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-forex"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://www.forexfactory.com/" data-search="اخبار فکتوری فارکس"><span class="mono" aria-hidden="true">ف</span><span class="name">فارکس فکتوری</span></a></div>
@@ -1591,7 +1559,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🏛️</span>
         <span class="cat-name">خدمات دولتی و شهروندی</span>
         <span class="count">۱۰</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-gov"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://iran.ir/#Index" data-search="ایران لینک سایت"><span class="mono" aria-hidden="true">ل</span><span class="name">لینکهای ایران</span></a></div>
@@ -1611,7 +1578,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">💬</span>
         <span class="cat-name">شبکه‌های اجتماعی</span>
         <span class="count">۹</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-social"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://my.shad.ir/" data-search="پیام رسان شاد"><span class="mono" aria-hidden="true">ش</span><span class="name">شاد</span></a></div>
@@ -1630,7 +1596,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🛒</span>
         <span class="cat-name">فروشگاه‌های اینترنتی</span>
         <span class="count">۱۴</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-shops"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://pwa.tj724.ir/" data-search="خرید اتکا تجارت الکترونیک فروشگاه"><span class="mono" aria-hidden="true">ا</span><span class="name">اتکا</span></a></div>
@@ -1654,7 +1619,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🚗</span>
         <span class="cat-name">خدمات خودرو</span>
         <span class="count">۸</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-cars"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://www.rahvar120.ir/" data-search="راهور ۱۲۰ خودرو"><span class="mono" aria-hidden="true">ر</span><span class="name">راهور ۱۲۰</span></a></div>
@@ -1672,7 +1636,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🤖</span>
         <span class="cat-name">هوش مصنوعی</span>
         <span class="count">۱۲</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-ai"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://z.ai/" data-search="هوش مصنوعی زد ای z ai zai چت دستیار گپ مدل زبانی"><span class="mono" aria-hidden="true">ز</span><span class="name">زد ای</span></a></div>
@@ -1694,7 +1657,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">🌎</span>
         <span class="cat-name">سرویس‌های گوگل</span>
         <span class="count">۱۳</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-google"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://www.google.com/?hl=fa" data-search="گوگل"><span class="mono" aria-hidden="true">گ</span><span class="name">گوگل</span></a></div>
@@ -1717,7 +1679,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <span class="badge" aria-hidden="true">💗</span>
         <span class="cat-name">سایت‌های پیشنهادی</span>
         <span class="count">۲۱</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="body" id="b-picks"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://github.com/" data-search="گیت هاب github مخزن کد برنامه نویسی کنترل نسخه"><span class="mono" aria-hidden="true">گ</span><span class="name">گیت‌هاب</span></a></div>
@@ -1830,7 +1791,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     if (g0 && isFinite(g0.lat) && isFinite(g0.lng)) geo = { lat: g0.lat, lng: g0.lng, src: g0.src === 'ip' ? 'ip' : 'gps' };
   } catch (e) {}
 
-  /* ── سلام، تاریخ شمسی و ساعت ── */
+  /* ── سلامِ زمان‌محور، تاریخ شمسی و ساعت (اعداد انگلیسی، با ثانیه‌شمار) ── */
   var dateFmt, timeFmt, gFmt;
   try {
     gFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -1838,28 +1799,35 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     timeFmt = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
   } catch (e) {}
   function greeting(h) {
-    return h < 4 ? 'شب بخیر' : h < 11 ? 'صبح بخیر' : h < 14 ? 'ظهر بخیر' : h < 19 ? 'عصر بخیر' : 'شب بخیر';
+    return h < 4 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 15 ? 'ظهر بخیر' : h < 19 ? 'عصر بخیر' : 'شب بخیر';
   }
   var skiesDark = { 'صبح بخیر': '#0F5E6B', 'ظهر بخیر': '#1B4F9C', 'عصر بخیر': '#9A4A1C', 'شب بخیر': '#14214D' };
   var skiesLight = { 'صبح بخیر': '#0B7285', 'ظهر بخیر': '#2557D6', 'عصر بخیر': '#C2410C', 'شب بخیر': '#2B2F77' };
   function skyFor(g) { return (document.documentElement.getAttribute('data-theme') === 'dark' ? skiesDark : skiesLight)[g]; }
   var themeMeta = $('meta[name="theme-color"]');
+  function t2(n) { return (n < 10 ? '0' : '') + n; }   /* دو رقم با صفرِ پیشوند — اعداد انگلیسی */
+  var lastDay = '';
   function tick() {
     var d = new Date();
-    var g = greeting(d.getHours());   /* فقط برای رنگ آسمان و تم؛ متنِ سلام دیگر وابسته به ساعت نیست */
+    var g = greeting(d.getHours());   /* رنگ آسمان، تم و متنِ سلام هر سه با ساعت عوض می‌شوند */
     var sky = skyFor(g);
     $('.hero').style.setProperty('--sky', sky);
     if (themeMeta) themeMeta.setAttribute('content', sky);
-    $('#g2').textContent = NAME + ' جان، خوش آمدید';
+    $('#g2').textContent = NAME + ' جان، ' + g;
     if (dateFmt) {
-      var p = {};
-      dateFmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-      $('#date').textContent = p.weekday + ' ' + p.day + ' ' + p.month + ' ' + p.year;
-      if (gFmt) $('#dateG').textContent = gFmt.format(d);
-      $('#time').textContent = timeFmt.format(d);
+      var dk = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+      if (dk !== lastDay) {   /* تاریخ فقط روزی یک‌بار تازه می‌شود تا ثانیه‌شمار سبک بماند */
+        lastDay = dk;
+        var p = {};
+        dateFmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+        $('#date').textContent = p.weekday + ' ' + p.day + ' ' + p.month + ' ' + p.year;
+        if (gFmt) $('#dateG').textContent = gFmt.format(d);
+      }
+      /* ساعت: اعداد انگلیسی با ثانیه‌شمار زنده (خواستهٔ نسخهٔ ۵۴)؛ تاریخ شمسی همان فارسی می‌ماند */
+      $('#time').textContent = t2(d.getHours()) + ':' + t2(d.getMinutes()) + ':' + t2(d.getSeconds());
     }
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 
   /* ── تم ── */
   $('#themeBtn').addEventListener('click', function () {
@@ -2227,14 +2195,14 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   syncBar(); window.addEventListener('resize', syncBar);
   if (window.ResizeObserver) new ResizeObserver(syncBar).observe(bar);
 
-  /* پنل یکپارچهٔ جستجو + دسته‌ها: فلشِ داخل کادر جستجو بدنهٔ دسته‌ها را باز و بسته می‌کند.
+  /* پنل یکپارچهٔ جستجو + دسته‌ها: لمسِ کادر جستجو بدنهٔ دسته‌ها را باز می‌کند و لمسِ بیرون از نوار جمعش می‌کند.
      instant=بدون انیمیشن (برای لحظهٔ پرش به دسته تا ارتفاع نوار همان لحظه نهایی شود) */
   var chipsOpenY = -1;
   function setChipsOpen(open, instant) {
-    var tg = $('#chipsToggle');
     if (instant) bar.classList.add('notrans');
     bar.classList.toggle('collapsed', !open);
-    if (tg) tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var si = $('#searchInput');   /* وضعیت پنل روی خود کادر جستجو اعلام می‌شود */
+    if (si) si.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (instant) { void bar.offsetHeight; bar.classList.remove('notrans'); }
     /* مبنای «اسکرول واقعی کاربر» بعد از جاافتادن کامل چیدمان ثبت می‌شود، نه لحظهٔ کلیک؛
        چون باز شدن پنلِ چسبان ارتفاع صفحه را عوض می‌کند و مرورگر اسکرول را چندصد پیکسل
@@ -2370,7 +2338,6 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
      • لمس سرصفحهٔ هر گروه یا کارت (دسته‌ها، تقویم، اوقات شرعی، یادداشت، سنجاق‌شده‌ها) همان بخش را باز و بسته می‌کند
      • هنگام جستجو بخش‌های دسته‌ها خودکار باز می‌شوند
      • انتخاب دسته از نوار بالا، گروه مقصد را خودکار باز می‌کند و بعد از فرود چشمک می‌زند */
-  var CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function setFold(sec, open) {
     sec.classList.toggle('collapsed', !open);
     var h = $('.cat-head', sec) || $('.fav-head', sec) || $('.hdr-toggle', sec);
@@ -2401,12 +2368,21 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#tkPanel', '.cat-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
     var sec = $(p[0]); if (!sec) return;
     var h = $(p[1], sec); if (!h) return;
-    if (!$('.chev', h)) h.insertAdjacentHTML('beforeend', CHEV_SVG);
     makeFold(h, sec);
   });
-  var chipsTg = $('#chipsToggle');
-  if (chipsTg) chipsTg.addEventListener('click', function () {
-    setChipsOpen(bar.classList.contains('collapsed'));
+  /* بدون فلشِ انتهای کادر: لمسِ خودِ کادر جستجو هم پنل دسته‌ها را باز می‌کند (خواستهٔ نسخهٔ ۵۴).
+     دکمه‌های داخل کادر (تم، صوتی، برگشت‌به‌بالا، پاک‌کردن) کار خودشان را می‌کنند و پنل را باز نمی‌کنند */
+  var searchBox = $('.search', bar);
+  if (searchBox) searchBox.addEventListener('click', function (e) {
+    if (!bar.classList.contains('collapsed')) return;
+    if (e.target.closest('button')) return;
+    setChipsOpen(true);
+  });
+  /* لمس بیرون از نوار جستجو، پنلِ بازِ دسته‌ها را جمع می‌کند */
+  document.addEventListener('click', function (e) {
+    if (bar.classList.contains('collapsed')) return;
+    if (bar.contains(e.target)) return;
+    setChipsOpen(false);
   });
 
   /* ── شیفت کاری و تقویم مناسبت‌ها ── */
