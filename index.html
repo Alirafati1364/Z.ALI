@@ -380,56 +380,82 @@ body.searching .bar.collapsed .inner { visibility: visible; transition: none; }
 /* ───────── بدنهٔ اصلی ───────── */
 main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 
-/* ───────── نوار قیمت بازارها (نوار متحرک افقی، مثل تیکر تلویزیونی) ─────────
-   یک مجموعهٔ قیمت در HTML هست و جاوااسکریپت ۷ نسخهٔ کپی می‌سازد؛ چرخش ۱۲٫۵٪
-   (به‌اندازهٔ دقیقاً یک مجموعه) حلقه را بی‌درز نگه می‌دارد. در RTL حرکت به سمت
-   راست است تا کلمه‌های بعدی به نقطهٔ نگاه بیایند؛ با هاور/فوکوس مکث می‌کند */
-.tkpanel .ticker { margin: 4px 0 0; }
-.tk-tape { display: flex; overflow: hidden; padding: 2px 0 5px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
-.tk-track { display: flex; width: max-content; animation: tkScroll 28s linear infinite; will-change: transform; }
-.tk-set { display: flex; gap: 6px; padding-inline-start: 6px; }
-/* عرض هر خانه ثابت نیست و به‌اندازهٔ محتواست: درصد کنار نام آمد و خانه‌ها جمع‌وجور‌تر شدند */
-.tk-set > a.tk { min-width: 64px; flex: 0 0 auto; padding: 7px 7px 6px; }
-.tk-set > a.tk-s { min-width: 54px; padding: 6px 6px 5px; }
-.tk-s .tk-v { font-size: 13px; }
-.tk-s .tk-l { font-size: 9.5px; }
-@keyframes tkScroll { from { transform: translateX(0); } to { transform: translateX(12.5%); } }
-.tk-tape:hover .tk-track, .tk-tape:focus-within .tk-track { animation-play-state: paused; }
-body.searching .tk-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .tk-tape { overflow-x: auto; } }
-body.searching .ticker, body.searching .tk-meta { display: none; }
-a.tk {
-  min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 7px 7px 6px;
-  border-radius: 16px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink); text-decoration: none;
-  box-shadow: var(--shadow-soft);
+@keyframes spin { to { transform: rotate(-360deg); } }
+
+/* ───────── پنل «بازار در یک نگاه»: چارت‌های کوچک همیشه‌باز ─────────
+   کارت‌ها مثل کاشی‌های دسته‌ها با همان هویِ پنل رنگ می‌شوند (--h:168)؛
+   چارتِ داخل هر کارت SVG است و با vector-effect خطش در مقیاس نرم می‌ماند */
+.watch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+@media (min-width: 620px) { .watch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .watch-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.wcard {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 10px 7px; border-radius: 16px;
+  border: 1px solid hsl(var(--h) 45% 86%);
+  background: linear-gradient(165deg, hsl(var(--h) 80% 97% / .92), hsl(var(--h) 65% 94% / .85));
+  color: var(--ink); text-decoration: none; box-shadow: var(--shadow-soft);
   transition: transform .15s, border-color .15s;
 }
-@media (hover: hover) { a.tk:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ink) 24%, transparent); } }
-/* خانهٔ بدون لینک (مس): چارت «دلار بر تن» رایگان نبود، پس نباید کلیک‌پذیر به نظر برسد */
-a.tk:not([href]) { cursor: default; }
-@media (hover: hover) { a.tk:not([href]):hover { transform: none; border-color: var(--line); } }
-/* ردیف اول هر خانه: نام نماد + درصد تغییر (مثبت/منفی) کنار هم؛ درصد خالی هیچ فضایی نمی‌گیرد */
-.tk-top { display: flex; align-items: baseline; justify-content: center; gap: 3px; max-width: 100%; }
-.tk-top .tk-l { flex: 0 1 auto; min-width: 0; }
-.tk-l { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 600; color: var(--muted); }
-.tk-c { flex: 0 0 auto; font-size: 10px; line-height: 1.3; font-weight: 800; direction: rtl; white-space: nowrap; }
-.tk-c:empty { display: none; }
-.tk-c.up { color: #0B8A5A; }
-.tk-c.down { color: #D43232; }
-[data-theme="dark"] .tk-c.up { color: #4ADE9A; }
-[data-theme="dark"] .tk-c.down { color: #FF8080; }
-.tk-v { font-size: 14.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tk.stale .tk-v { opacity: .5; }
-.tk-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 4px; font-size: 10.5px; color: var(--muted); }
-.tk-meta button { display: flex; align-items: center; gap: 5px; padding: 4px 8px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color .2s, background .2s; }
-.tk-meta button:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.tk-meta .rf { font-size: 14px; line-height: 1; }
-.tk-meta button.loading .rf { animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(-360deg); } }
+[data-theme="dark"] .wcard {
+  border-color: hsl(var(--h) 28% 22%);
+  background: linear-gradient(165deg, hsl(var(--h) 32% 17% / .95), hsl(var(--h) 28% 13% / .9));
+}
+@media (hover: hover) { .wcard:hover { transform: translateY(-2px); border-color: hsl(var(--h) 60% 60% / .7); } }
+.wc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; min-width: 0; }
+.wc-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.wc-chg { flex: none; font-size: 10px; line-height: 1.3; font-weight: 800; white-space: nowrap; }
+.wc-chg:empty { display: none; }
+.wc-chg.up { color: #0B8A5A; } .wc-chg.down { color: #D43232; }
+[data-theme="dark"] .wc-chg.up { color: #4ADE9A; } [data-theme="dark"] .wc-chg.down { color: #FF8080; }
+.wc-price { display: flex; align-items: baseline; gap: 3px; min-width: 0; }
+.wc-v { font-size: 13.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.wc-u { flex: none; font-style: normal; font-size: 9px; color: var(--muted); }
+.wcard.stale .wc-v { opacity: .5; }
+.wc-spark { display: block; width: 100%; height: 26px; margin-top: 2px; }
+.wc-spark:empty { display: none; }
+.wc-line { fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.wc-area { fill: currentColor; opacity: .13; }
+.wc-spark.up { color: #0B8A5A; } .wc-spark.down { color: #D43232; }
+[data-theme="dark"] .wc-spark.up { color: #4ADE9A; } [data-theme="dark"] .wc-spark.down { color: #FF8080; }
+.watch-note { margin: 8px 2px 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
+
+/* ── نسخهٔ ۵۸: ردیف ابزار پنل بازار + دکمه‌کارت‌ها + مودال چارت کندلی ── */
+.watch-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.watch-meta .wm-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--muted); }
+.wm-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border: 1px solid hsl(var(--h) 45% 86%); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 10.5px; cursor: pointer; transition: color .2s, background .2s; }
+.wm-btn:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.wm-btn .rf { font-size: 13px; line-height: 1; }
+.wm-btn.loading .rf { animation: spin 1s linear infinite; }
+[data-theme="dark"] .wm-btn { border-color: hsl(var(--h) 28% 26%); }
+button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: inherit; text-align: start; cursor: pointer; }
+.wcard:focus-visible { outline: 2px solid hsl(var(--h) 70% 52%); outline-offset: 2px; }
+
+.cm-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(8, 12, 26, .55); display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+.cm-backdrop[hidden] { display: none; }
+.cm-card { width: 100%; max-width: 560px; max-height: calc(100vh - 20px); overflow: auto; background: var(--surface-solid, #fff); color: var(--ink); border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(6, 10, 25, .35); padding: 12px 12px 10px; }
+[data-theme="dark"] .cm-card { background: #131A2C; }
+.cm-head { display: flex; align-items: center; gap: 8px; }
+.cm-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 13.5px; }
+.cm-price { flex: none; display: flex; align-items: baseline; gap: 4px; }
+.cm-price .cm-v { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cm-price .cm-u { font-style: normal; font-size: 9px; color: var(--muted); }
+.cm-chg { flex: none; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.cm-chg:empty { display: none; }
+.cm-chg.up { color: #0B8A5A; } .cm-chg.down { color: #D43232; }
+[data-theme="dark"] .cm-chg.up { color: #4ADE9A; } [data-theme="dark"] .cm-chg.down { color: #FF8080; }
+.cm-close { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.cm-close svg { width: 15px; height: 15px; }
+.cm-ranges { display: flex; gap: 6px; margin: 10px 0 8px; }
+.cm-ranges button { flex: 1; padding: 7px 0; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.cm-ranges button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
+[data-theme="dark"] .cm-ranges button.on { color: hsl(168 70% 62%); }
+.cm-plot { position: relative; height: min(54vh, 350px); border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); overflow: hidden; }
+.cm-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.cm-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; color: var(--muted); font-size: 11.5px; line-height: 1.9; }
+.cm-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 118px; background: #0B1020; color: #D6E2FF; border-radius: 10px; padding: 7px 9px; font-size: 10.5px; line-height: 1.8; box-shadow: 0 8px 22px rgba(5, 8, 20, .45); }
+.cm-tip .r { display: flex; justify-content: space-between; gap: 10px; }
+.cm-tip .r b { font-weight: 600; color: #93A5CF; }
+.cm-note { margin-top: 6px; font-size: 9.5px; line-height: 1.8; color: var(--muted); }
 
 /* ───────── پنل‌های دسته (کارت‌های شیشه‌ای) ───────── */
 .panel {
@@ -503,7 +529,7 @@ body.searching .cat.collapsed .body { grid-template-rows: 1fr; }
 body.searching .cat.collapsed .inner { visibility: visible; transition: none; }
 body.searching #mcal { display: none; }
 body.searching #favPanel { display: none; }
-body.searching #tkPanel { display: none; }
+body.searching #c-watch { display: none; }
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 @media (min-width: 560px) {
@@ -735,8 +761,6 @@ body.no-results .empty { display: block; }
 /* ───────── تقویم ماهانهٔ شیفت ───────── */
 @media (min-width: 700px) {
   .calpanel { max-width: 540px; margin-inline: auto; }
-  .ticker { max-width: 760px; margin-inline: auto; }
-  .tk-meta { max-width: 760px; margin-inline: auto; }
 }
 .calpanel .cat-head { padding-bottom: 4px; }
 
@@ -1075,8 +1099,7 @@ dialog.sheet::before {
   @keyframes drift1 { to { transform: translate(36px, 26px) scale(1.15); } }
   @keyframes drift2 { to { transform: translate(-40px, 18px) scale(1.1); } }
 
-  .ticker, .tk-meta, .chips, .panel { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
-  .tk-meta { animation-delay: .04s; }
+  .chips, .panel { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
   .chips { animation-delay: .07s; }
   .panel { animation-delay: .1s; }
   #cats .cat:nth-child(2) { animation-delay: .13s; }
@@ -1105,9 +1128,7 @@ dialog.sheet::before {
     transition-duration: .01ms !important;
   }
   html { scroll-behavior: auto; }
-  .tk-meta button.loading .rf { animation: none !important; opacity: .5; }
-  /* استثناها: نوار قیمت (محتوای زندهٔ صفحه) و چشمک دسته‌ها در هر حالتی باید کار کنند */
-  .tk-track { animation: tkScroll 28s linear infinite !important; }
+  /* استثنا: چشمک دسته‌ها در هر حالتی باید کار کند */
   .panel.blink { animation: panelBlink .6s ease both !important; }
 }
 </style>
@@ -1184,9 +1205,6 @@ body {
 .chips-grid { gap: 8px; }
 
 /* نوار قیمت‌ها */
-a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 48, .04); }
-[data-theme="dark"] a.tk { background: rgba(255, 255, 255, .05); box-shadow: none; }
-.tk-v { font-weight: 800; letter-spacing: -.01em; }
 
 /* کادر جستجو تنها بدنهٔ ردیف بالای پنل است؛ سایهٔ بیرونی اضافه حذف شد */
 
@@ -1261,6 +1279,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     <div class="status" id="status" aria-live="polite"></div>
     <div class="body" id="chipsBody"><div class="inner"><nav class="chips-grid" id="chips" aria-label="دسته‌ها">
 
+      <button class="chip" type="button" data-target="c-watch" style="--h:168">بازار در یک نگاه<b class="n"></b></button>
       <button class="chip" type="button" data-target="c-mine" style="--h:150" hidden>لینک‌های من<b class="n"></b></button>
       <button class="chip" type="button" data-target="c-bank" style="--h:222">شبکه بانکی<b class="n"></b></button>
       <button class="chip" type="button" data-target="c-bourse" style="--h:140">بورس و کارگزاری<b class="n"></b></button>
@@ -1280,34 +1299,21 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
 </div>
 
 <main>
-  <section class="panel tkpanel collapsed" id="tkPanel">
-    <button class="cat-head tk-head" type="button" aria-expanded="false" aria-controls="tkBody">
-      <span class="badge" aria-hidden="true">💱</span>
-      <span class="cat-name">قیمت لحظه‌ای بازارها</span>
+  <!-- پنل «بازار در یک نگاه»: طبق خواستهٔ نسخهٔ ۵۷ همیشه باز است (کلاس collapsed ندارد).
+       نسخهٔ ۵۸: ۱۴ کارت با چارت یک‌ساله + چارت کندلی درون‌برنامه‌ای؛ پنل قدیمی «قیمت لحظه‌ای بازارها» کلاً حذف شد -->
+  <section class="panel cat" id="c-watch" style="--h:168">
+    <button class="cat-head" type="button" aria-expanded="true" aria-controls="watchBody">
+      <span class="badge" aria-hidden="true">📊</span>
+      <span class="cat-name">بازار در یک نگاه</span>
+      <span class="count" id="watchTime" title="آخرین به‌روزرسانی قیمت‌ها">—</span>
     </button>
-    <div class="body" id="tkBody"><div class="inner">
-  <div class="ticker" id="ticker" aria-label="قیمت بازارها">
-    <div class="tk-tape">
-      <div class="tk-track" id="tkTrack">
-        <div class="tk-set">
-          <a class="tk" data-id="g18" href="https://rahavard365.com/asset/1560/chart" title="نمودار طلای ۱۸ عیار در رهاورد ۳۶۵"><span class="tk-top"><span class="tk-l">طلای ۱۸</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk" data-id="g24" href="https://www.tgju.org/profile/geram24" title="نمودار طلای ۲۴ عیار در TGJU"><span class="tk-top"><span class="tk-l">طلای ۲۴</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk" data-id="seke" href="https://www.tgju.org/profile/sekee" title="نمودار سکه امامی در TGJU"><span class="tk-top"><span class="tk-l">سکه امامی</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk" data-id="usd" href="https://rahavard365.com/asset/44167/chart" title="نمودار دلار هرات در رهاورد ۳۶۵"><span class="tk-top"><span class="tk-l">دلار</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk" data-id="usdt" href="https://www.tgju.org/profile/crypto-tether" title="نمودار تتر در TGJU"><span class="tk-top"><span class="tk-l">تتر</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk" data-id="tse" href="https://rahavard365.com/index/1/chart" title="نمودار شاخص کل بورس در رهاورد ۳۶۵"><span class="tk-top"><span class="tk-l">شاخص بورس</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk tk-s" data-id="ons" href="https://www.tradingview.com/symbols/XAUUSD/" title="نمودار انس جهانی طلا در تریدینگ‌ویو"><span class="tk-top"><span class="tk-l">انس طلا $</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk tk-s" data-id="oil" href="https://www.tradingview.com/symbols/UKOIL/" title="نمودار نفت برنت در تریدینگ‌ویو"><span class="tk-top"><span class="tk-l">برنت $</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk tk-s" data-id="slv" href="https://www.tradingview.com/symbols/XAGUSD/" title="نمودار نقره در تریدینگ‌ویو"><span class="tk-top"><span class="tk-l">نقره $</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk tk-s" data-id="cu" title="مس جهانی — دلار بر تن (چارت رایگانی با همین واحد یافت نشد)"><span class="tk-top"><span class="tk-l">مس (تن) $</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-          <a class="tk tk-s" data-id="btc" href="https://www.tradingview.com/symbols/BTCUSDT/" title="نمودار بیت‌کوین در تریدینگ‌ویو"><span class="tk-top"><span class="tk-l">بیت‌کوین $</span><span class="tk-c"></span></span><span class="tk-v"><b>—</b></span></a>
-        </div>
+    <div class="body" id="watchBody"><div class="inner">
+      <div class="watch-meta">
+        <span class="wm-status">چارت کندلی یک‌ساله — لمس هر کارت</span>
+        <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
-    </div>
-  </div>
-    <div class="tk-meta">
-      <button id="tkRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها"><span id="tkTime"></span><span class="rf">↻</span></button>
-    </div>
+      <div class="watch-grid" id="watchGrid"></div>
+      <p class="watch-note">۱۴ بازار با منبع داخلی ایران: دلار هرات، تتر، طلای داخلی، شاخص کل بورس، انس جهانی طلا، مس جهانی (دلار بر تن) و بیت‌کوین از TGJU؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین از TSETMC. همهٔ چارت‌ها یک‌ساله‌اند و لمس هر کارت، چارت کندلی همان نماد را در همین برنامه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال). داده‌ها روی همین دستگاه کش می‌شوند؛ بدون اینترنت هم آخرین وضعیت دیده می‌شود.</p>
     </div></div>
   </section>
 
@@ -1674,20 +1680,13 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
         <div class="tile"><a href="https://docs.google.com/" data-search="داکس اسناد گوگل"><span class="mono" aria-hidden="true">د</span><span class="name">داکس</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-picks" data-h="292" data-total="21" style="--h:292">
+    <section class="panel cat collapsed" id="c-picks" data-h="292" data-total="14" style="--h:292">
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-picks">
         <span class="badge" aria-hidden="true">💗</span>
         <span class="cat-name">سایت‌های پیشنهادی</span>
-        <span class="count">۲۱</span>
+        <span class="count">۱۴</span>
       </button>
       <div class="body" id="b-picks"><div class="inner"><div class="grid">
-        <div class="tile"><a href="https://github.com/" data-search="گیت هاب github مخزن کد برنامه نویسی کنترل نسخه"><span class="mono" aria-hidden="true">گ</span><span class="name">گیت‌هاب</span></a></div>
-        <div class="tile"><a href="https://hamgit.ir/" data-search="هم گیت همگیت گیت لب ایرانی مخزن کد برنامه نویسی رایگان"><span class="mono" aria-hidden="true">ه</span><span class="name">هم‌گیت</span></a></div>
-        <div class="tile"><a href="https://git.parscoders.com/" data-search="گیت پارسکدرز گیت لب ایرانی مخزن کد رایگان"><span class="mono" aria-hidden="true">گ</span><span class="name">گیت پارسکدرز</span></a></div>
-        <div class="tile"><a href="https://pages.cloudflare.com/" data-search="هاست میزبانی رایگان نصب برنامه جایگزین گیت هاب کلادفلر پیجز cloudflare pages صفحات استاتیک دامنه"><span class="mono" aria-hidden="true">ک</span><span class="name">کلادفلر پیجز</span></a></div>
-        <div class="tile"><a href="https://www.netlify.com/" data-search="هاست میزبانی رایگان نصب برنامه جایگزین گیت هاب نتلیفای netlify آپلود کشیدن رها کردن درگ دراپ"><span class="mono" aria-hidden="true">ن</span><span class="name">نتلیفای</span></a></div>
-        <div class="tile"><a href="https://neocities.org/" data-search="هاست میزبانی رایگان سایت استاتیک جایگزین گیت هاب نیوسایتیز neocities آپلود فایل"><span class="mono" aria-hidden="true">ن</span><span class="name">نیوسایتیز</span></a></div>
-        <div class="tile"><a href="https://codeberg.org/" data-search="گیت متن باز رایگان کدبرگ پیجز codeberg pages جایگزین گیت هاب میزبانی صفحات"><span class="mono" aria-hidden="true">ک</span><span class="name">کدبرگ</span></a></div>
         <div class="tile"><a href="https://zarebin.ir/" data-search="جستجو گوگل ذره بین ایرانی"><span class="mono" aria-hidden="true">ذ</span><span class="name">ذره بین</span></a></div>
         <div class="tile"><a href="https://search.bertina.ir/" data-search="جستجو گوگل ذره بین ایرانی موتور برتینا"><span class="mono" aria-hidden="true">ب</span><span class="name">برتینا</span></a></div>
         <div class="tile"><a href="https://telewebion.ir/" data-search="تلوزیون تی وی تلوبیون سیما شبکه آنلاین زنده پخش"><span class="mono" aria-hidden="true">ت</span><span class="name">تلوبیون</span></a></div>
@@ -2365,7 +2364,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     });
   }
   $$('#cats .panel.cat').forEach(function (sec) { var h = $('.cat-head', sec); if (h) makeFold(h, sec); });
-  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#tkPanel', '.cat-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
+  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#c-watch', '.cat-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
     var sec = $(p[0]); if (!sec) return;
     var h = $(p[1], sec); if (!h) return;
     makeFold(h, sec);
@@ -2876,17 +2875,7 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     if (bkBtn) bkBtn.addEventListener('click', function () { noteBackupFile(); });
   })();
 
-  /* ── نوار قیمت بازارها ──
-     هر عدد از «منبع تخصصی معتبر» همان بازار گرفته می‌شود؛ نام منبع فقط در راهنمای لمسِ (title) هر خانه می‌آید.
-     کلیک روی هر خانه = باز شدن «چارت همان بازار»: طلا ۱۸، دلار هرات و شاخص بورس در ره‌آورد ۳۶۵، طلای ۲۴، سکه امامی و تتر در TGJU،
-     انس/برنت/نقره/بیت‌کوین در تریدینگ‌ویو؛ فقط خانهٔ مس لینک چارت ندارد؛
-     پس href خانه‌های دیگر هرگز عوض نمی‌شود و فقط عدد، رنگ و title به‌روز می‌شود.
-     دربارهٔ مس: تایل «دلار بر تن» است (مثل مس لندن tgju)؛ چارتِ رایگان و بدون فیلترشکن با همین واحد پیدا نشد —
-     نمادهای LME در تریدینگ‌ویو باز نمی‌شوند و XCUUSD و COMEX:HG1! هر دو «دلار بر پوند»اند — پس لینک چارت مس خالی ماند.
-     منبع اصلی مس لندن است (basemetal-london-copper — دلار بر تن)؛ پشتیبان کلید «مس» tgju (basemetal-copper) است
-     که دلار بر پوند می‌دهد و در ۲۲۰۴٫۶۲ (تعداد پوند هر تن) ضرب می‌شود تا بر تن شود.
-     اگر منبع اصلی در دسترس نبود (مثل قطع اینترنت بین‌الملل)، به‌سرعت از جایگزین داخلی
-     (tgju، نوبیتکس، طلاسی، میلی — همه داخل ایران و سازگار با اینترنت ملی) گرفته می‌شود. */
+  /* ── ابزارهای دریافت داده (مشترک پنل بازار) ── */
   var TIMEOUT = 9000;
   function timed(url) {
     return new Promise(function (resolve, reject) {
@@ -2912,258 +2901,16 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
   function getJSON(url) { return timed(url); }
   function num(x) { return x == null ? NaN : parseFloat(String(x).replace(/[,٬\s]/g, '')); }
 
-  /* tgju چند میزبان هم‌ارز دارد؛ اگر یکی در دسترس نبود بعدی را امتحان می‌کنیم */
+  /* خوراک لحظه‌ای TGJU: چند میزبان هم‌ارز دارد؛ اگر یکی در دسترس نبود بعدی امتحان می‌شود */
   var TGJU_HOSTS = ['call4', 'call5', 'call1', 'call2'];
-  var tgjuP = null;
+  var tgjuP = null, wFeedKeys = null;
   function tgju() {
     if (tgjuP) return tgjuP;
     var p = Promise.reject(new Error('start'));
     TGJU_HOSTS.forEach(function (h) { p = p.catch(function () { return timed('https://' + h + '.tgju.org/ajax.json'); }); });
-    return (tgjuP = p.then(function (j) { try { tkDiag.keys = Object.keys(j.current || j); } catch (e) {} return j; }));
-  }
-  function parseTgju(o) {
-    if (!o) throw new Error('missing');
-    var v = num(o.p); if (!isFinite(v) || v <= 0) throw new Error('bad');
-    var pct = Math.abs(num(o.dp)); pct = isFinite(pct) ? (o.dt === 'low' ? -pct : pct) : null;
-    return { v: v, pct: pct };
-  }
-  var tkDiag = { keys: null, errors: {} };   /* فقط برای عیب‌یابی: آدرس را با #diag باز کن */
-  /* مس جهانی (دلار بر تن): اصلی «مس لندن» tgju است (basemetal-london-copper — خودش دلار بر تن می‌دهد)؛
-     پشتیبان: کلید «مس» tgju (basemetal-copper) که دلار بر پوند است و در ۲۲۰۴٫۶۲ (تعداد پوند هر تن) ضرب می‌شود.
-     فقط عددی پذیرفته می‌شود که در بازهٔ منطقی باشد، پس واحد یا کلید اشتباه هرگز نشان داده نمی‌شود. */
-  function perTon(f) {   /* لودری که دلار بر پوند می‌دهد را به دلار بر تن تبدیل می‌کند */
-    return function () { return f().then(function (r) { r.v = r.v * 2204.62262; return r; }); };
-  }
-  function fromTgju(key) {
-    return function () { return tgju().then(function (j) { return parseTgju((j.current || j)[key]); }); };
-  }
-  function fromNobitex() {
-    return function () {
-      return getJSON('https://api.nobitex.ir/market/stats?srcCurrency=btc&dstCurrency=usdt').then(function (j) {
-        var s = j.stats && j.stats['btc-usdt']; if (!s) throw new Error('bad');
-        var v = num(s.latest); if (!isFinite(v) || v <= 0) throw new Error('bad');
-        var c = num(s.dayChange); return { v: v, pct: isFinite(c) ? c : null };
-      });
-    };
-  }
-  /* Gold fallbacks are disabled until their response schema and units are verified.
-     Never infer a price from unrelated numeric fields or its magnitude. */
-  function fromNobitexTether() {   /* قیمت تتر (USDT/RLS) در نوبیتکس — ریال */
-    return function () {
-      return getJSON('https://api.nobitex.ir/market/stats?srcCurrency=usdt&dstCurrency=rls').then(function (j) {
-        var s = j.stats && j.stats['usdt-rls']; if (!s) throw new Error('bad');
-        var v = num(s.latest); if (!isFinite(v) || v <= 0) throw new Error('bad');
-        var c = num(s.dayChange);
-        return { v: v, pct: isFinite(c) ? c : null };
-      });
-    };
-  }
-  function fromNobitexUsdt() {   /* دلار آزاد ≈ قیمت تتر در نوبیتکس (با پسوند «تتر» کنار عدد دلار) */
-    var f = fromNobitexTether();
-    return function () { return f().then(function (r) { r.unit = 'تتر'; return r; }); };
-  }
-  function fromBitpinUsdt() {   /* قیمت تتر در بیت‌پین: بازار USDT_IRT — «IRT» تومان است؛ ×۱۰ = ریال */
-    return function () {
-      return getJSON('https://api.bitpin.ir/v1/mkt/markets/').then(function (j) {
-        var arr = (j && j.results) || [], m = null;
-        for (var i = 0; i < arr.length; i++) { if (arr[i] && arr[i].code === 'USDT_IRT') { m = arr[i]; break; } }
-        var pi = m && m.price_info;
-        var v = num(pi && pi.price) * 10; if (!isFinite(v) || v <= 0) throw new Error('bad');
-        var c = num(pi && pi.change);
-        return { v: v, pct: isFinite(c) ? c : null };
-      });
-    };
-  }
-  function fromMilli() {   /* میلی: price18 = ریال به ازای هر «میلی‌گرم» طلای ۱۸ (طبق مستندات منتشرشده)؛ ×۱۰۰۰ = ریال هر گرم */
-    return function () {
-      return getJSON('https://milli.gold/api/v1/public/milli-price/external').then(function (j) {
-        var p = j && (j.price18 != null ? j.price18 : (j.data && j.data.price18));
-        var v = num(p) * 1000; if (!goldRialOk(v)) throw new Error('Milli price missing or out of range');
-        return { v: v, pct: null };
-      });
-    };
+    return (tgjuP = p.then(function (j) { try { wFeedKeys = Object.keys(j.current || j); } catch (e) {} return j; }));
   }
 
-  /* طلاسی: قیمت هر «میلی‌گرم» طلای ۱۸ به «تومان» (رشتهٔ عددی)؛ ×۱۰٬۰۰۰ = ریال هر گرم.
-     نام فیلد از مستندات یک پروژهٔ عمومی گرفته شده؛ اگر شکل پاسخ فرق کند، رد می‌شود و منبع بعدی امتحان می‌شود. */
-  function goldRialOk(v) { return isFinite(v) && v >= 5e7 && v <= 2e9; }   /* ۵ تا ۲۰۰ میلیون تومان برای هر گرم */
-  function fromTalasea() {
-    return function () {
-      return getJSON('https://api.talasea.ir/api/market/getGoldPrice').then(function (j) {
-        var raw = j && (j.price != null ? j.price : (j.data && j.data.price));
-        var rial = num(raw) * 10000;
-        if (!goldRialOk(rial)) throw new Error('Talasea price missing or out of range');
-        return { v: rial, pct: null };
-      });
-    };
-  }
-  /* منابع تخصصی بین‌المللی (بدون کلید، با CORS باز — تست‌شده):
-       وقتی اینترنت بین‌الملل در دسترس است اول از همین‌ها گرفته می‌شود؛
-       اگر پاسخ نیامد، firstOk بی‌درنگ به منبع داخلی می‌رسد.
-       دربارهٔ کوین‌مارکت‌کپ: API رسمی‌اش برای هر درخواست کلید (پلن Pro) می‌خواهد و در یک فایل
-       مستقلِ بدون سرور، کلید جایی امن نگه‌داری نمی‌شود؛ پس برای بیت‌کوین از منابع رایگانِ بدون کلید
-       (CoinGecko ← بایننس ← tgju ← نوبیتکس) استفاده می‌کنیم که دقتشان یکسان است. */
-  function fromGoldApi(sym) {
-    return function () {
-      return getJSON('https://api.gold-api.com/price/' + sym).then(function (j) {
-        var v = num(j && j.price);
-        if (!isFinite(v) || v <= 0) throw new Error('gold-api ' + sym + ' bad');
-        return { v: v, pct: null };
-      });
-    };
-  }
-  function fromCoinGecko() {
-    return function () {
-      return getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true').then(function (j) {
-        var o = j && j.bitcoin, v = num(o && o.usd);
-        if (!isFinite(v) || v <= 0) throw new Error('coingecko bad');
-        var c = num(o.usd_24h_change);
-        return { v: v, pct: isFinite(c) ? c : null };
-      });
-    };
-  }
-  /* بایننس: قیمت لحظه‌ای BTC/USDT با درصد تغییر ۲۴ ساعته؛ API عمومی، بدون کلید و با CORS باز */
-  function fromBinance() {
-    return function () {
-      return getJSON('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(function (j) {
-        var v = num(j && j.lastPrice);
-        if (!isFinite(v) || v <= 0) throw new Error('binance bad');
-        var c = num(j.priceChangePercent);
-        return { v: v, pct: isFinite(c) ? c : null };
-      });
-    };
-  }
-  function firstOk(loaders) {
-    return function () {
-      var i = 0;
-      function go() {
-        if (i >= loaders.length) return Promise.reject(new Error('all failed'));
-        return loaders[i++]().catch(go);
-      }
-      return go();
-    };
-  }
-  function withSource(loader, url, name) {
-    return function () { return loader().then(function (r) {
-      r.sourceUrl = url; r.sourceName = name; return r;
-    }); };
-  }
-  /* اگر عدد از بازهٔ منطقی بیرون بود (مثلاً واحد یا کلید عوض شده) نشان داده نمی‌شود */
-  function ranged(loader, lo, hi) {
-    return function () { return loader().then(function (r) { if (!(r.v >= lo && r.v <= hi)) throw new Error('out of range'); return r; }); };
-  }
-  var TICKER = {
-    g18: { load: firstOk([withSource(fromTgju('geram18'), 'https://www.tgju.org/profile/geram18', 'TGJU'), withSource(fromTalasea(), 'https://talasea.ir/', 'طلاسی'), withSource(fromMilli(), 'https://milli.gold/', 'میلی')]), div: 10 },
-    /* طلای ۲۴ عیار: tgju «گرم طلای ۲۴ عیار» (geram24) — ریال هر گرم؛ ÷۱۰ = تومان */
-    g24: { load: firstOk([ranged(withSource(fromTgju('geram24'), 'https://www.tgju.org/profile/geram24', 'TGJU'), 5e7, 2.5e9)]), div: 10 },
-    /* سکه امامی: tgju «sekee» — ریال هر سکه؛ ÷۱۰ = تومان */
-    seke: { load: firstOk([ranged(withSource(fromTgju('sekee'), 'https://www.tgju.org/profile/sekee', 'TGJU'), 4e8, 1e10)]), div: 10 },
-    /* انس طلا: دلار برای هر اونس — اصلی: tgju؛ پشتیبان: Gold-API بین‌المللی */
-    ons: { load: firstOk([withSource(fromTgju('ons'), 'https://www.tgju.org/profile/ons', 'TGJU'), ranged(withSource(fromGoldApi('XAU'), 'https://gold-api.com/', 'Gold-API'), 100, 50000)]), div: 1 },
-    usd: { load: firstOk([withSource(fromTgju('price_dollar_rl'), 'https://www.tgju.org/profile/price_dollar_rl', 'TGJU'), withSource(fromNobitexUsdt(), 'https://nobitex.ir/', 'نوبیتکس')]), div: 10 },
-    /* تتر: اصلی نوبیتکس (USDT/RLS)؛ پشتیبان بیت‌پین (بازار USDT_IRT با CORS باز) و بعد tgju — هر سه ریال؛ ÷۱۰ = تومان.
-       کلید crypto-tether در خوراک ajax tgju مقدار خراب (۱) می‌دهد؛ بازهٔ منطقی آن را رد می‌کند */
-    usdt: { load: firstOk([ranged(withSource(fromNobitexTether(), 'https://nobitex.ir/', 'نوبیتکس'), 1e6, 1e7), ranged(withSource(fromBitpinUsdt(), 'https://bitpin.ir/', 'بیت‌پین'), 1e6, 1e7), ranged(withSource(fromTgju('crypto-tether'), 'https://www.tgju.org/profile/crypto-tether', 'TGJU'), 1e6, 1e7)]), div: 10 },
-    btc: { load: firstOk([withSource(fromCoinGecko(), 'https://www.coingecko.com/en/coins/bitcoin', 'CoinGecko'), withSource(fromBinance(), 'https://www.binance.com/en/trade/BTC_USDT', 'بایننس'), withSource(fromTgju('crypto-bitcoin'), 'https://www.tgju.org/profile/crypto-bitcoin', 'TGJU'), withSource(fromNobitex(), 'https://nobitex.ir/', 'نوبیتکس')]), div: 1 },
-    tse: { load: withSource(fromTseIndex(), 'https://www.tsetmc.com/', 'TSETMC'), div: 1 },
-    oil: { load: withSource(fromTgju('oil_brent'), 'https://www.tgju.org/profile/oil_brent', 'TGJU'), div: 1 },
-    /* نقره: دلار برای هر اونس — اصلی: tgju؛ پشتیبان: Gold-API بین‌المللی. مس جهانی: دلار برای هر تن —
-       اصلی: مس لندن tgju (basemetal-london-copper)؛ پشتیبان: کلید «مس» tgju که دلار بر پوند است و به بر تن تبدیل می‌شود */
-    slv: { load: firstOk([ranged(withSource(fromTgju('silver'), 'https://www.tgju.org/profile/silver', 'TGJU'), 5, 500), ranged(withSource(fromGoldApi('XAG'), 'https://gold-api.com/', 'Gold-API'), 5, 500)]), div: 1 },
-    cu: { load: firstOk([
-      ranged(withSource(fromTgju('basemetal-london-copper'), 'https://www.tgju.org/profile/basemetal-london-copper', 'TGJU'), 3000, 40000),
-      ranged(withSource(perTon(fromTgju('basemetal-copper')), 'https://www.tgju.org/profile/basemetal-copper', 'TGJU'), 3000, 40000)
-    ]), div: 1 }   /* دلار بر تن — مثل مس لندن؛ چارت رایگان با همین واحد نبود، پس خانهٔ مس لینک چارت ندارد */
-  };
-  /* شاخص کل بورس تهران (TSETMC) */
-  var TSE = 'https://cdn.tsetmc.com/api/';
-  function faNorm(s) { return String(s || '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200d]/g, '').trim(); }
-  function fromTseIndex() {
-    return function () {
-      return getJSON(TSE + 'Index/GetIndexB1LastAll/All/1').then(function (j) {
-        var arr = j.indexB1 || j.indexB2 || (Array.isArray(j) ? j : []);
-        var it = arr.filter(function (x) { var n = faNorm(x.lVal30 || x.lVal18AFC || ''); return n.indexOf('شاخص کل') === 0 && n.indexOf('هم') < 0 && n.indexOf('فرابورس') < 0; })[0];
-        if (!it) throw new Error('index not found');
-        var v = num(it.xDrNivJIdx004 != null ? it.xDrNivJIdx004 : it.xNivInuClMresIbs != null ? it.xNivInuClMresIbs : it.indexValue);
-        if (!isFinite(v)) throw new Error('bad');
-        var ch = num(it.xVarIdxJRfV != null ? it.xVarIdxJRfV : it.indexChange);
-        return { v: v, pct: isFinite(ch) && v - ch ? ch / (v - ch) * 100 : null };
-      });
-    };
-  }
-  var tkCache = {}, tkFailed = {};
-  var tkBusy = false, tkLast = 0;
-  function validRecord(d) {
-    return d && typeof d.v === 'number' && isFinite(d.v) && d.v > 0 &&
-      typeof d.ts === 'number' && isFinite(d.ts) && d.ts > 0 && d.ts <= Date.now() + 60000 &&
-      (d.pct == null || (typeof d.pct === 'number' && isFinite(d.pct)));
-  }
-  function validSource(id, url) {
-    var allowed = {
-      g18: ['https://www.tgju.org/profile/geram18', 'https://talasea.ir/', 'https://milli.gold/'],
-      g24: ['https://www.tgju.org/profile/geram24'],
-      seke: ['https://www.tgju.org/profile/sekee'],
-      usdt: ['https://nobitex.ir/', 'https://bitpin.ir/', 'https://www.tgju.org/profile/crypto-tether'],
-      ons: ['https://www.tgju.org/profile/ons', 'https://gold-api.com/'],
-      usd: ['https://www.tgju.org/profile/price_dollar_rl', 'https://nobitex.ir/'],
-      btc: ['https://www.coingecko.com/en/coins/bitcoin', 'https://www.binance.com/en/trade/BTC_USDT', 'https://www.tgju.org/profile/crypto-bitcoin', 'https://nobitex.ir/'],
-      tse: ['https://www.tsetmc.com/'], oil: ['https://www.tgju.org/profile/oil_brent'],
-      slv: ['https://www.tgju.org/profile/silver', 'https://gold-api.com/'],
-      cu: ['https://www.tgju.org/profile/basemetal-copper', 'https://www.tgju.org/profile/basemetal-london-copper']
-    };
-    return allowed[id] && allowed[id].indexOf(url) >= 0;
-  }
-  try {
-    var savedTicker = JSON.parse(store.get('ticker_cache_v4', '{}'));   /* v۴: واحد مس به «بر تن» برگشت و تایل‌های طلای ۲۴/سکه امامی/تتر اضافه شدند؛ کش قدیمی با واحد اشتباه نشان داده نشود */
-    if (savedTicker && typeof savedTicker === 'object' && !Array.isArray(savedTicker)) {
-      Object.keys(TICKER).forEach(function (id) {
-        var d = savedTicker[id];
-        if (validRecord(d) && validSource(id, d.sourceUrl)) {
-          tkCache[id] = { v: d.v, pct: d.pct, ts: d.ts, sourceUrl: d.sourceUrl,
-            sourceName: typeof d.sourceName === 'string' ? d.sourceName : '',
-            unit: id === 'usd' && d.sourceUrl === 'https://nobitex.ir/' ? 'تتر' : '' };
-        }
-      });
-    }
-  } catch (e) {}
-  function paintTicker(id) {
-    var d = tkCache[id];
-    /* نوار متحرک: از هر قیمت چند نسخهٔ یکسان برای حرکت پیوسته روی صفحه هست؛ همه با هم رنگ می‌شوند */
-    var boxes = $$('.tk[data-id="' + id + '"]');
-    if (!boxes.length) return;
-    boxes.forEach(function (box) {
-      var n = $('b', box), c = $('.tk-c', box), l = $('.tk-l', box);
-      if (l.getAttribute('data-d') == null) l.setAttribute('data-d', l.textContent);
-      l.textContent = l.getAttribute('data-d') + (d && d.unit ? ' (' + d.unit + ')' : '');
-      if (!validRecord(d)) {
-        n.textContent = '—'; c.textContent = ''; c.className = 'tk-c';
-        box.setAttribute('title', tkFailed[id] ? 'دریافت قیمت ناموفق بود' : 'در انتظار دریافت قیمت');
-        box.classList.remove('stale'); return;
-      }
-      var stale = Date.now() - d.ts > 30 * 60000;
-      var status = tkFailed[id] ? '؛ دریافت تازه ناموفق بود' : stale ? '؛ قیمت قدیمی است' : '';
-      box.setAttribute('title', 'منبع: ' + d.sourceName + '؛ زمان دریافت: ' + tfmt(d.ts) + status);
-      n.textContent = d.v.toLocaleString('fa-IR', { maximumFractionDigits: d.v < 100 ? 2 : 0 });
-      if (d.pct == null) { c.textContent = ''; c.className = 'tk-c'; }
-      else {
-        c.className = 'tk-c ' + (d.pct >= 0 ? 'up' : 'down');
-        /* علامت مثبت/منفی به‌جای مثلث: جمع‌وجورتر می‌شود؛ رنگ سبز/قرمز جهت را نشان می‌دهد */
-        c.textContent = (d.pct >= 0 ? '+' : '-') + Math.abs(d.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
-      }
-      box.classList.toggle('stale', stale || !!tkFailed[id]);
-    });
-  }
-  function tickerStatus() {
-    var ids = Object.keys(TICKER), loaded = ids.filter(function (id) { return validRecord(tkCache[id]); });
-    var failed = ids.some(function (id) { return !!tkFailed[id]; });
-    var old = loaded.some(function (id) { return Date.now() - tkCache[id].ts > 30 * 60000; });
-    var el = $('#tkTime'); if (!el) return;
-    el.textContent = !loaded.length ? 'بدون دادهٔ معتبر' :
-      failed ? 'دریافت ناقص؛ برخی قیمت‌ها به‌روز نیستند' :
-      old || loaded.length !== ids.length ? 'برخی قیمت‌ها قدیمی یا ناموجودند' :
-      'قدیمی‌ترین دریافت: ' + tfmt(Math.min.apply(null, loaded.map(function (id) { return tkCache[id].ts; })));
-    el.setAttribute('title', 'زمان‌ها مربوط به دریافت در این دستگاه‌اند، نه زمان معامله در منبع.');
-  }
   /* نصب مثل یک برنامهٔ واقعی: دکمه فقط وقتی دیده می‌شود که کروم نصب را مجاز بداند */
   var deferredInstall = null;
   function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
@@ -3201,7 +2948,282 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
     }
     return Promise.all(jobs).then(function () { box.textContent = lines.join('\n') + '\n\n(tap to close)'; });
   }
-  function showDiag() {   /* صفحهٔ عیب‌یابی قیمت‌ها: آدرس + #diag؛ با لمس بسته می‌شود */
+
+  /* ═══ پنل «بازار در یک نگاه» — نسخهٔ ۵۸ ═══
+     ۱۴ کارت همیشه‌باز، همه با منبع داخلی ایران:
+       • TGJU (خوراک call*.tgju.org و api.tgju.org — CORS باز): دلار هرات، تتر، طلای ۱۸ عیار،
+         شاخص کل بورس تهران (اسلاگ bourse)، انس جهانی طلا، مس جهانی (دلار بر تن)، بیت‌کوین (دلار)
+       • TSETMC (cdn.tsetmc.com): فملی، نوری، شسپا، عیار (صندوق طلای عیار مفید)، سیستم، دفرا، کاسپین
+     هر کارت: قیمت لحظه‌ای + درصد تغییر روز + چارت کوچک یک‌ساله.
+     لمس هر کارت = باز شدن «چارت کندلی» همان نماد در همین برنامه، با بازه‌های ۱ ماه تا ۱ سال (پیش‌فرض ۱ سال).
+     تاریخچهٔ روزانهٔ هر نماد با OHLC کامل (حدود یک سال) کش می‌شود:
+       TGJU جدول ۳۶۶ ردیف آخرِ summary-table-data (ستون‌ها: باز، کمترین، بیشترین، پایانی + تاریخ جلالی)؛
+       TSETMC فهرست ۳۶۶ روز پایانی (اولین، کمترین، بیشترین، پایانی).
+     عیب نسخهٔ ۵۷ که چارت طلا/دلار/تتر را نمی‌کشید همین‌جا بود: پاسخ tgju فهرست ردیف‌ها را در خودِ
+     j.data می‌گذارد ولی کد j.data.data را می‌خواند که همیشه تعریف‌نشده بود؛ اصلاح شد. */
+  var TSE = 'https://cdn.tsetmc.com/api/';
+  var WATCH = [
+    { id: 'harat',  name: 'دلار هرات',  kind: 'tgju', key: 'afghan_usd',              div: 10, unit: 'تومان' },
+    { id: 'usdtw',  name: 'تتر',        kind: 'tgju', key: 'crypto-tether-irr',       div: 10, unit: 'تومان' },
+    { id: 'g18w',   name: 'طلای داخلی', kind: 'tgju', key: 'geram18',                 div: 10, unit: 'تومان' },
+    { id: 'tsex',   name: 'شاخص بورس',  kind: 'tgju', key: 'bourse',                  div: 1,  unit: '' },
+    { id: 'ons',    name: 'انس طلا',    kind: 'tgju', key: 'ons',                     div: 1,  unit: 'دلار' },
+    { id: 'cu',     name: 'مس جهانی',   kind: 'tgju', key: 'basemetal-london-copper', div: 1,  unit: 'دلار' },
+    { id: 'btc',    name: 'بیت‌کوین',   kind: 'tgju', key: 'crypto-bitcoin',          div: 1,  unit: 'دلار' },
+    { id: 'famli',  name: 'فملی',   kind: 'tse', ins: '35425587644337450', div: 10, unit: 'تومان' },
+    { id: 'nouri',  name: 'نوری',   kind: 'tse', ins: '19040514831923530', div: 10, unit: 'تومان' },
+    { id: 'shaspa', name: 'شسپا',   kind: 'tse', ins: '49188729526980541', div: 10, unit: 'تومان' },
+    { id: 'ayar',   name: 'عیار',   kind: 'tse', ins: '34144395039913458', div: 10, unit: 'تومان' },
+    { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
+    { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
+    { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' }
+  ];
+  var WATCH_BY_ID = {};
+  WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var wCache = { quotes: {}, hists: {} }, wErr = {}, wDirty = false;
+  try {
+    var savedW = JSON.parse(store.get('watch_v2', '{}'));
+    if (savedW && typeof savedW === 'object' && !Array.isArray(savedW)) {
+      if (savedW.quotes && typeof savedW.quotes === 'object') wCache.quotes = savedW.quotes;
+      if (savedW.hists && typeof savedW.hists === 'object') {
+        WATCH.forEach(function (w) {
+          var h = savedW.hists[w.id];
+          if (h && Array.isArray(h.rows) && h.rows.length > 1) wCache.hists[w.id] = h;
+        });
+      }
+    }
+  } catch (e) {}
+  try { store.set('watch_v1', ''); store.set('ticker_cache_v4', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل */
+  function saveWatch() { if (!wDirty) return; wDirty = false; try { store.set('watch_v2', JSON.stringify(wCache)); } catch (e) {} }
+
+  /* ── تاریخ جلالی: تبدیل گاه‌شماری برای TSETMC و برچسب‌های نمودار ── */
+  var J_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+  var J_MONTH_SHORT = ['فرو', 'ارد', 'خرد', 'تیر', 'مرد', 'شهر', 'مهر', 'آبا', 'آذر', 'دی', 'بهم', 'اسف'];
+  function p2(x) { return (x < 10 ? '0' : '') + x; }
+  function g2j(gy, gm, gd) {
+    var gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    var jy = gy <= 1600 ? 0 : 979;
+    gy -= gy <= 1600 ? 621 : 1600;
+    var gy2 = gm > 2 ? gy + 1 : gy;
+    var days = 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + gdm[gm - 1];
+    jy += 33 * Math.floor(days / 12053); days %= 12053;
+    jy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    var jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+    var jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+    return [jy, jm, jd];
+  }
+  function jalaliOfGreg(y, m, d) { var j = g2j(y, m, d); return j[0] + '/' + p2(j[1]) + '/' + p2(j[2]); }
+  function normJDate(s, gregFallback) {
+    s = String(s || '').trim();
+    if (/^\d{8}$/.test(s)) return s.slice(0, 4) + '/' + s.slice(4, 6) + '/' + s.slice(6, 8);
+    var m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+    if (m) return m[1] + '/' + p2(+m[2]) + '/' + p2(+m[3]);
+    if (gregFallback) {
+      var g = String(gregFallback).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (g) return jalaliOfGreg(+g[1], +g[2], +g[3]);
+    }
+    return '';
+  }
+  function tseJdate(r) {
+    var dJ = String(r.dJ || ''), dET = String(r.dET || '');
+    if (/^(13|14)\d{2}/.test(dJ) && dJ.length === 8) return dJ.slice(0, 4) + '/' + dJ.slice(4, 6) + '/' + dJ.slice(6, 8);
+    if (/^20\d{2}/.test(dET) && dET.length === 8) return jalaliOfGreg(+dET.slice(0, 4), +dET.slice(4, 6), +dET.slice(6, 8));
+    return '';
+  }
+  function faNum(s) { return String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
+  function faDate(jd) {
+    var m = String(jd || '').match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+    if (!m) return String(jd || '—');
+    return faNum(+m[3]) + ' ' + (J_MONTHS[+m[2] - 1] || '') + ' ' + faNum(m[1]);
+  }
+
+  /* ساخت یک‌بارِ کارت‌ها؛ هر کارت یک دکمه است: لمسش چارت کندلی همان نماد را در برنامه باز می‌کند */
+  (function buildWatchCards() {
+    var grid = $('#watchGrid'); if (!grid) return;
+    WATCH.forEach(function (w) {
+      var b = el('button', 'wcard');
+      b.type = 'button';
+      b.setAttribute('data-wid', w.id);
+      b.setAttribute('title', 'چارت کندلی یک‌سالهٔ ' + w.name + ' — در همین برنامه باز می‌شود');
+      b.setAttribute('aria-label', w.name + '؛ نمایش چارت کندلی');
+      var head = el('span', 'wc-head'), nm = el('span', 'wc-name'), chg = el('span', 'wc-chg');
+      nm.textContent = w.name; head.appendChild(nm); head.appendChild(chg);
+      var price = el('span', 'wc-price'), v = el('b', 'wc-v'), u = el('i', 'wc-u');
+      v.textContent = '—'; u.textContent = w.unit;
+      price.appendChild(v); price.appendChild(u);
+      var svg = document.createElementNS(SVGNS, 'svg');
+      svg.setAttribute('class', 'wc-spark'); svg.setAttribute('viewBox', '0 0 100 30');
+      svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+      b.appendChild(head); b.appendChild(price); b.appendChild(svg);
+      b.addEventListener('click', function () { openChart(w.id); });
+      grid.appendChild(b);
+    });
+  })();
+
+  /* خط چارت کوچک: قدیمی‌ترین نقطه چپ، تازه‌ترین راست؛ رنگ سبز/قرمز از روند کل بازهٔ یک‌ساله */
+  function sparkPath(arr) {
+    var n = arr.length, min = Math.min.apply(null, arr), max = Math.max.apply(null, arr);
+    if (!isFinite(min) || !isFinite(max) || n < 2) return null;
+    var span = max - min, pts = [];
+    for (var i = 0; i < n; i++) {
+      var x = i / (n - 1) * 100;
+      var y = span > 0 ? 27 - (arr[i] - min) / span * 24 : 15;
+      pts.push(x.toFixed(2) + ' ' + y.toFixed(2));
+    }
+    return { d: 'M' + pts.join(' L'), up: arr[n - 1] >= arr[0] };
+  }
+
+  function paintWatch(w) {
+    var card = $('#watchGrid [data-wid="' + w.id + '"]'); if (!card) return;
+    var q = wCache.quotes[w.id], h = wCache.hists[w.id];
+    var vb = $('.wc-v', card), chg = $('.wc-chg', card), svg = $('.wc-spark', card);
+    if (q && isFinite(q.v) && q.v > 0) {
+      var t = q.v / w.div;
+      vb.textContent = t.toLocaleString('fa-IR', { maximumFractionDigits: t < 1000 ? 2 : 0 });
+      if (q.pct == null) { chg.textContent = ''; chg.className = 'wc-chg'; }
+      else {
+        chg.className = 'wc-chg ' + (q.pct >= 0 ? 'up' : 'down');
+        chg.textContent = (q.pct >= 0 ? '+' : '-') + Math.abs(q.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
+      }
+      card.classList.toggle('stale', Date.now() - (q.ts || 0) > 30 * 60000);
+      card.setAttribute('title', 'چارت کندلی یک‌سالهٔ ' + w.name + ' — منبع: ' + (q.src || '') + '؛ آخرین دریافت: ' + tfmt(q.ts || Date.now()));
+    }
+    var rows = h && Array.isArray(h.rows) ? h.rows : null;
+    if (rows && rows.length > 1) {
+      var arr = [], step = Math.max(1, Math.ceil(rows.length / 80));
+      for (var i = 0; i < rows.length; i += step) arr.push(rows[i][4]);
+      var lastC = rows[rows.length - 1][4];
+      if (arr[arr.length - 1] !== lastC) arr.push(lastC);
+      if (q && isFinite(q.v) && q.v > 0) arr[arr.length - 1] = q.v;   /* نقطهٔ آخر با قیمت لحظه‌ای تازه می‌شود */
+      var sp = sparkPath(arr);
+      if (sp) {
+        svg.textContent = '';
+        svg.setAttribute('class', 'wc-spark ' + (sp.up ? 'up' : 'down'));
+        var area = document.createElementNS(SVGNS, 'path');
+        area.setAttribute('d', sp.d + ' L100 30 L0 30 Z');
+        area.setAttribute('class', 'wc-area');
+        var line = document.createElementNS(SVGNS, 'path');
+        line.setAttribute('d', sp.d);
+        line.setAttribute('class', 'wc-line');
+        line.setAttribute('vector-effect', 'non-scaling-stroke');
+        svg.appendChild(area); svg.appendChild(line);
+      }
+    } else svg.textContent = '';
+  }
+
+  /* ── تاریخچهٔ روزانه با کندل کامل: tgju (باز/کم/بیش/پایان + تاریخ جلالی) ── */
+  function tgjuHist(key) {
+    return getJSON('https://api.tgju.org/v1/market/indicator/summary-table-data/' + key + '?lang=fa&order_dir=desc&length=366&draw=1').then(function (j) {
+      var rows = j && Array.isArray(j.data) ? j.data : [];   /* ردیف‌ها خودِ j.data هستند — عیب نسخهٔ ۵۷ همین بود */
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var c = num(r && r[3]); if (!isFinite(c) || c <= 0) continue;
+        var o = num(r[0]), l = num(r[1]), h = num(r[2]);
+        if (!isFinite(o) || o <= 0) o = c;
+        if (!isFinite(l) || l <= 0) l = c;
+        if (!isFinite(h) || h <= 0) h = c;
+        out.push([normJDate(r[7], r[6]), o, l, h, c]);
+      }
+      out.reverse();   /* tgju جدید→قدیم می‌دهد؛ ذخیره قدیم→جدید */
+      if (out.length < 5) throw new Error('bad hist');
+      return out;
+    });
+  }
+  function tseHist(ins) {
+    return getJSON(TSE + 'ClosingPrice/GetClosingPriceDailyList/' + ins + '/366').then(function (j) {
+      var rows = (j && (j.closingPriceDaily || j.closingPriceDailyDts)) || [];
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var c = num(r && r.pClosing); if (!isFinite(c) || c <= 0) continue;
+        var o = num(r.priceFirst), l = num(r.priceMin), h = num(r.priceMax);
+        if (!isFinite(o) || o <= 0) o = c;
+        if (!isFinite(l) || l <= 0) l = c;
+        if (!isFinite(h) || h <= 0) h = c;
+        out.push([tseJdate(r), o, l, h, c]);
+      }
+      out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+      if (out.length < 5) throw new Error('bad hist');
+      return out;
+    });
+  }
+  function tseQuote(ins) {
+    return getJSON(TSE + 'ClosingPrice/GetClosingPriceInfo/' + ins).then(function (j) {
+      var c = j && j.closingPriceInfo;
+      var v = num(c && c.pClosing), py = num(c && c.priceYesterday);
+      if (!isFinite(v) || v <= 0) throw new Error('bad quote');
+      return { v: v, pct: isFinite(py) && py > 0 ? (v - py) / py * 100 : null };
+    });
+  }
+  /* درصد تغییر tgju: علامت از «d» (اختلاف با دیروز) و مقدار از «dp» */
+  function tgjuQuote(key) {
+    return tgju().then(function (j) {
+      var o = (j.current || j)[key];
+      var v = num(o && o.p); if (!isFinite(v) || v <= 0) throw new Error('bad');
+      var dp = Math.abs(num(o && o.dp)), d = num(o && o.d);
+      var pct = !isFinite(dp) ? null : (isFinite(d) ? (d >= 0 ? dp : -dp) : dp);
+      return { v: v, pct: pct };
+    });
+  }
+
+  /* ── به‌روزرسانی: اول نقاشی از کش، بعد دریافت بی‌صدا؛ دکمهٔ ↻ دریافت اجباری ── */
+  var wBusy = false, wLast = 0;
+  var WATCH_HIST_TTL = 6 * 3600 * 1000;   /* تاریخچه روزانه است؛ هر ۶ ساعت تازه می‌شود */
+  function refreshWatch(force) {
+    if (wBusy) return;
+    if (!force && Date.now() - wLast < 60000) return;
+    wBusy = true; wLast = Date.now();
+    tgjuP = null;   /* میزبان خوراک از نو انتخاب شود */
+    var btn = $('#watchRefresh'); if (btn) btn.classList.add('loading');
+    var stale = {};
+    WATCH.forEach(function (w) {
+      var h = wCache.hists[w.id];
+      if (force || !h || !Array.isArray(h.rows) || h.rows.length < 5 || Date.now() - (h.ts || 0) > WATCH_HIST_TTL) stale[w.id] = w;
+    });
+    function done() {
+      wBusy = false; saveWatch();
+      if (btn) btn.classList.remove('loading');
+      var t = $('#watchTime'); if (t) t.textContent = tfmt(Date.now());
+      if (/diag/.test(location.hash)) showDiag();
+    }
+    function gotQuote(w, r, src) {
+      wCache.quotes[w.id] = { v: r.v, pct: r.pct, ts: Date.now(), src: src };
+      delete wErr[w.id]; wDirty = true; paintWatch(w);
+    }
+    function gotHist(w, rows) {
+      wCache.hists[w.id] = { ts: Date.now(), rows: rows };
+      delete wErr[w.id]; wDirty = true; paintWatch(w); refreshChartIf(w.id);
+    }
+    function fail(w, e) { wErr[w.id] = (e && e.message) || String(e); }
+    var jobs = [];
+    /* ۱) هفت بازار tgju: قیمت لحظه‌ای از یک خوراک مشترک + تاریخچهٔ نماهای کهنه */
+    WATCH.forEach(function (w) {
+      if (w.kind !== 'tgju') return;
+      jobs.push(tgjuQuote(w.key).then(function (r) { gotQuote(w, r, 'TGJU'); }, function (e) { fail(w, e); }));
+      if (stale[w.id]) jobs.push(tgjuHist(w.key).then(function (rows) { gotHist(w, rows); }, function (e) { fail(w, e); }));
+    });
+    /* ۲) نمادهای بورس: درخواست‌های کوچکِ پشت‌سرهم با مکث کوتاه — به‌مهربانی با TSETMC */
+    var chain = Promise.resolve();
+    WATCH.forEach(function (w) {
+      if (w.kind !== 'tse') return;
+      chain = chain.then(function () {
+        return tseQuote(w.ins).then(function (r) { gotQuote(w, r, 'TSETMC'); }, function (e) { fail(w, e); });
+      });
+      if (stale[w.id]) chain = chain.then(function () {
+        return tseHist(w.ins).then(function (rows) { gotHist(w, rows); }, function (e) { fail(w, e); });
+      });
+      chain = chain.then(function () { return new Promise(function (res) { setTimeout(res, 250); }); });
+    });
+    jobs.push(chain);
+    Promise.all(jobs).then(done, done);
+  }
+  function refreshChartIf(id) { if (chartModal && !chartModal.hidden && chartState && chartState.id === id) renderChart(); }
+
+  /* ── صفحهٔ عیب‌یابی (#diag): وضعیت دادهٔ پنل بازار + بررسی نصب ── */
+  function showDiag() {
     var box = $('#diagBox');
     if (!box) {
       box = document.createElement('pre'); box.id = 'diagBox';
@@ -3209,53 +3231,248 @@ a.tk { border-radius: 16px; background: var(--surface-solid); border: 1px solid 
       box.addEventListener('click', function () { box.remove(); });
       document.body.appendChild(box);
     }
-    var ks = tkDiag.keys, lines = ['tgju keys: ' + (ks ? ks.length : 'NOT REACHABLE')];
-    if (ks) lines.push('metal-like keys: ' + (ks.filter(function (k) { return /copper|metal|alum|zinc|nick|steel|iron|silver/i.test(k); }).join(', ') || '(none)'));
-    Object.keys(TICKER).forEach(function (id) {
-      lines.push(id + ': ' + (tkFailed[id] ? 'FAILED - ' + (tkDiag.errors[id] || '') : tkCache[id] ? 'ok ' + tkCache[id].v : 'pending'));
+    var lines = ['tgju feed: ' + (wFeedKeys ? wFeedKeys.length + ' keys' : 'NOT REACHABLE')];
+    WATCH.forEach(function (w) {
+      var q = wCache.quotes[w.id], h = wCache.hists[w.id];
+      lines.push(w.name + ': ' + (q ? 'quote ok ' + Math.round(q.v / w.div) : 'no quote') +
+        ' | chart: ' + (h && Array.isArray(h.rows) ? h.rows.length + ' candles' : 'none') +
+        (wErr[w.id] ? ' | error: ' + wErr[w.id] : ''));
     });
-    box.textContent = lines.join('\n') + '\n\n(tap to close)';
     installDiag(box, lines.slice());
   }
-  function refreshTicker() {
-    if (tkBusy) return; tkBusy = true; tgjuP = null; tkLast = Date.now();
-    var btn = $('#tkRefresh'); if (btn) btn.classList.add('loading');
-    function finish() {
-      tkBusy = false; if (btn) btn.classList.remove('loading');
-      try { store.set('ticker_cache_v4', JSON.stringify(tkCache)); tickerStatus(); } catch (e) {}
-      if (/diag/.test(location.hash)) showDiag();
-    }
-    var jobs = Object.keys(TICKER).map(function (id) {
-      return Promise.resolve().then(function () { return TICKER[id].load(); }).then(function (r) {
-        var d = { v: r.v / TICKER[id].div, pct: r.pct == null ? null : r.pct,
-          ts: Date.now(), unit: r.unit || '', sourceUrl: r.sourceUrl, sourceName: r.sourceName };
-        if (!validRecord(d) || !validSource(id, d.sourceUrl)) throw new Error('invalid ticker data');
-        tkCache[id] = d; tkFailed[id] = false;
-      }).catch(function (err) { tkFailed[id] = true; tkDiag.errors[id] = (err && err.message) || String(err); }).then(function () {
-        try { paintTicker(id); } catch (e) { tkFailed[id] = true; }
+
+  /* ═══ مودال چارت کندلی — نسخهٔ ۵۸ ═══
+     لمس هر کارتِ پنل بازار، چارت کندلی روزانهٔ همان نماد را در همین برنامه باز می‌کند:
+       • بازه‌ها: ۱ ماه / ۳ ماه / ۶ ماه / ۱ سال — پیش‌فرض همان خواستهٔ علی: یک سال
+       • کندل: بدنهٔ سبز/قرمز + فتیله؛ خط‌چینِ آخرین قیمت؛ برچسب ماه‌های شمسی زیر محور
+       • لمس/حرکت روی نمودار: خط راهنما + جعبهٔ تاریخ و باز/بیشترین/کمترین/پایانی
+       • بدون اینترنت هم با دادهٔ کش‌شدهٔ localStorage کار می‌کند */
+  var chartState = null, chartModal = null, cmLastFocus = null;
+  function ensureChartModal() {
+    if (chartModal) return chartModal;
+    var bd = el('div', 'cm-backdrop');
+    bd.id = 'cmBackdrop'; bd.hidden = true;
+    bd.innerHTML =
+      '<div class="cm-card" role="dialog" aria-modal="true" aria-label="چارت کندلی">' +
+        '<div class="cm-head">' +
+          '<span class="cm-name" id="cmName">—</span>' +
+          '<span class="cm-price"><b class="cm-v" id="cmV">—</b><i class="cm-u" id="cmU"></i><span class="cm-chg" id="cmChg"></span></span>' +
+          '<button class="cm-close" id="cmClose" type="button" aria-label="بستن چارت"><svg aria-hidden="true"><use href="#i-x"/></svg></button>' +
+        '</div>' +
+        '<div class="cm-ranges" id="cmRanges">' +
+          '<button type="button" data-r="30">۱ ماه</button>' +
+          '<button type="button" data-r="90">۳ ماه</button>' +
+          '<button type="button" data-r="180">۶ ماه</button>' +
+          '<button type="button" data-r="365">۱ سال</button>' +
+        '</div>' +
+        '<div class="cm-plot" id="cmPlot">' +
+          '<canvas id="cmCanvas"></canvas>' +
+          '<div class="cm-empty" id="cmEmpty" hidden></div>' +
+          '<div class="cm-tip" id="cmTip" hidden></div>' +
+        '</div>' +
+        '<div class="cm-note">کندل روزانه — سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. لمس روی نمودار، جزئیات هر روز را نشان می‌دهد.</div>' +
+      '</div>';
+    document.body.appendChild(bd);
+    chartModal = bd;
+    $('#cmClose', bd).addEventListener('click', closeChart);
+    bd.addEventListener('click', function (ev) { if (ev.target === bd) closeChart(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && chartModal && !chartModal.hidden) closeChart(); });
+    $$('#cmRanges button', bd).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!chartState) return;
+        chartState.range = parseInt(b.getAttribute('data-r'), 10) || 365;
+        $$('#cmRanges button', bd).forEach(function (x) { x.classList.toggle('on', x === b); });
+        hideTip(); renderChart();
       });
     });
-    Promise.all(jobs).then(finish, finish);
+    var cv = $('#cmCanvas', bd);
+    cv.addEventListener('pointermove', chartPointer);
+    cv.addEventListener('pointerdown', chartPointer);
+    cv.addEventListener('pointerleave', hideTip);
+    cv.addEventListener('pointercancel', hideTip);
+    window.addEventListener('resize', function () { if (chartModal && !chartModal.hidden) renderChart(); });
+    var tb = $('#themeBtn');
+    if (tb) tb.addEventListener('click', function () { if (chartModal && !chartModal.hidden) setTimeout(renderChart, 30); });
+    return bd;
   }
-  /* نوار متحرک قیمت‌ها: مجموعهٔ اصلی یک‌بار در HTML هست؛ ۷ نسخهٔ کپی برای حلقهٔ بی‌پایان اضافه می‌شود.
-     کپی‌ها aria-hidden و بدون تاب‌استاپ‌اند؛ چرخش ۱۲٫۵٪ در CSS دقیقاً یک مجموعه است و حلقه بی‌درز می‌ماند */
-  (function buildTkTrack() {
-    var track = $('#tkTrack'), set = $('.tk-set', track);
-    if (!track || !set) return;
-    for (var i = 0; i < 7; i++) {
-      var c = set.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      $$('a', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-      track.appendChild(c);
+  function cmFmt(v) { return v.toLocaleString('fa-IR', { maximumFractionDigits: v < 1000 ? 2 : 0 }); }
+  function cmPaintHead(w) {
+    var q = wCache.quotes[w.id];
+    var v = $('#cmV'), u = $('#cmU'), chg = $('#cmChg');
+    u.textContent = w.unit;
+    if (q && isFinite(q.v) && q.v > 0) {
+      v.textContent = cmFmt(q.v / w.div);
+      if (q.pct == null) { chg.textContent = ''; chg.className = 'cm-chg'; }
+      else {
+        chg.className = 'cm-chg ' + (q.pct >= 0 ? 'up' : 'down');
+        chg.textContent = (q.pct >= 0 ? '+' : '-') + Math.abs(q.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
+      }
+    } else { v.textContent = '—'; chg.textContent = ''; chg.className = 'cm-chg'; }
+  }
+  function openChart(id) {
+    var w = WATCH_BY_ID[id]; if (!w) return;
+    var keep = chartState && chartState.id === id ? chartState.range : 365;
+    chartState = { id: id, range: keep };
+    ensureChartModal();
+    $('#cmName').textContent = 'چارت کندلی — ' + w.name;
+    cmPaintHead(w);
+    $$('#cmRanges button').forEach(function (b) {
+      b.classList.toggle('on', (parseInt(b.getAttribute('data-r'), 10) || 365) === chartState.range);
+    });
+    cmLastFocus = document.activeElement;
+    chartModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderChart();
+    $('#cmClose').focus();
+  }
+  function closeChart() {
+    if (!chartModal || chartModal.hidden) return;
+    chartModal.hidden = true;
+    document.body.style.overflow = '';
+    hideTip();
+    if (cmLastFocus && cmLastFocus.focus) cmLastFocus.focus();
+  }
+  function renderChart() {
+    if (!chartModal || chartModal.hidden || !chartState) return;
+    var w = WATCH_BY_ID[chartState.id];
+    var h = wCache.hists[chartState.id];
+    var rows = h && Array.isArray(h.rows) ? h.rows : [];
+    var canvas = $('#cmCanvas'), empty = $('#cmEmpty'), tip = $('#cmTip');
+    var n = Math.min(chartState.range, rows.length);
+    var data = rows.slice(Math.max(0, rows.length - n));
+    /* واحد نمودار = واحد کارت: ریالِ منبع با همان div به تومان/دلار تبدیل می‌شود تا محور و راهنما با کارت یکی باشد */
+    data = data.map(function (r) { return [r[0], r[1] / w.div, r[2] / w.div, r[3] / w.div, r[4] / w.div]; });
+    chartState.data = data;
+    if (!data.length) {
+      canvas.style.display = 'none'; tip.hidden = true; empty.hidden = false;
+      empty.textContent = 'تاریخچهٔ این نماد هنوز ذخیره نشده است. وقتی اینترنت در دسترس است، دکمهٔ «به‌روزرسانی» در پنل «بازار در یک نگاه» را لمس کنید و دوباره کارت را باز کنید.';
+      return;
     }
-  })();
-  Object.keys(TICKER).forEach(paintTicker); tickerStatus();
-  $('#tkRefresh').addEventListener('click', refreshTicker);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - tkLast > 60000) refreshTicker(); });
-  setInterval(function () {
-    if (!document.hidden) { Object.keys(TICKER).forEach(paintTicker); tickerStatus(); refreshTicker(); }
-  }, 120000);
-  refreshTicker();
+    canvas.style.display = ''; empty.hidden = true;
+    drawCandles(canvas, data);
+  }
+  /* برچسب جمع‌وجور محور قیمت: میلیون/هزار/میلیارد با اعداد فارسی */
+  function cmAxis(v) {
+    var a = Math.abs(v), s = '';
+    if (a >= 1e9) { v = v / 1e9; s = 'میلیارد'; }
+    else if (a >= 1e6) { v = v / 1e6; s = 'میلیون'; }
+    else if (a >= 1e3) { v = v / 1e3; s = 'هزار'; }
+    var t = v.toLocaleString('fa-IR', { maximumFractionDigits: a >= 1e3 ? 1 : 2 });
+    return s ? t + ' ' + s : t;
+  }
+  function drawCandles(canvas, data) {
+    var cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+    if (cssW < 10 || cssH < 10) { requestAnimationFrame(renderChart); return; }
+    var dpr = window.devicePixelRatio || 1;
+    var W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var ink = dark ? '#C9D2E8' : '#3D4668';
+    var grid = dark ? 'rgba(255,255,255,.09)' : 'rgba(15,23,48,.10)';
+    var up = dark ? '#4ADE9A' : '#0B8A5A';
+    var dn = dark ? '#FF8080' : '#D43232';
+    var n = data.length, min = Infinity, max = -Infinity;
+    for (var i = 0; i < n; i++) { if (data[i][3] < min) min = data[i][3]; if (data[i][2] > max) max = data[i][2]; }
+    if (!isFinite(min) || !isFinite(max) || min >= max) { min = min - 1; max = max + 1; }
+    var span = max - min || 1;
+    min -= span * 0.08; max += span * 0.08;
+    ctx.font = '9.5px Vazirmatn, IRANSansX, IRANSans, Tahoma, sans-serif';
+    ctx.textBaseline = 'middle';
+    var padR = 10, padT = 16, padB = 22, padL = 8;
+    for (var t = 0; t <= 4; t++) padL = Math.max(padL, Math.ceil(ctx.measureText(cmAxis(min + (max - min) * t / 4)).width) + 10);
+    if (padL > 64) padL = 64;
+    var plotW = cssW - padL - padR, plotH = cssH - padT - padB;
+    var Y = function (v) { return padT + (1 - (v - min) / (max - min)) * plotH; };
+    ctx.strokeStyle = grid; ctx.lineWidth = 1; ctx.fillStyle = ink;
+    for (var t = 0; t <= 4; t++) {
+      var vv = min + (max - min) * t / 4;
+      var y = Math.round(Y(vv)) + .5;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cssW - padR, y); ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillText(cmAxis(vv), 4, Math.max(8, Math.min(cssH - 10, y)));
+    }
+    var cw = plotW / n;
+    var bw = Math.max(1, Math.min(11, Math.floor(cw * 0.62)));
+    var x0 = padL + cw / 2;
+    for (var i = 0; i < n; i++) {
+      var d = data[i], o = d[1], l = d[2], h = d[3], c = d[4];
+      var col = c >= o ? up : dn;
+      var x = Math.round(x0 + i * cw);
+      ctx.strokeStyle = col; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x + .5, Y(h)); ctx.lineTo(x + .5, Y(l)); ctx.stroke();
+      var yO = Y(o), yC = Y(c);
+      var top = Math.min(yO, yC), hh = Math.max(1, Math.abs(yO - yC));
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(x - bw / 2), Math.round(top), Math.max(1, bw), Math.max(1, Math.round(hh)));
+    }
+    var last = data[n - 1];
+    var yl = Y(last[4]);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = last[4] >= last[1] ? up : dn;
+    ctx.beginPath(); ctx.moveTo(padL, yl); ctx.lineTo(cssW - padR, yl); ctx.stroke();
+    ctx.restore();
+    /* برچسب ماه‌های شمسی زیر محور: هر جا ماه عوض شد */
+    ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    var marks = [], lastM = null;
+    for (var i = 0; i < n; i++) {
+      var jd = String(data[i][0] || '');
+      var m = jd.length >= 7 ? jd.slice(0, 7) : null;
+      if (m && m !== lastM) { lastM = m; marks.push({ x: x0 + i * cw, mo: parseInt(jd.slice(5, 7), 10) }); }
+    }
+    var stepM = Math.max(1, Math.ceil(marks.length / Math.max(2, Math.floor(plotW / 52))));
+    for (var t = 0; t < marks.length; t += stepM) {
+      var tk = marks[t];
+      if (tk.x > padL + 14 && tk.x < cssW - padR - 14) ctx.fillText(J_MONTH_SHORT[tk.mo - 1] || '', tk.x, cssH - padB + 4);
+    }
+    chartState.geom = { padL: padL, cw: cw, x0: x0, cssW: cssW, cssH: cssH, data: data };
+  }
+  function chartPointer(ev) {
+    var st = chartState; if (!st || !st.geom || !st.data || !st.data.length) return;
+    var g = st.geom, cv = $('#cmCanvas');
+    var r = cv.getBoundingClientRect();
+    var x = ev.clientX - r.left;
+    var i = Math.round((x - g.x0) / g.cw);
+    i = Math.max(0, Math.min(st.data.length - 1, i));
+    drawCandles(cv, st.data);
+    var ctx = cv.getContext('2d');
+    var d = st.data[i];
+    var cx = g.x0 + i * g.cw;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = dark ? '#8FA0C9' : '#5A67A0';
+    ctx.beginPath(); ctx.moveTo(cx + .5, 12); ctx.lineTo(cx + .5, g.cssH - 22); ctx.stroke();
+    ctx.restore();
+    var tip = $('#cmTip');
+    tip.hidden = false;
+    tip.innerHTML =
+      '<span class="r"><b>تاریخ</b><span>' + faDate(d[0]) + '</span></span>' +
+      '<span class="r"><b>باز</b><span>' + cmFmt(d[1]) + '</span></span>' +
+      '<span class="r"><b>بیشترین</b><span>' + cmFmt(d[3]) + '</span></span>' +
+      '<span class="r"><b>کمترین</b><span>' + cmFmt(d[2]) + '</span></span>' +
+      '<span class="r"><b>پایانی</b><span>' + cmFmt(d[4]) + '</span></span>';
+    var px = (ev.clientX - r.left) + 14;
+    if (px + tip.offsetWidth > g.cssW - 4) px = (ev.clientX - r.left) - tip.offsetWidth - 14;
+    if (px < 4) px = 4;
+    var plotTop = r.top - $('#cmPlot').getBoundingClientRect().top;
+    var py = (ev.clientY - r.top) + plotTop - tip.offsetHeight - 16;
+    if (py < 4) py = (ev.clientY - r.top) + plotTop + 16;
+    tip.style.left = px + 'px'; tip.style.top = py + 'px';
+  }
+  function hideTip() { var tip = $('#cmTip'); if (tip) tip.hidden = true; if (chartModal && !chartModal.hidden && chartState && chartState.data) drawCandles($('#cmCanvas'), chartState.data); }
+
+  /* اول از کش محلی نقاشی می‌شود تا بدون اینترنت هم پنل زنده باشد، بعد به‌روزرسانی بی‌صدا */
+  var grid0 = $('#watchGrid');
+  if (grid0) WATCH.forEach(paintWatch);
+  var wrBtn = $('#watchRefresh');
+  if (wrBtn) wrBtn.addEventListener('click', function () { refreshWatch(true); });
+  refreshWatch(false);
+  setInterval(function () { if (!document.hidden) refreshWatch(false); }, 120000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - wLast > 60000) refreshWatch(false); });
 
   /* ── توست اطلاع‌رسانی (پیام کوچک پایین صفحه) ── */
   var toastWrap = null;
