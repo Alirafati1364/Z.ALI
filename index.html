@@ -400,28 +400,29 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
   background: linear-gradient(165deg, hsl(var(--h) 32% 17% / .95), hsl(var(--h) 28% 13% / .9));
 }
 @media (hover: hover) { .wcard:hover { transform: translateY(-2px); border-color: hsl(var(--h) 60% 60% / .7); } }
-.wc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; min-width: 0; }
+/* نسخهٔ ۷۲ (خواستهٔ علی): عددِ قیمت به جلوِ نامِ نماد آمد و ردیفِ جداگانهٔ قیمت حذف شد تا فضای چارتِ کارت بیشتر شود */
+.wc-head { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; min-width: 0; }
 .wc-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--muted); }
-.wc-chg { flex: none; font-size: 10px; line-height: 1.3; font-weight: 800; white-space: nowrap; }
+.wc-chg { flex: none; margin-inline-start: auto; font-size: 10px; line-height: 1.3; font-weight: 800; white-space: nowrap; }
 .wc-chg:empty { display: none; }
 .wc-chg.up { color: #0B8A5A; } .wc-chg.down { color: #D43232; }
 .wc-chg.old { color: var(--muted); font-weight: 700; }
 [data-theme="dark"] .wc-chg.up { color: #4ADE9A; } [data-theme="dark"] .wc-chg.down { color: #FF8080; }
-.wc-price { display: flex; align-items: baseline; gap: 3px; min-width: 0; }
+/* نسخهٔ ۷۲: قیمت حالا جزو ردیفِ سرِ کارت است — له نمی‌شود و همیشه کامل دیده می‌شود */
+.wc-price { flex: none; display: flex; align-items: baseline; gap: 3px; min-width: 0; }
 .wc-v { font-size: 13.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .wc-u { flex: none; font-style: normal; font-size: 9px; color: var(--muted); }
 .wcard.stale .wc-v { opacity: .5; }
-.wc-spark { display: block; width: 100%; height: 42px; margin-top: 3px; }
+/* نسخهٔ ۷۲: با حذفِ ردیفِ قیمت، ارتفاعِ آزادشده به چارت رسید — ۴۲→۶۰ پیکسل */
+.wc-spark { display: block; width: 100%; height: 60px; margin-top: 3px; }
 .wc-spark:empty { display: none; }
-.wc-line { fill: none; stroke: currentColor; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+/* نسخهٔ ۷۲ (خواستهٔ علی): «خط نمودار را تا حد ممکن نازک کن تا جایی که فقط ابر قیمت دیده بشه» —
+   خطِ مو‌نازکِ ۰٫۷۵ پیکسلی فقط لبهٔ ابرِ قیمت است؛ شکلِ روند را خودِ ناحیهٔ سایه‌دار نشان می‌دهد.
+   نقطه‌های کف/سقف/آخرین سرِ جایشان‌اند تا موقعیتِ خرید در نگاهِ اول معلوم بماند */
+.wc-line { fill: none; stroke: currentColor; stroke-width: .75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .wc-area { fill: currentColor; opacity: .17; }
-/* نسخهٔ ۶۸: نقطهٔ کف (بهترین موقعیتِ خریدِ بازه)، سقف و آخرینِ قیمت روی خطِ چارتِ کارت */
-.wc-dot { fill: hsl(var(--h) 80% 97%); stroke: currentColor; stroke-width: 1.4; }
-[data-theme="dark"] .wc-dot { fill: hsl(var(--h) 32% 17%); }
-.wc-dot.last { stroke-width: 1; }
 .wc-spark.up { color: #0B8A5A; } .wc-spark.down { color: #D43232; }
 [data-theme="dark"] .wc-spark.up { color: #4ADE9A; } [data-theme="dark"] .wc-spark.down { color: #FF8080; }
-.watch-note { margin: 8px 2px 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
 
 /* ── نسخهٔ ۵۸: ردیف ابزار پنل بازار + دکمه‌کارت‌ها + مودال چارت کندلی ── */
 .watch-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
@@ -496,25 +497,6 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
 .cm-backdrop.fs .cm-note { display: none; }
 .cm-backdrop.fs .cm-stats, .cm-backdrop.fs .cm-legend { display: flex; }
 
-/* ── نسخهٔ ۶۷: ردیف و پنلِ «دیده‌بانِ رابین» ── */
-.rab-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.rab-add { border: 1px dashed hsl(var(--h) 45% 80%); background: none; color: var(--muted); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 11.5px; cursor: pointer; transition: color .15s, border-color .15s; }
-.rab-add:hover, .rab-add.on { color: var(--ink); border-color: hsl(var(--h) 60% 55%); }
-.rab-count { font-size: 10px; color: var(--muted); }
-.rab-panel { margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: color-mix(in srgb, var(--ink) 3%, transparent); }
-.rab-panel[hidden] { display: none; }
-.rab-search { display: flex; gap: 6px; }
-.rab-search input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 12.5px; background: var(--surface-solid, #fff); color: var(--ink); }
-.rab-search input:focus { outline: 2px solid hsl(var(--h) 70% 52%); outline-offset: 1px; }
-.rab-search button { flex: none; border: none; border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; background: hsl(168 60% 42%); color: #fff; }
-.rab-res { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-.rab-res[hidden] { display: none; }
-.rab-res button { text-align: start; border: 1px solid var(--line); background: var(--surface-solid, #fff); color: var(--ink); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
-.rab-res button b { font-weight: 800; }
-.rab-res button small { color: var(--muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rab-msg { margin: 8px 0 0; font-size: 11px; line-height: 1.8; color: #B45A00; font-weight: 700; }
-.rab-msg[hidden] { display: none; }
-.rab-note { margin: 8px 0 0; font-size: 9.5px; line-height: 1.8; color: var(--muted); }
 .wcard.custom { position: relative; }
 .wc-del { position: absolute; top: 3px; inset-inline-end: 3px; width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-solid, #fff); color: #D43232; font-size: 13px; line-height: 1; cursor: pointer; padding: 0; display: grid; place-items: center; }
 [data-theme="dark"] .wc-del { background: #131A2C; }
@@ -1386,20 +1368,7 @@ body {
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
       <div class="watch-grid" id="watchGrid"></div>
-      <div class="rab-row">
-        <button class="rab-add" id="rabAddBtn" type="button">＋ نماد از دیده‌بان رابین</button>
-        <span class="rab-count" id="rabCount" hidden></span>
-      </div>
-      <div class="rab-panel" id="rabPanel" hidden>
-        <div class="rab-search">
-          <input id="rabSym" type="text" inputmode="search" placeholder="نام نماد… مثل فولاد، خودرو، وبملت" autocomplete="off" aria-label="نام نماد برای جستجو">
-          <button id="rabGo" type="button">جستجو</button>
-        </div>
-        <div class="rab-res" id="rabRes" hidden></div>
-        <p class="rab-msg" id="rabMsg" hidden></p>
-        <p class="rab-note">دیده‌بانِ کارگزاری رابین، داخلِ همین برنامه: نام نماد را بنویسید و از نتیجهٔ جستجوی زندهٔ TSETMC انتخاب کنید — کارتِ تازه با همان قیمتِ لحظه‌ای و کندلِ «تعدیل‌شده» می‌آید و با × روی کارت حذف می‌شود (تا ۱۲ نماد؛ ذخیره روی همین دستگاه). اتصالِ مستقیم به api.rabin.ir از داخل مرورگر به‌دلیل سیاستِ امنیتیِ CORS کارگزاری بسته است؛ پس این راه بدونِ نام کاربری و رمز، همان دیده‌بان را با چارتِ کامل می‌سازد — امن‌تر و بدونِ به‌اشتراک‌گذاشتنِ رمز.</p>
-      </div>
-      <p class="watch-note">۱۳ بازار، همه با نرخ مستقیم و بدون هیچ محاسبه‌ای از میزبان‌های داخل ایران و بدون فیلترشکن: طلای داخلی (گرم ۱۸ عیارِ بازار تهران)، دلار تهران و مس جهانی با نرخ مستقیم TGJU؛ تتر، انس جهانی طلا و بیت‌کوین قیمت واقعی معاملات بیت‌پین؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین با کندل «تعدیل‌شده» از TSETMC — شاخص کل هم به خواستهٔ خودتان از همهٔ قسمت‌ها حذف شد (نسخهٔ ۶۵). اگر میزبانی پاسخ نداد، همان نرخ از api.tgju.org می‌آید (نسخهٔ ۶۴). اگر میزبانِ تاریخچه از خطِ شما پاسخ نداد، چارت از کندل‌هایی که برنامه روزانه از نرخ‌های واقعی همین دستگاه ضبط می‌کند ساخته می‌شود و کم‌کم پُر می‌شود (نسخهٔ ۶۳)؛ اگر آخرین کندلِ چارت کهنه باشد، نوارِ هشدارِ تاریخ بالای چارت روشن می‌شود. چارت‌ها یک‌ساله‌اند و لمسِ هر کارت، چارتِ همان نماد را مستقیم تمام‌صفحه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال)؛ خط نارنجیِ چارت موینگ ۶۳ اسپیشیال است و خط مشکی، موینگ ۱۲۶ (نسخهٔ ۶۴). و از همین نسخه کندل‌ها و خطوطِ چارت دقیقاً بر پیکسل‌های واقعیِ صفحه‌تان ترسیم می‌شوند تا لبه‌ها روی گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند، نه مات (نسخهٔ ۶۵). و تضمینِ «تعدیل‌شده» از نسخهٔ ۶۶ سخت‌گیرانه‌تر است: هر هفت نمادِ بورس با فاکتورهای رسمیِ تعدیلِ TSETMC کشیده می‌شوند و اگر آن فاکتورها از خطِ شما نرسد، چارت با نوارِ هشدارِ «تعدیل‌نشده» باز می‌شود و برنامه هر ۱۵ دقیقه خودکار دوباره تلاش می‌کند — چارتِ تعدیل‌نشده دیگر بی‌خبر نشان داده نمی‌شود. و تازه‌های نسخهٔ ۶۷: دکمهٔ ⤢ سرِ هر چارت، همان چارت را تمام‌صفحه برای بررسی و تحلیل باز می‌کند — با آمارِ بازهٔ نمایش و نشانِ «زنده» و تازه‌سازی؛ و با «＋ نماد از دیده‌بان رابین» هر نمادِ دیده‌بانِ کارگزاری رابین را به همین پنل اضافه می‌کنید — همان قیمت لحظه‌ای و همان کندلِ تعدیل‌شده، بدونِ نام کاربری و رمز (حذف با × روی کارت). و تازه‌های نسخهٔ ۶۸: چارت با لمسِ خودِ کارت مستقیم تمام‌صفحه باز می‌شود؛ با دکمه‌های ＋ و − و ↺ سرِ چارت، دو انگشت، کشیدنِ انگشت و چرخِ موس بزرگ/کوچک‌نمایی و جابه‌جایی می‌کنید (برچسبِ «نمایشِ N کندل از M» وضعیت را می‌گوید)؛ دکمهٔ «خطی» همان چارت را به‌شکل نمودارِ خطیِ هموار با ناحیهٔ سایه‌دار نشان می‌دهد تا روند، کف‌ها (بهترین موقعیتِ خرید) و اصلاح‌ها در یک نما معلوم باشند؛ و خطِ چارتِ کوچکِ کارت‌ها بلندتر و پررنگ‌تر شد و کف و سقفِ بازه با نقطه رویش علامت می‌خورد. و تازه‌های نسخهٔ ۶۹: عیبی که با اسکرین‌شات گزارش کردید — «کندلِ امروز اصلا وجود نداره» — ریشه‌یابی شد: میزبانِ تاریخچهٔ TSETMC فقط روزهای بسته‌شدهٔ معاملاتی را می‌دهد و کندلِ امروز هیچ‌وقت داخلش نیست؛ حالا کندلِ امروز از خوراکِ لحظه‌ایِ همان برنامه (dEven با باز/کمترین/بیشترین/پایانیِ امروز) زنده روی چارت می‌نشیند و با هر معامله تا پایانِ جلسه تازه می‌شود. ساعاتِ معاملات هم به گفتهٔ شما روی چارت نشان داده می‌شود — سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰، صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰، پنجشنبه و جمعه تعطیل. بازهٔ «۹ ماهه» هم به بازه‌های چارت اضافه شد و نمودارِ خطی (دکمهٔ «خطی») حالا پررنگ‌تر با ناحیهٔ سایه‌دارِ واضح‌تر و نقطهٔ پایانیِ مشخص کشیده می‌شود تا مثل نمودارِ مرجعِ شما، روند و موقعیتِ خرید و اصلاح‌ها در نگاهِ اول معلوم باشند. و تازه‌های نسخهٔ ۷۰: کندلِ امروز دیگر به یک درخواست وابسته نیست — سه منبع دارد: نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ واقعی‌ای که برنامه هنگام جلسه روی همین دستگاه ضبط کرده است؛ پس حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نمی‌ماند (وضعیتش صادقانه در نوارِ آمارِ چارت اعلام می‌شود). با لمسِ هر کارتِ بورس، اگر نرخش کهنه باشد همان لحظه یک درخواستِ تازه زده می‌شود. ضبطِ نرخ‌ها هم هوشمند شد: هر نرخ به ردیفِ تاریخِ خودش می‌نشیند تا کندلِ ساختگی ساخته نشود. نمودارِ خطی («دکمهٔ خطی») هم دقیقاً هم‌سبکِ نمودارِ مرجعِ شما بازطراحی شد: خطِ آبیِ نازکِ یکدست روی تمامِ پهنایِ چارت با ناحیهٔ سایه‌دارِ لطیف و بدونِ موینگ و خط‌چین — روند، کف‌ها (موقعیتِ خرید) و اصلاح‌ها در یک نما، مثل «نمودار معاملات».</p>
+      <!-- نسخهٔ ۷۳ (خواستهٔ علی): توضیحاتِ زیرِ نمودارها و فرمِ «افزودن از دیده‌بان رابین» حذف شد -->
     </div></div>
   </section>
 
@@ -1531,11 +1500,11 @@ body {
         <div class="tile"><a href="https://user.imerat.ir/#!/login" data-search="مرآت بانک "><span class="mono" aria-hidden="true">م</span><span class="name">مرآت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-bourse" data-h="140" data-total="33" style="--h:140">
+    <section class="panel cat collapsed" id="c-bourse" data-h="140" data-total="35" style="--h:140">
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-bourse">
         <span class="badge" aria-hidden="true">📈</span>
         <span class="cat-name">بورس و کارگزاری</span>
-        <span class="count">۳۳</span>
+        <span class="count">۳۵</span>
       </button>
       <div class="body" id="b-bourse"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://mofidonline.com/" data-search="بورس آنلاین پلاس مفید"><span class="mono" aria-hidden="true">آ</span><span class="name">آنلاین پلاس مفید</span></a></div>
@@ -1557,6 +1526,7 @@ body {
         <div class="tile"><a href="https://mobile.sepahbroker.ir/" data-search="خرید بورس سهام کارگزاری بانک سپه موبایل"><span class="mono" aria-hidden="true">ک</span><span class="name">کارگزاری سپه</span></a></div>
         <div class="tile"><a href="https://my.bmibourse.ir/" data-search="خرید بورس سهام کارگزاری بانک ملی آنلاین وب"><span class="mono" aria-hidden="true">م</span><span class="name">ملی آنلاین</span></a></div>
         <div class="tile"><a href="https://mobile.bmibourse.ir/" data-search="خرید بورس سهام کارگزاری بانک ملی موبایل"><span class="mono" aria-hidden="true">م</span><span class="name">ملی موبایل</span></a></div>
+        <div class="tile"><a href="https://app.rabin.ir/watchList" data-search="کارگزاری رابین دیده‌بان بورس سهام خرید watchlist rabin"><span class="mono" aria-hidden="true">ر</span><span class="name">رابین</span></a></div>
         <div class="tile"><a href="https://www.sahamyab.com/" data-search="خرید سهامیاب من بورس سهام"><span class="mono" aria-hidden="true">س</span><span class="name">سهامیاب</span></a></div>
         <div class="tile"><a href="https://trader.danayan.broker/tse" data-search="خرید بورس سهام کارگزاری دانایان موبایل"><span class="mono" aria-hidden="true">د</span><span class="name">دانایان موبایل</span></a></div>
         <div class="tile"><a href="https://mobile.oibourse.ir/login" data-search="خرید بورس اردیبهشت ایرانیان سهام"><span class="mono" aria-hidden="true">ا</span><span class="name">اردیبهشت ایرانیان</span></a></div>
@@ -3228,7 +3198,8 @@ body {
   /* ── دیده‌بانِ رابین (نسخهٔ ۶۷): نمادهای شخصیِ علی — دقیقاً همان ماشینِ کارت‌های بورس
      (قیمتِ لحظه‌ای + تاریخچهٔ تعدیل‌شدهٔ نسخهٔ ۶۶). اتصالِ مستقیم به api.rabin.ir از مرورگر
      به‌دلیل CORS بسته است (تستِ زنده: سرورِ رابین هدرِ اجازه به دامنهٔ بیرونی نمی‌دهد)؛ پس
-     دیده‌بان با نمادهای واقعیِ TSETMC بازسازی می‌شود — بدونِ نام کاربری و رمز، روی خودِ دستگاه */
+     دیده‌بان با نمادهای واقعیِ TSETMC بازسازی می‌شود — بدونِ نام کاربری و رمز، روی خودِ دستگاه
+     نسخهٔ ۷۳: دکمه و فرمِ «افزودن از دیده‌بان رابین» حذف شد؛ نمادهای افزوده‌شدهٔ قبلی با × سرِ جایشان‌اند */
   var CUSTOM_KEY = 'watch_custom_v1';
   var customSyms = [];
   try {
@@ -3340,15 +3311,19 @@ body {
       b.setAttribute('data-wid', w.id);
       b.setAttribute('title', 'چارتِ تمام‌صفحهٔ ' + w.name + ' — لمس کنید');
       b.setAttribute('aria-label', w.name + '؛ نمایش چارتِ تمام‌صفحه');
+      /* نسخهٔ ۷۲ (خواستهٔ علی): «نمایش عدد قیمت را به جلو نام نماد انتقال بده تا فضای نمودار بیشتر بشه» —
+         قیمت اولِ ردیفِ سرِ کارت می‌آید (جلوی نام)، ردیفِ جداگانه‌اش حذف می‌شود و
+         فضای آزادشده به چارتِ کارت می‌رسد (۴۲→۶۰ پیکسل) */
       var head = el('span', 'wc-head'), nm = el('span', 'wc-name'), chg = el('span', 'wc-chg');
-      nm.textContent = w.name; head.appendChild(nm); head.appendChild(chg);
       var price = el('span', 'wc-price'), v = el('b', 'wc-v'), u = el('i', 'wc-u');
       v.textContent = '—'; u.textContent = w.unit;
       price.appendChild(v); price.appendChild(u);
+      nm.textContent = w.name;
+      head.appendChild(price); head.appendChild(nm); head.appendChild(chg);
       var svg = document.createElementNS(SVGNS, 'svg');
       svg.setAttribute('class', 'wc-spark'); svg.setAttribute('viewBox', '0 0 100 44');
       svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
-      b.appendChild(head); b.appendChild(price); b.appendChild(svg);
+      b.appendChild(head); b.appendChild(svg);
       if (w.custom) {
         b.classList.add('custom');
         var del = el('button', 'wc-del');
@@ -3363,109 +3338,10 @@ body {
   }
   buildWatchGrid();
 
-  /* ── جستجو و افزودنِ نماد از دیده‌بانِ رابین (نسخهٔ ۶۷) ──
-     جستجوی نماد از TSETMC؛ نرمال‌سازیِ ی/کِ عربی؛ خواندنِ دفاعیِ چند شکلِ فیلدِ پاسخ؛
-     endpoint دومِ جانشین اگر اولی خالی برگرداند */
-  function rabNorm(s) { return String(s == null ? '' : s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, '').trim(); }
-  function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function rabParse(j) {
-    var arr = (j && (j.instrumentSearch || j.instrumentsearch || j.chartSymbolSearch)) || [];
-    return arr.map(function (r) {
-      return {
-        ins: String((r && (r.insId || r.insCode || r.id || r.instrumentId)) || ''),
-        sym: rabNorm(r && (r.symbol || r.shortName || r.lVal18AFC || r.sym)),
-        name: String((r && (r.name || r.lVal30 || r.fullName || r.title)) || ''),
-        cIsin: String((r && (r.cIsin || r.isin)) || '')
-      };
-    }).filter(function (r) { return /^\d{10,25}$/.test(r.ins) && r.sym; });
-  }
-  function rabSearch(q) {
-    var query = encodeURIComponent(rabNorm(q));
-    return getJSON(TSE + 'Instrument/GetInstrumentSearch/' + query).then(function (j) {
-      return rabParse(j);
-    }, function () {
-      return getJSON(TSE + 'Instrument/GetInstrumentChartSymbolSearch/?searchType=1&justName=1&token=' + query).then(rabParse);
-    }).then(function (list) { return list.length ? list : Promise.reject(new Error('empty')); });
-  }
-  function rabPick(list, q) {
-    var s = rabNorm(q);
-    return list.filter(function (r) { return r.sym === s; })
-      .concat(list.filter(function (r) { return r.sym.indexOf(s) === 0 && r.sym !== s; }))
-      .concat(list.filter(function (r) { return r.sym.indexOf(s) > 0; }))
-      .slice(0, 8);
-  }
-  function addCustom(ins, sym) {
-    var id = 'r' + ins;
-    if (WATCH_BY_ID[id] || WATCH.some(function (w) { return w.kind === 'tse' && w.ins === ins; })) return { ok: false, msg: '«' + sym + '» از قبل در پنل هست.' };
-    if (customSyms.length >= 12) return { ok: false, msg: 'سقفِ دیده‌بانِ شخصی ۱۲ نماد است — اول یکی را با × حذف کنید.' };
-    customSyms.push({ ins: ins, name: sym });
-    saveCustom();
-    var w = { id: id, name: sym, kind: 'tse', ins: ins, div: 10, unit: 'تومان', custom: true };
-    WATCH.push(w); WATCH_BY_ID[id] = w;
-    buildWatchGrid();
-    fetchOneTse(w);
-    return { ok: true };
-  }
-  /* نمادِ تازه بلافاصله پر می‌شود — منتظرِ چرخهٔ کاملِ به‌روزرسانی نمی‌ماند */
-  function fetchOneTse(w) {
-    tseQuote(w.ins).then(function (r) {
-      wCache.quotes[w.id] = { v: r.v, pct: r.pct, ts: Date.now(), src: 'TSETMC', jd: r.jd, o: r.o, l: r.l, h: r.h };   /* jd/o/l/h: کندلِ زندهٔ امروز — نسخهٔ ۶۹ */
-      delete wErr[w.id];
-      snapQuote(w.id, r.v, r.jd);   /* نسخهٔ ۷۰: نرخ با تاریخِ خودش ضبط می‌شود */
-      scheduleSave(); paintWatch(w); refreshChartIf(w.id);
-    }, function (e) { wErr[w.id] = (e && e.message) || String(e); paintWatch(w); });
-    tseHistAdj(w.ins).then(function (res) {
-      wCache.hists[w.id] = { ts: Date.now(), rows: res.rows, adjusted: res.adjusted };
-      delete wErr[w.id];
-      scheduleSave(); paintWatch(w); refreshChartIf(w.id);
-    }, function (e) { wErr[w.id] = (e && e.message) || String(e); });
-  }
-  (function () {
-    var btn = $('#rabAddBtn'), panel = $('#rabPanel'), inp = $('#rabSym'), go = $('#rabGo'), res = $('#rabRes'), msg = $('#rabMsg'), cnt = $('#rabCount');
-    if (!btn || !panel) return;
-    function m(t) { if (t) { msg.hidden = false; msg.textContent = t; } else msg.hidden = true; }
-    function paintRabCount() {
-      if (customSyms.length) { cnt.hidden = false; cnt.textContent = faNum(String(customSyms.length)) + ' نمادِ شخصی'; }
-      else cnt.hidden = true;
-    }
-    btn.addEventListener('click', function () {
-      panel.hidden = !panel.hidden;
-      btn.classList.toggle('on', !panel.hidden);
-      if (!panel.hidden) { m(''); inp.focus(); }
-    });
-    function run() {
-      var q = rabNorm(inp.value);
-      if (!q) { m('نام نماد را بنویسید.'); return; }
-      m('در حال جستجو…');
-      res.hidden = true; res.textContent = '';
-      rabSearch(q).then(function (list) {
-        var pick = rabPick(list, q);
-        if (!pick.length) { m('چیزی برای «' + q + '» پیدا نشد — نام را کامل‌تر بنویسید یا کمی بعد دوباره امتحان کنید.'); return; }
-        m('');
-        res.hidden = false;
-        pick.forEach(function (r) {
-          var b = el('button', '');
-          b.type = 'button';
-          b.innerHTML = '<b>' + escHtml(r.sym) + '</b><small>' + escHtml(r.name || r.cIsin || '') + '</small>';
-          b.addEventListener('click', function () {
-            var out = addCustom(r.ins, r.sym);
-            if (!out.ok) { m(out.msg); return; }
-            m('«' + r.sym + '» اضافه شد — کارتِ تازه در پنل با قیمت لحظه‌ای و چارتِ تعدیل‌شده پر می‌شود.');
-            inp.value = ''; res.hidden = true; res.textContent = '';
-            paintRabCount();
-          });
-          res.appendChild(b);
-        });
-      }, function () { m('جستجو از میزبانش جواب نگرفت — اتصالِ اینترنت را وارسی کنید و دوباره امتحان کنید.'); });
-    }
-    go.addEventListener('click', run);
-    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); run(); } });
-    paintRabCount();
-  })();
 
   /* خط چارت کوچک (نسخهٔ ۶۸ — خواستهٔ علی: «نمودار خطی واضح‌تر تا موقعیتِ خرید و اصلاح‌ها مشخص باشن»):
      قدیمی‌ترین نقطه چپ، تازه‌ترین راست؛ رنگ سبز/قرمز از روند کل بازهٔ یک‌ساله؛
-     کف و سقفِ بازه برمی‌گردد تا روی خط نقطه بخورد — کف یعنی بهترین موقعیتِ خریدِ بازه */
+     (نسخهٔ ۷۳: نقطه‌های کف/سقف/آخرین دیگر روی خط رسم نمی‌شوند — خواستهٔ علی) */
   function sparkPath(arr) {
     var n = arr.length, min = Math.min.apply(null, arr), max = Math.max.apply(null, arr);
     if (!isFinite(min) || !isFinite(max) || n < 2) return null;
@@ -3521,13 +3397,8 @@ body {
         line.setAttribute('class', 'wc-line');
         line.setAttribute('vector-effect', 'non-scaling-stroke');
         svg.appendChild(area); svg.appendChild(line);
-        /* نقطهٔ کف و سقفِ بازه + آخرینِ قیمت (نسخهٔ ۶۸) */
-        [[sp.lo, 'wc-dot', 2.4], [sp.hi, 'wc-dot', 2.4], [sp.last, 'wc-dot last', 2.6]].forEach(function (p) {
-          var c = document.createElementNS(SVGNS, 'circle');
-          c.setAttribute('cx', p[0].x.toFixed(2)); c.setAttribute('cy', p[0].y.toFixed(2));
-          c.setAttribute('r', p[2]); c.setAttribute('class', p[1]);
-          svg.appendChild(c);
-        });
+        /* نسخهٔ ۷۳ (خواستهٔ علی): «اون دایره‌هایی که بالا و پایین نمودار خطی دیده میشه نمیخوام باشن» —
+           نقطه‌های کف/سقف/آخرین از چارتِ کارت‌ها حذف شد؛ فقط ابرِ قیمت و خطِ مو‌نازک می‌ماند */
       }
     } else svg.textContent = '';
   }
@@ -3880,7 +3751,7 @@ body {
         '</div>' +
         '<div class="cm-stats" id="cmStats"></div>' +
         '<div class="cm-legend" id="cmLegend"><span><i style="background:#C97B00"></i>موینگ ۶۳ اسپیشیال</span><span><i style="background:#000;box-shadow:0 0 0 1px #999"></i>موینگ ۱۲۶</span><span class="live"><i></i>زنده — به‌روزرسانی خودکار هر ۲ دقیقه</span><button class="cm-refr" id="cmRefr" type="button">تازه‌سازی</button></div>' +
-        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶). کندلِ روزِ امروز (نسخهٔ ۶۹) از خوراکِ لحظه‌ای زنده ساخته می‌شود چون تاریخچهٔ رسمی TSETMC فقط روزهای بسته‌شده را دارد؛ ساعاتِ معاملات: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰. کندلِ روزِ امروز سه منبع دارد (نسخهٔ ۷۰): نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ ضبط‌شدهٔ همین دستگاه — تا حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نباشد؛ حالتش در نوارِ آمارِ چارت صادقانه اعلام می‌شود. حالتِ خطی («دکمهٔ خطی») هم‌سبکِ نمودارِ مرجع است: خطِ آبیِ نازکِ تمام‌پهنا با سایهٔ لطیف، بدونِ موینگ؛ موینگ‌ها و خط‌چین مالِ حالتِ کندلی‌اند.</div>' +
+        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶). کندلِ روزِ امروز (نسخهٔ ۶۹) از خوراکِ لحظه‌ای زنده ساخته می‌شود چون تاریخچهٔ رسمی TSETMC فقط روزهای بسته‌شده را دارد؛ ساعاتِ معاملات: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰. کندلِ روزِ امروز سه منبع دارد (نسخهٔ ۷۰): نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ ضبط‌شدهٔ همین دستگاه — تا حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نباشد؛ حالتش در نوارِ آمارِ چارت صادقانه اعلام می‌شود. حالتِ خطی («دکمهٔ خطی») هم‌سبکِ نمودارِ مرجع است: خطِ آبیِ پررنگِ تمام‌پهنا با ناحیهٔ سایه‌دارِ واضح و نقطهٔ پایانیِ واضحِ سرِ خط، بدونِ موینگ؛ موینگ‌ها و خط‌چین مالِ حالتِ کندلی‌اند.</div>' +
       '</div>';
     document.body.appendChild(bd);
     chartModal = bd;
@@ -4289,18 +4160,20 @@ body {
     if (wickDev > bwDev + 1) wickDev = bwDev + 1;
     var bmin = Math.max(1 / dpr, 1.4);   /* نسخهٔ ۶۸: بدنهٔ حداقلیِ ۱٫۴ پیکسلِ CSS — کندل در نگاهِ اول معلوم؛ دوجی هم */
     var x0 = padL + cw / 2;
-    /* ── حالتِ خطی — نسخهٔ ۷۰: بازطراحیِ کامل بر پایهٔ تصویرِ مرجعِ علی («نمودار معاملات»):
-       یک خطِ آبیِ یکدستِ نازک که تمامِ پهنایِ محوطه را می‌گیرد + ناحیهٔ سایه‌دارِ خیلی لطیف
-       زیرش + خطوطِ شبکهٔ افقی؛ بدونِ موینگ و بدونِ خط‌چین — چون در نمودارِ مرجعِ علی هیچ‌کدام
-       نیست و شلوغی‌شان خواناییِ روند و کف‌ها (بهترین موقعیتِ خرید) و اصلاح‌ها را کم می‌کرد.
-       جهتِ بازه از نوارِ آمارِ زیرِ چارت («تغییرِ بازهٔ نمایش») خوانده می‌شود ── */
+    /* ── حالتِ خطی — نسخهٔ ۷۱: عیبی که علی بعد از نسخهٔ ۷۰ گرفت («نمودار خطی هنوز اوکی نشده»):
+       فرمولِ ضخامتِ خطِ نسخهٔ ۷۰ روی گوشی‌های پرتراکم فقط ۱ پیکسلِ CSS می‌داد
+       (Math.max(2, round(dpr×1.15)) ÷ dpr) — یعنی خطِ آبی روی گلکسیِ او سه‌برابر نازک‌تر از
+       نسخهٔ ۶۹ شده بود و نقطهٔ پایانی هم حذف شده بود. حالا: خطِ آبیِ هم‌سبکِ مرجع با ضخامتِ
+       واقعیِ ۳ پیکسلِ CSS (چسبیده به شبکهٔ پیکسلِ دستگاه تا تیز بماند) + نقطهٔ پایانیِ واضح
+       با حلقهٔ زمینه + ناحیهٔ سایه‌دارِ پررنگ‌تر؛ همان سبکِ مرجع: تمامِ پهنا، بدونِ موینگ و
+       بدونِ خط‌چین، مقیاسِ محور فقط روی پایانی‌ها ── */
     if (isLine) {
       var lc = dark ? '#8FB4FF' : '#2E6BE6';
       var step = n > 1 ? plotW / (n - 1) : plotW;
       var XL = function (i) { return padL + i * step; };
       var grad = ctx.createLinearGradient(0, padT, 0, cssH - padB);
-      grad.addColorStop(0, cmRgba(lc, dark ? .20 : .16));
-      grad.addColorStop(1, cmRgba(lc, dark ? .02 : .012));
+      grad.addColorStop(0, cmRgba(lc, dark ? .34 : .30));
+      grad.addColorStop(1, cmRgba(lc, dark ? .06 : .04));
       ctx.beginPath();
       ctx.moveTo(XL(0), Y(data[0][4]));
       for (var iL = 1; iL < n; iL++) ctx.lineTo(XL(iL), Y(data[iL][4]));
@@ -4309,10 +4182,18 @@ body {
       ctx.beginPath();
       ctx.moveTo(XL(0), Y(data[0][4]));
       for (var iL2 = 1; iL2 < n; iL2++) ctx.lineTo(XL(iL2), Y(data[iL2][4]));
-      ctx.strokeStyle = lc; ctx.lineWidth = Math.max(2, Math.round(dpr * 1.15)) / dpr;
+      ctx.strokeStyle = lc;
+      var lwDev = Math.round(dpr * 3); if (lwDev < 3) lwDev = 3;   /* نسخهٔ ۷۱: ۳ پیکسلِ CSS واقعی — روی هر صفحه‌ای پررنگ و روی شبکهٔ پیکسل تیز */
+      ctx.lineWidth = lwDev / dpr;
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.stroke();
       ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+      /* نقطهٔ پایانیِ واضح سرِ خط — برگشته (خواستهٔ نسخهٔ ۶۹ که در نسخهٔ ۷۰ حذف شده بود):
+         آخرین قیمتِ بازه در نگاهِ اول معلوم است؛ حلقهٔ زمینه هم رنگِ خط را از سایه جدا می‌کند */
+      ctx.beginPath();
+      ctx.arc(XL(n - 1), Y(data[n - 1][4]), 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = lc; ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? '#0B1220' : '#FFFFFF'; ctx.stroke();
       /* برچسبِ ماه‌های شمسی — کوچک و کم‌رنگ، فقط برای تاریخ‌دار شدنِ کف‌ها و اصلاح‌ها */
       ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       var marks = [], lastM = null;
