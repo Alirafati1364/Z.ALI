@@ -451,7 +451,7 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
 [data-theme="dark"] .cm-ranges button.on { color: hsl(168 70% 62%); }
 .cm-warn { margin: 2px 0 8px; padding: 7px 10px; border-radius: 10px; background: hsl(38 92% 55% / .13); border: 1px solid hsl(38 92% 55% / .55); color: hsl(28 85% 34%); font-size: 10.5px; line-height: 1.8; font-weight: 700; }
 [data-theme="dark"] .cm-warn { color: hsl(38 92% 70%); }
-.cm-plot { position: relative; height: min(54vh, 350px); border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); overflow: hidden; }
+.cm-plot { position: relative; height: min(58vh, 430px); border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); overflow: hidden; }
 .cm-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .cm-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; color: var(--muted); font-size: 11.5px; line-height: 1.9; }
 .cm-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 118px; background: #0B1020; color: #D6E2FF; border-radius: 10px; padding: 7px 9px; font-size: 10.5px; line-height: 1.8; box-shadow: 0 8px 22px rgba(5, 8, 20, .45); }
@@ -1302,9 +1302,11 @@ body {
 
 <main>
   <!-- پنل «بازار در یک نگاه»: طبق خواستهٔ نسخهٔ ۵۷ همیشه باز است (کلاس collapsed ندارد).
-       نسخهٔ ۶۳: ریشهٔ «شاخص کل —» و چارت‌های خالیِ دلار/طلا/مس — فیلدِ درستِ پاسخ TSETMC
-       (xDrNivJIdx004) و کندلِ ضبط‌شدهٔ خودِ دستگاه وقتی میزبانِ تاریخچه از خطِ کاربر پاسخ ندهد.
-       نسخهٔ ۶۴: موینگ ۱۲۶ مشکی + شاخصِ همیشه‌دیده‌شونده با نشانِ صادقانه. نسخهٔ ۶۳: کندلِ ضبط‌شدهٔ دستگاه. نسخهٔ ۶۲: تازه‌سنجِ جانشین. نسخهٔ ۶۱: ۱۴ کارت + موینگ ۶۳ -->
+       نسخهٔ ۶۵ (خواستهٔ علی): شاخص کل از همه‌جا حذف شد — کارت، چارت، کد و کشِ دستگاه؛
+       و وضوح کندل‌ها: ترسیم دقیقِ بدنه و فتیله بر شبکهٔ پیکسلِ خودِ صفحه تا لبه‌ها روی
+       گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند.
+       نسخهٔ ۶۴: موینگ ۱۲۶ مشکی + نشانِ صادقانهٔ دیتای کهنه. نسخهٔ ۶۳: کندلِ ضبط‌شدهٔ دستگاه.
+       نسخهٔ ۶۲: تازه‌سنجِ جانشین. نسخهٔ ۶۱: ۱۴ کارت + موینگ ۶۳ -->
   <section class="panel cat" id="c-watch" style="--h:168">
     <button class="cat-head" type="button" aria-expanded="true" aria-controls="watchBody">
       <span class="badge" aria-hidden="true">📊</span>
@@ -1317,7 +1319,7 @@ body {
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
       <div class="watch-grid" id="watchGrid"></div>
-      <p class="watch-note">۱۴ بازار، همه با نرخ مستقیم و بدون هیچ محاسبه‌ای از میزبان‌های داخل ایران و بدون فیلترشکن: طلای داخلی (گرم ۱۸ عیارِ بازار تهران)، دلار تهران و مس جهانی با نرخ مستقیم TGJU؛ تتر، انس جهانی طلا و بیت‌کوین قیمت واقعی معاملات بیت‌پین؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین با کندل «تعدیل‌شده» و شاخص کل بورس از TSETMC. اگر میزبانی پاسخ نداد، همان نرخ از api.tgju.org می‌آید و شاخص هم میزبان دوم TSETMC را امتحان می‌کند (نسخهٔ ۶۴). آینهٔ TGJU برای «شاخص کل» مدت‌ها به‌روز نشده؛ نرخ جانشین فقط وقتی پذیرفته می‌شود که تازه باشد (خواستهٔ نسخهٔ ۶۲) و اگر هیچ میزبانی تازه نبود، آخرین عدد آینه با نشان «قدیمی» و تاریخِ دیتا دیده می‌شود — نه عدد تازه‌نما، نه کارتِ خالی (نسخهٔ ۶۴). اگر میزبانِ تاریخچه از خطِ شما پاسخ نداد، چارت از کندل‌هایی که برنامه روزانه از نرخ‌های واقعی همین دستگاه ضبط می‌کند ساخته می‌شود و کم‌کم پُر می‌شود (نسخهٔ ۶۳)؛ اگر آخرین کندلِ چارت کهنه باشد، نوارِ هشدارِ تاریخ بالای چارت روشن می‌شود. چارت‌ها یک‌ساله‌اند و لمس هر کارت، چارت کندلی همان نماد را در همین برنامه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال)؛ خط نارنجیِ چارت موینگ ۶۳ اسپیشیال است و خط مشکی، موینگ ۱۲۶ (نسخهٔ ۶۴).</p>
+      <p class="watch-note">۱۳ بازار، همه با نرخ مستقیم و بدون هیچ محاسبه‌ای از میزبان‌های داخل ایران و بدون فیلترشکن: طلای داخلی (گرم ۱۸ عیارِ بازار تهران)، دلار تهران و مس جهانی با نرخ مستقیم TGJU؛ تتر، انس جهانی طلا و بیت‌کوین قیمت واقعی معاملات بیت‌پین؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین با کندل «تعدیل‌شده» از TSETMC — شاخص کل هم به خواستهٔ خودتان از همهٔ قسمت‌ها حذف شد (نسخهٔ ۶۵). اگر میزبانی پاسخ نداد، همان نرخ از api.tgju.org می‌آید (نسخهٔ ۶۴). اگر میزبانِ تاریخچه از خطِ شما پاسخ نداد، چارت از کندل‌هایی که برنامه روزانه از نرخ‌های واقعی همین دستگاه ضبط می‌کند ساخته می‌شود و کم‌کم پُر می‌شود (نسخهٔ ۶۳)؛ اگر آخرین کندلِ چارت کهنه باشد، نوارِ هشدارِ تاریخ بالای چارت روشن می‌شود. چارت‌ها یک‌ساله‌اند و لمس هر کارت، چارت کندلی همان نماد را در همین برنامه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال)؛ خط نارنجیِ چارت موینگ ۶۳ اسپیشیال است و خط مشکی، موینگ ۱۲۶ (نسخهٔ ۶۴). و از همین نسخه کندل‌ها و خطوطِ چارت دقیقاً بر پیکسل‌های واقعیِ صفحه‌تان ترسیم می‌شوند تا لبه‌ها روی گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند، نه مات (نسخهٔ ۶۵).</p>
     </div></div>
   </section>
 
@@ -2954,8 +2956,16 @@ body {
     return Promise.all(jobs).then(function () { box.textContent = lines.join('\n') + '\n\n(tap to close)'; });
   }
 
-  /* ═══ پنل «بازار در یک نگاه» — نسخهٔ ۶۴ ═══
-     گزارش علی (گلکسی M13): «نمایش قیمت و نمودار شاخص کل ناقصه و دیده نمیشه». ریشه: شاخص کل فقط از
+  /* ═══ پنل «بازار در یک نگاه» — نسخهٔ ۶۵ ═══
+     خواستهٔ علی: «خیلی عالی شده فقط وضوح کندل‌ها اگر بهتر بشه و اینکه کلا شاخص کل از همه قسمت‌ها حذف کن».
+     ۱) شاخص کل کامل حذف شد: کارتِ tsex، چارت، idxQuote/idxHist، TEDPIX، میزبانِ دومِ شاخص (TSE2/tseGet)،
+        جانشینِ آینهٔ TGJU و تازه‌سنجِ بلااستفاده‌اش — و دادهٔ کش‌شدهٔ کهنهٔ شاخص هم یک‌بار از حافظهٔ
+        دستگاه پاک می‌شود (watch_v65_clean). پنل حالا ۱۳ کارت دارد.
+     ۲) وضوح کندل‌ها: بدنه، فتیله، خطوط شبکه، خط‌چینِ آخرین قیمت و خطِ راهنما همه بر «شبکهٔ پیکسلِ
+        دستگاه» (devicePixelRatio) ترسیم می‌شوند؛ روی صفحه‌های پرتراکم مثل گلکسی M13 لبه‌ها دیگر
+        بین دو پیکسل پخش و مات نمی‌شوند، بین بدنه‌های کنارِ هم حداقل یک پیکسلِ دستگاه فاصله می‌ماند
+        و چارت هم کمی بلندتر شد. خطوطِ موینگ مثل قبل با نرمیِ قوسی کشیده می‌شوند.
+     ـــــــــ نسخهٔ ۶۴ (تاریخچه): گزارش علی (گلکسی M13): «نمایش قیمت و نمودار شاخص کل ناقصه و دیده نمیشه». ریشه: شاخص کل فقط از
      TSETMC تازه می‌شود و آینهٔ TGJU هنوز از ۲۳ آبان ۱۴۰۵ کهنه است؛ روی خطی که TSETMC را ندارد کارت
      «—» و چارت خالی می‌شد. نسخهٔ ۶۴: ۱) میزبان دوم TSETMC (www.tsetmc.com) برای شاخص؛ ۲) آخرین
      پناهِ صادقانه — عدد و چارتِ کهنهٔ آینه با نشان «قدیمی» و نوارِ هشدارِ تاریخ، به‌جای خالی؛ عددِ
@@ -3001,22 +3011,14 @@ body {
        • جانشینِ TGJUِ تتر هم درست شد: نرخ ریالِ TGJU با ضریب ۰٫۱ به تومان هم‌مقیاس می‌شود.
      دادهٔ طلای محاسبه‌شدهٔ نسخهٔ ۵۹ (منبع BITPIN) یک‌بار از کش پاک می‌شود تا عدد نادرست باقی نماند. */
   var TSE = 'https://cdn.tsetmc.com/api/';
-  var TSE2 = 'https://www.tsetmc.com/api/';   /* میزبان دوم شاخص (نسخهٔ ۶۴): روی بعضی خط‌ها cdn پاسخ نمی‌دهد ولی سایتِ اصلی بله */
-  function tseGet(path, ms) {
-    return timed(TSE + path, ms).catch(function (e1) {
-      return pause(250).then(function () { return timed(TSE2 + path, ms); });
-    });
-  }
   var BP = 'https://api.bitpin.ir/v1/mkt/tv/get_bars/';   /* خوراک کندل TradingView خود بیت‌پین */
-  var TEDPIX = '32097859945563297';                       /* کد شاخص کل بورس تهران */
   /* kind: tgju = نرخ مستقیم TGJU (بدون هیچ محاسبه‌ای — خواستهٔ نسخهٔ ۶۰)؛ bp = بازار معاملاتی بیت‌پین با
-     جانشین TGJU؛ idx = شاخص از TSETMC با جانشین TGJU؛ tse = نماد بورس
+     جانشین TGJU؛ tse = نماد بورس (نسخهٔ ۶۵: kind idx با حذف شاخص کل حذف شد)
      tf = ضریب هم‌مقیاس‌سازی جانشین TGJU (ریال→تومان) — فقط برای تتر که واحد کارت تومان است */
   var WATCH = [
     { id: 'usdt',   name: 'دلار تهران', kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
     { id: 'usdtw',  name: 'تتر',        kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
     { id: 'g18w',   name: 'طلای داخلی', kind: 'tgju', key: 'geram18',         div: 10, unit: 'تومان' },
-    { id: 'tsex',   name: 'شاخص کل',    kind: 'idx', key: 'bourse',  div: 1,  unit: '' },
     { id: 'ons',    name: 'انس طلا',    kind: 'bp', mk: 'PAXG_USDT', key: 'ons',      div: 1,  unit: 'دلار' },
     { id: 'cu',     name: 'مس جهانی',   kind: 'tgju', key: 'basemetal-london-copper', div: 1,  unit: 'دلار' },
     { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
@@ -3049,6 +3051,10 @@ body {
   try { store.set('watch_v1', ''); store.set('watch_v2', ''); store.set('ticker_cache_v4', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل */
   try { if (!store.get('watch_v60_clean', '')) {   /* دادهٔ طلایِ محاسبه‌شدهٔ نسخهٔ ۵۹ یک‌بار پاک شود — از نسخهٔ ۶۰ همه‌چیز نرخ مستقیم است */
     delete wCache.quotes.g18w; delete wCache.hists.g18w; wDirty = true; store.set('watch_v60_clean', '1');
+  } } catch (e) {}
+  try { if (!store.get('watch_v65_clean', '')) {   /* نسخهٔ ۶۵: شاخص کل از همه‌جا حذف شد — دادهٔ کهنهٔ کش‌شده‌اش هم یک‌بار از دستگاه پاک شود */
+    delete wCache.quotes.tsex; delete wCache.hists.tsex; delete wCache.snaps.tsex;
+    wDirty = true; store.set('watch_v65_clean', '1');
   } } catch (e) {}
   function saveWatch() { if (!wDirty) return; wDirty = false; try { store.set('watch_v3', JSON.stringify(wCache)); } catch (e) {}
   }
@@ -3099,10 +3105,6 @@ body {
     if (!m) return 9999;
     var g = j2g(+m[1], +m[2], +m[3]);
     return Math.max(0, Math.floor((Date.now() - new Date(g[0], g[1] - 1, g[2]).getTime()) / 86400000));
-  }
-  function normGD(s) {   /* تاریخِ میلادیِ خوراک → جلالی (برای نشان «قدیمی») */
-    var m = String(s || '').trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
-    return m ? jalaliOfGreg(+m[1], +m[2], +m[3]) : '';
   }
   function normJDate(s, gregFallback) {
     s = String(s || '').trim();
@@ -3256,55 +3258,6 @@ body {
       return rows;
     });
   }
-  /* ── شاخص کل بورس از TSETMC — بدون فیلترشکن ── */
-  function idxQuote() {
-    return tseGet('Index/GetIndexB1LastDay/' + TEDPIX).then(function (j) {   /* میزبان دوم هم امتحان می‌شود — نسخهٔ ۶۴ */
-      var rows = (j && j.indexB1) || [];
-      if (rows.length > 1) {   /* اگر پاسخ چند شاخص بود، فقط ردیف شاخصِ کل جدا شود */
-        var f = [];
-        for (var k = 0; k < rows.length; k++) if (rows[k] && String(rows[k].insCode || '') === TEDPIX) f.push(rows[k]);
-        if (f.length) rows = f;
-      }
-      var last = null, prev = null;
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i];
-        if (r && r.last === true) { last = r; prev = rows[i - 1] || null; break; }
-      }
-      if (!last && rows.length) { last = rows[rows.length - 1]; prev = rows.length > 1 ? rows[rows.length - 2] : null; }
-      /* عیبِ ریشه‌ایِ نسخه‌های قبل: در پاسخ واقعیِ B1، مقدار شاخص در «xDrNivJIdx004» است نه
-         xNivInuClMresIbs (فیلدِ B2History) — خواندنِ فیلدِ اشتباه کارت را «—» می‌کرد */
-      function iv(r) { return num(r && (r.xDrNivJIdx004 != null ? r.xDrNivJIdx004 : r.xNivInuClMresIbs)); }
-      var v = iv(last);
-      if (!isFinite(v) || v <= 0) throw new Error('index empty');
-      var pct = null, xp = num(last && last.xVarIdxJRfV);   /* درصدِ رسمیِ تغییر از خودِ ردیف */
-      if (isFinite(xp) && xp > -50 && xp < 50) pct = xp;
-      else {
-        var ch = num(last && last.indexChange);             /* اختلافِ عددی با پایانیِ روز قبل */
-        if (isFinite(ch) && Math.abs(ch) < v && v - ch > 0) pct = ch / (v - ch) * 100;
-      }
-      if (pct == null) { var p = iv(prev); if (isFinite(p) && p > 0) pct = (v - p) / p * 100; }
-      return { v: v, pct: pct };
-    });
-  }
-  function idxHist() {
-    return tseGet('Index/GetIndexB2History/' + TEDPIX, 45000).then(function (j) {   /* میزبان دوم هم امتحان می‌شود — نسخهٔ ۶۴ */
-      var rows = (j && j.indexB2) || [], out = [];
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i], v = num(r && (r.xNivInuClMresIbs != null ? r.xNivInuClMresIbs : r.xDrNivJIdx004));
-        if (!isFinite(v) || v <= 0 || !r || !r.dEven) continue;
-        out.push([jalaliOfGreg(Math.floor(r.dEven / 10000), Math.floor(r.dEven / 100) % 100, r.dEven % 100), 0, 0, 0, v]);
-      }
-      out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
-      if (out.length > 370) out = out.slice(out.length - 370);
-      for (var i = 1; i < out.length; i++) {   /* باز = پایانیِ روز قبل؛ کندل واقعی از تغییر روزانهٔ شاخص */
-        out[i][1] = out[i - 1][4];
-        out[i][2] = Math.min(out[i][1], out[i][4]);
-        out[i][3] = Math.max(out[i][1], out[i][4]);
-      }
-      if (out.length < 5) throw new Error('bad index hist');
-      return out;
-    });
-  }
   /* ── تعدیل قیمت بورس: عیبی که علی گزارش کرد — چارت بعد از افزایش سرمایه/سود شکاف می‌خورد ──
      فاکتور کسر سود: ردیف‌های رسمی GetPriceAdjustList (pClosing ÷ pClosingNotAdjusted) که روی
        روزهای ≤ تاریخ رویداد می‌نشیند؛ فاکتور افزایش سرمایه: سهم قدیم ÷ سهم جدید از
@@ -3369,19 +3322,9 @@ body {
     });
   }
 
-  /* ── تازه‌سنجِ خوراک جانشین (نسخهٔ ۶۲): آینهٔ TGJUِ «شاخص کل» از ۲۳ آبان به‌روز نشده بود و
-     عددِ کهنه را تازه‌نما نشان می‌داد — عیبی که علی دید. اگر تاریخِ ردیف از maxAgeDays روز پیرتر
-     بود نرخ رد می‌شود تا کارت آخرین عدد معتبرِ منبع اصلی را با نشانِ «قدیمی» نگه دارد؛
-     تاریخِ ناخوانا = کنترل بی‌اثر (ردِ اشتباهِ نرخِ سالم نمی‌خواهیم) ── */
-  function freshEnough(t, maxAgeDays) {
-    if (!maxAgeDays) return true;
-    var m = String(t == null ? '' : t).trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
-    if (!m) return true;
-    var d = new Date(+m[1], +m[2] - 1, +m[3]).getTime();
-    return !(isFinite(d) && Date.now() - d > maxAgeDays * 86400000);
-  }
-  /* ── تاریخچهٔ روزانه با کندل کامل: tgju (باز/کم/بیش/پایان + تاریخ جلالی) — منبع مستقیم طلای داخلی، دلار تهران و مس؛ جانشینِ کارت‌های بیت‌پین هم همین است ── */
-  function tgjuHist(key, maxAgeDays) {
+  /* ── تاریخچهٔ روزانه با کندل کامل: tgju (باز/کم/بیش/پایان + تاریخ جلالی) — منبع مستقیم طلای داخلی، دلار تهران و مس؛ جانشینِ کارت‌های بیت‌پین هم همین است ──
+     (تازه‌سنجِ نسخهٔ ۶۲ با حذف شاخص کل در نسخهٔ ۶۵ حذف شد؛ تنها مصرفش خوراکِ جانشینِ شاخص بود) */
+  function tgjuHist(key) {
     /* میزبانِ تاریخچه از بعضی خط‌های ایران پاسخ نمی‌دهد: یک تلاش دوباره + آینهٔ دومِ api.tgju.com (نسخهٔ ۶۳) */
     var u = 'v1/market/indicator/summary-table-data/' + key + '?lang=fa&order_dir=desc&length=366&draw=1';
     return getJSON('https://api.tgju.org/' + u).catch(function () {
@@ -3390,7 +3333,6 @@ body {
       return getJSON('https://api.tgju.com/' + u);
     }).then(function (j) {
       var rows = j && Array.isArray(j.data) ? j.data : [];   /* ردیف‌ها خودِ j.data هستند — عیب نسخهٔ ۵۷ همین بود */
-      if (!freshEnough(rows[0] && rows[0][6], maxAgeDays)) throw new Error('stale hist');   /* ردیف اول = تازه‌ترین */
       var out = [];
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
@@ -3416,18 +3358,16 @@ body {
   }
   /* درصد تغییر tgju: علامت از «d» (اختلاف با دیروز) و مقدار از «dp»؛
      اگر خوراک لحظه‌ای در دسترس نبود، همان نرخ مستقیم از جدول روزانهٔ api.tgju.org می‌آید */
-  function tgjuQuote(key, maxAgeDays) {
+  function tgjuQuote(key) {
     return tgju().then(function (j) {
       var o = (j.current || j)[key];
       var v = num(o && o.p); if (!isFinite(v) || v <= 0) throw new Error('bad');
-      if (!freshEnough(o && o.ts, maxAgeDays)) throw new Error('stale feed');
       var dp = Math.abs(num(o && o.dp)), d = num(o && o.d);
       var pct = !isFinite(dp) ? null : (isFinite(d) ? (d >= 0 ? dp : -dp) : dp);
       return { v: v, pct: pct, d: (o && o.ts) || '' };
     }).catch(function () {
       return getJSON('https://api.tgju.org/v1/market/indicator/summary-table-data/' + key + '?lang=fa&order_dir=desc&length=2&draw=1').then(function (j) {
         var rows = j && Array.isArray(j.data) ? j.data : [];
-        if (!freshEnough(rows[0] && rows[0][6], maxAgeDays)) throw new Error('stale table quote');
         var c = num(rows[0] && rows[0][3]), p = num(rows[1] && rows[1][3]);
         if (!isFinite(c) || c <= 0) throw new Error('bad table quote');
         return { v: c, pct: isFinite(p) && p > 0 ? (c - p) / p * 100 : null, d: (rows[0] && rows[0][6]) || '' };
@@ -3491,28 +3431,7 @@ body {
         return tgjuHist(w.key).then(function (rows) { gotHist(w, histTf(w, rows)); }, function () { fail(w, e); });
       }));
     });
-    /* ۳) شاخص کل بورس: TSETMC؛ جانشین: آینهٔ TGJU «فقط اگر تازه» باشد (نسخهٔ ۶۲) — فیدش از ۲۳ آبان
-       به‌روز نشده بود و عددِ کهنه را تازه‌نما نشان می‌داد؛ اگر تازه نبود، آخرین عدد معتبرِ TSETMC
-       با نشانِ «قدیمی» می‌ماند و عددِ غلطِ تازه‌نما هرگز دیده نمی‌شود */
-    jobs.push(idxQuote().then(function (r) { gotQuote(WATCH_BY_ID.tsex, r, 'TSETMC'); }, function (e) {
-      return tgjuQuote('bourse', 7).then(function (r) { gotQuote(WATCH_BY_ID.tsex, r, 'TGJU'); }, function () {
-        /* آخرین پناه (نسخهٔ ۶۴): اگر هیچ میزبانی تازه نبود، عددِ کهنهٔ آینه با نشان «قدیمی» دیده می‌شود —
-           به‌جای کارتِ خالی؛ اما صادقانه: بدونِ درصدِ روزِ کهنه، تیره‌نما، با تاریخِ دیتا، و هرگز snap
-           نمی‌شود تا کندل‌های واقعیِ دستگاه آلوده نشود */
-        return tgjuQuote('bourse').then(function (r) {
-          var gd = normGD(r.d);
-          wCache.quotes.tsex = { v: r.v, pct: null, ts: Date.now(), src: 'TGJU کهنه', old: true, d: gd };
-          scheduleSave(); paintWatch(WATCH_BY_ID.tsex);
-        }, function () { fail(WATCH_BY_ID.tsex, e); });
-      });
-    }));
-    if (stale.tsex) jobs.push(idxHist().then(function (rows) { gotHist(WATCH_BY_ID.tsex, rows); }, function (e) {
-      return tgjuHist('bourse', 7).then(function (rows) { gotHist(WATCH_BY_ID.tsex, rows); }, function () {
-        /* آخرین پناه (نسخهٔ ۶۴): تاریخچهٔ کهنهٔ آینه با نوارِ هشدارِ تاریخ روی خودِ چارت — به‌جای چارتِ خالی */
-        return tgjuHist('bourse').then(function (rows) { gotHist(WATCH_BY_ID.tsex, rows); }, function () { fail(WATCH_BY_ID.tsex, e); });
-      });
-    }));
-    /* ۴) نمادهای بورس: درخواست‌های کوچکِ پشت‌سرهم با مکث کوتاه — به‌مهربانی با TSETMC؛ تاریخچه «تعدیل‌شده» */
+    /* ۳) نمادهای بورس: درخواست‌های کوچکِ پشت‌سرهم با مکث کوتاه — به‌مهربانی با TSETMC؛ تاریخچه «تعدیل‌شده» */
     var chain = Promise.resolve();
     WATCH.forEach(function (w) {
       if (w.kind !== 'tse') return;
@@ -3739,27 +3658,42 @@ body {
     if (padL > 64) padL = 64;
     var plotW = cssW - padL - padR, plotH = cssH - padT - padB;
     var Y = function (v) { return padT + (1 - (v - min) / (max - min)) * plotH; };
-    ctx.strokeStyle = grid; ctx.lineWidth = 1; ctx.fillStyle = ink;
+    ctx.strokeStyle = grid; ctx.lineWidth = Math.max(1, Math.round(dpr * 0.5)) / dpr; ctx.fillStyle = ink;   /* نسخهٔ ۶۵: خطِ شبکه روی شبکهٔ پیکسلِ دستگاه — تیز */
     for (var t = 0; t <= 4; t++) {
       var vv = min + (max - min) * t / 4;
-      var y = Math.round(Y(vv)) + .5;
+      var y = Math.round(Y(vv) * dpr) / dpr;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cssW - padR, y); ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillText(cmAxis(vv), 4, Math.max(8, Math.min(cssH - 10, y)));
     }
+    /* وضوح کندل‌ها (خواستهٔ علی — نسخهٔ ۶۵): بدنه و فتیله به‌جای خطوطِ نرمِ بینِ دو پیکسل،
+       مستطیل‌هایی دقیقاً روی «شبکهٔ پیکسلِ دستگاه» (devicePixelRatio) هستند تا روی گوشی‌های
+       پرتراکم مثل گلکسی M13 هر لبه تیز و یکدست دیده شود؛ بین بدنه‌های کنارِ هم همیشه
+       حداقل یک پیکسلِ دستگاه فاصله می‌ماند تا کندل‌های ریز در هم نروند */
     var cw = plotW / n;
-    var bw = Math.max(1, Math.min(11, Math.floor(cw * 0.62)));
+    var bwDev = Math.max(1, Math.floor(cw * 0.62 * dpr));   /* پهنای بدنه بر پیکسلِ دستگاه */
+    if (cw * dpr - bwDev < 1) bwDev = Math.max(1, Math.floor(cw * dpr) - 1);   /* حداقل ۱ پیکسلِ دستگاه فاصلهٔ بین بدنه‌ها */
+    if (bwDev > Math.round(11 * dpr)) bwDev = Math.round(11 * dpr);            /* همان سقفِ ۱۱ پیکسلِ CSSِ قبلی */
+    var bw = bwDev / dpr;
+    var wickDev = Math.max(1, Math.round(dpr));             /* فتیلهٔ تیزِ حدوداً یک پیکسلِ CSS */
+    if (wickDev > bwDev + 1) wickDev = bwDev + 1;
     var x0 = padL + cw / 2;
     for (var i = 0; i < n; i++) {
       var d = data[i], o = d[1], l = d[2], h = d[3], c = d[4];
       var col = c >= o ? up : dn;
-      var x = Math.round(x0 + i * cw);
-      ctx.strokeStyle = col; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(x + .5, Y(h)); ctx.lineTo(x + .5, Y(l)); ctx.stroke();
-      var yO = Y(o), yC = Y(c);
-      var top = Math.min(yO, yC), hh = Math.max(1, Math.abs(yO - yC));
+      var xc = x0 + i * cw;
       ctx.fillStyle = col;
-      ctx.fillRect(Math.round(x - bw / 2), Math.round(top), Math.max(1, bw), Math.max(1, Math.round(hh)));
+      /* فتیله: مستطیلِ چسبیده به شبکه — نه خطِ نرمِ پخش‌شده بین دو پیکسل */
+      var wl = Math.round(xc * dpr - wickDev / 2) / dpr;
+      var yh = Math.round(Y(h) * dpr) / dpr;
+      var ylw = Math.round(Y(l) * dpr) / dpr;
+      ctx.fillRect(wl, yh, wickDev / dpr, Math.max(wickDev / dpr, ylw - yh));
+      /* بدنه: هر دو لبه دقیقاً روی شبکه — دوجی هم حداقل یک پیکسلِ دستگاه */
+      var bl = Math.round(xc * dpr - bwDev / 2) / dpr;
+      var qt = Math.round(Math.min(Y(o), Y(c)) * dpr) / dpr;
+      var qb = Math.round(Math.max(Y(o), Y(c)) * dpr) / dpr;
+      if (qb - qt < 1 / dpr) qb = qt + 1 / dpr;
+      ctx.fillRect(bl, qt, bw, qb - qt);
     }
     /* موینگ ۱۲۶ (خواستهٔ علی — نسخهٔ ۶۴): خط مشکی میانگین متحرک سادهٔ ۱۲۶ روز کاری؛
        در زمینهٔ تیره با هالهٔ روشن کشیده می‌شود تا «مشکی» واقعاً دیده شود */
@@ -3786,9 +3720,10 @@ body {
     }
     ctx.stroke();
     var last = data[n - 1];
-    var yl = Y(last[4]);
+    var yl = Math.round(Y(last[4]) * dpr) / dpr;   /* نسخهٔ ۶۵: خط‌چینِ آخرین قیمت هم روی شبکهٔ پیکسل */
     ctx.save();
     ctx.setLineDash([4, 3]);
+    ctx.lineWidth = Math.max(1, Math.round(dpr)) / dpr;
     ctx.strokeStyle = last[4] >= last[1] ? up : dn;
     ctx.beginPath(); ctx.moveTo(padL, yl); ctx.lineTo(cssW - padR, yl); ctx.stroke();
     ctx.restore();
@@ -3805,7 +3740,7 @@ body {
       var tk = marks[t];
       if (tk.x > padL + 14 && tk.x < cssW - padR - 14) ctx.fillText(J_MONTH_SHORT[tk.mo - 1] || '', tk.x, cssH - padB + 4);
     }
-    chartState.geom = { padL: padL, cw: cw, x0: x0, cssW: cssW, cssH: cssH, data: data };
+    chartState.geom = { padL: padL, cw: cw, x0: x0, cssW: cssW, cssH: cssH, data: data, dpr: dpr };
   }
   function chartPointer(ev) {
     var st = chartState; if (!st || !st.geom || !st.data || !st.data.length) return;
@@ -3819,10 +3754,13 @@ body {
     var d = st.data[i];
     var cx = g.x0 + i * g.cw;
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var dpr = g.dpr || window.devicePixelRatio || 1;
     ctx.save();
     ctx.setLineDash([3, 3]);
+    ctx.lineWidth = Math.max(1, Math.round(dpr)) / dpr;   /* نسخهٔ ۶۵: خطِ راهنما هم تیز روی شبکهٔ پیکسل */
     ctx.strokeStyle = dark ? '#8FA0C9' : '#5A67A0';
-    ctx.beginPath(); ctx.moveTo(cx + .5, 12); ctx.lineTo(cx + .5, g.cssH - 22); ctx.stroke();
+    var cxq = Math.round(cx * dpr) / dpr;
+    ctx.beginPath(); ctx.moveTo(cxq, 12); ctx.lineTo(cxq, g.cssH - 22); ctx.stroke();
     ctx.restore();
     var tip = $('#cmTip');
     tip.hidden = false;
