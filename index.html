@@ -411,10 +411,14 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 .wc-v { font-size: 13.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .wc-u { flex: none; font-style: normal; font-size: 9px; color: var(--muted); }
 .wcard.stale .wc-v { opacity: .5; }
-.wc-spark { display: block; width: 100%; height: 26px; margin-top: 2px; }
+.wc-spark { display: block; width: 100%; height: 42px; margin-top: 3px; }
 .wc-spark:empty { display: none; }
-.wc-line { fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.wc-area { fill: currentColor; opacity: .13; }
+.wc-line { fill: none; stroke: currentColor; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.wc-area { fill: currentColor; opacity: .17; }
+/* نسخهٔ ۶۸: نقطهٔ کف (بهترین موقعیتِ خریدِ بازه)، سقف و آخرینِ قیمت روی خطِ چارتِ کارت */
+.wc-dot { fill: hsl(var(--h) 80% 97%); stroke: currentColor; stroke-width: 1.4; }
+[data-theme="dark"] .wc-dot { fill: hsl(var(--h) 32% 17%); }
+.wc-dot.last { stroke-width: 1; }
 .wc-spark.up { color: #0B8A5A; } .wc-spark.down { color: #D43232; }
 [data-theme="dark"] .wc-spark.up { color: #4ADE9A; } [data-theme="dark"] .wc-spark.down { color: #FF8080; }
 .watch-note { margin: 8px 2px 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
@@ -449,6 +453,14 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
 .cm-ranges button { flex: 1; padding: 7px 0; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
 .cm-ranges button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
 [data-theme="dark"] .cm-ranges button.on { color: hsl(168 70% 62%); }
+/* ── نسخهٔ ۶۸: نوارِ بزرگ/کوچک‌نمایی و حالتِ خطی سرِ چارت ── */
+.cm-zoombar { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; }
+.cm-zoombar button { flex: none; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 14.5px; line-height: 1; cursor: pointer; }
+.cm-zoombar button:active { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.cm-zoombar #cmMode { padding: 0 14px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.cm-zoombar button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
+[data-theme="dark"] .cm-zoombar button.on { color: hsl(168 70% 62%); }
+.cm-zoominfo { margin-inline-start: auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
 .cm-warn { margin: 2px 0 8px; padding: 7px 10px; border-radius: 10px; background: hsl(38 92% 55% / .13); border: 1px solid hsl(38 92% 55% / .55); color: hsl(28 85% 34%); font-size: 10.5px; line-height: 1.8; font-weight: 700; }
 [data-theme="dark"] .cm-warn { color: hsl(38 92% 70%); }
 .cm-plot { position: relative; height: min(58vh, 430px); border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); overflow: hidden; }
@@ -1353,7 +1365,9 @@ body {
        نسخهٔ ۶۴: موینگ ۱۲۶ مشکی + نشانِ صادقانهٔ دیتای کهنه. نسخهٔ ۶۳: کندلِ ضبط‌شدهٔ دستگاه.
        نسخهٔ ۶۲: تازه‌سنجِ جانشین. نسخهٔ ۶۱: ۱۴ کارت + موینگ ۶۳.
        نسخهٔ ۶۷: چارتِ تمام‌صفحهٔ زنده (⤢ سرِ چارت) با آمارِ بازهٔ نمایش + دیده‌بانِ رابین:
-       افزودنِ هر نمادِ دیده‌بانِ کارگزاری رابین به‌شکل کارتِ بورسِ تعدیل‌شده (حذف با ×) -->
+       افزودنِ هر نمادِ دیده‌بانِ کارگزاری رابین به‌شکل کارتِ بورسِ تعدیل‌شده (حذف با ×)
+       نسخهٔ ۶۸: لمسِ کارت → چارتِ مستقیمِ تمام‌صفحه؛ بزرگ/کوچک‌نمایی (＋/−/↺، دو انگشت، کشیدن، چرخِ موس)؛
+       دکمهٔ «خطی» برای نمودارِ خطیِ هموار؛ خطِ چارتِ کارت‌ها بلندتر با نقطهٔ کف و سقفِ بازه -->
   <section class="panel cat" id="c-watch" style="--h:168">
     <button class="cat-head" type="button" aria-expanded="true" aria-controls="watchBody">
       <span class="badge" aria-hidden="true">📊</span>
@@ -1362,7 +1376,7 @@ body {
     </button>
     <div class="body" id="watchBody"><div class="inner">
       <div class="watch-meta">
-        <span class="wm-status">کندل تعدیل‌شدهٔ بورس — لمس هر کارت؛ ⤢ تمام‌صفحه</span>
+        <span class="wm-status">کندل تعدیل‌شدهٔ بورس — لمسِ کارت: چارتِ تمام‌صفحه با بزرگ‌نمایی</span>
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
       <div class="watch-grid" id="watchGrid"></div>
@@ -1379,7 +1393,7 @@ body {
         <p class="rab-msg" id="rabMsg" hidden></p>
         <p class="rab-note">دیده‌بانِ کارگزاری رابین، داخلِ همین برنامه: نام نماد را بنویسید و از نتیجهٔ جستجوی زندهٔ TSETMC انتخاب کنید — کارتِ تازه با همان قیمتِ لحظه‌ای و کندلِ «تعدیل‌شده» می‌آید و با × روی کارت حذف می‌شود (تا ۱۲ نماد؛ ذخیره روی همین دستگاه). اتصالِ مستقیم به api.rabin.ir از داخل مرورگر به‌دلیل سیاستِ امنیتیِ CORS کارگزاری بسته است؛ پس این راه بدونِ نام کاربری و رمز، همان دیده‌بان را با چارتِ کامل می‌سازد — امن‌تر و بدونِ به‌اشتراک‌گذاشتنِ رمز.</p>
       </div>
-      <p class="watch-note">۱۳ بازار، همه با نرخ مستقیم و بدون هیچ محاسبه‌ای از میزبان‌های داخل ایران و بدون فیلترشکن: طلای داخلی (گرم ۱۸ عیارِ بازار تهران)، دلار تهران و مس جهانی با نرخ مستقیم TGJU؛ تتر، انس جهانی طلا و بیت‌کوین قیمت واقعی معاملات بیت‌پین؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین با کندل «تعدیل‌شده» از TSETMC — شاخص کل هم به خواستهٔ خودتان از همهٔ قسمت‌ها حذف شد (نسخهٔ ۶۵). اگر میزبانی پاسخ نداد، همان نرخ از api.tgju.org می‌آید (نسخهٔ ۶۴). اگر میزبانِ تاریخچه از خطِ شما پاسخ نداد، چارت از کندل‌هایی که برنامه روزانه از نرخ‌های واقعی همین دستگاه ضبط می‌کند ساخته می‌شود و کم‌کم پُر می‌شود (نسخهٔ ۶۳)؛ اگر آخرین کندلِ چارت کهنه باشد، نوارِ هشدارِ تاریخ بالای چارت روشن می‌شود. چارت‌ها یک‌ساله‌اند و لمس هر کارت، چارت کندلی همان نماد را در همین برنامه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال)؛ خط نارنجیِ چارت موینگ ۶۳ اسپیشیال است و خط مشکی، موینگ ۱۲۶ (نسخهٔ ۶۴). و از همین نسخه کندل‌ها و خطوطِ چارت دقیقاً بر پیکسل‌های واقعیِ صفحه‌تان ترسیم می‌شوند تا لبه‌ها روی گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند، نه مات (نسخهٔ ۶۵). و تضمینِ «تعدیل‌شده» از نسخهٔ ۶۶ سخت‌گیرانه‌تر است: هر هفت نمادِ بورس با فاکتورهای رسمیِ تعدیلِ TSETMC کشیده می‌شوند و اگر آن فاکتورها از خطِ شما نرسد، چارت با نوارِ هشدارِ «تعدیل‌نشده» باز می‌شود و برنامه هر ۱۵ دقیقه خودکار دوباره تلاش می‌کند — چارتِ تعدیل‌نشده دیگر بی‌خبر نشان داده نمی‌شود. و تازه‌های نسخهٔ ۶۷: دکمهٔ ⤢ سرِ هر چارت، همان چارت را تمام‌صفحه برای بررسی و تحلیل باز می‌کند — با آمارِ بازهٔ نمایش و نشانِ «زنده» و تازه‌سازی؛ و با «＋ نماد از دیده‌بان رابین» هر نمادِ دیده‌بانِ کارگزاری رابین را به همین پنل اضافه می‌کنید — همان قیمت لحظه‌ای و همان کندلِ تعدیل‌شده، بدونِ نام کاربری و رمز (حذف با × روی کارت).</p>
+      <p class="watch-note">۱۳ بازار، همه با نرخ مستقیم و بدون هیچ محاسبه‌ای از میزبان‌های داخل ایران و بدون فیلترشکن: طلای داخلی (گرم ۱۸ عیارِ بازار تهران)، دلار تهران و مس جهانی با نرخ مستقیم TGJU؛ تتر، انس جهانی طلا و بیت‌کوین قیمت واقعی معاملات بیت‌پین؛ فملی، نوری، شسپا، عیار، سیستم، دفرا و کاسپین با کندل «تعدیل‌شده» از TSETMC — شاخص کل هم به خواستهٔ خودتان از همهٔ قسمت‌ها حذف شد (نسخهٔ ۶۵). اگر میزبانی پاسخ نداد، همان نرخ از api.tgju.org می‌آید (نسخهٔ ۶۴). اگر میزبانِ تاریخچه از خطِ شما پاسخ نداد، چارت از کندل‌هایی که برنامه روزانه از نرخ‌های واقعی همین دستگاه ضبط می‌کند ساخته می‌شود و کم‌کم پُر می‌شود (نسخهٔ ۶۳)؛ اگر آخرین کندلِ چارت کهنه باشد، نوارِ هشدارِ تاریخ بالای چارت روشن می‌شود. چارت‌ها یک‌ساله‌اند و لمسِ هر کارت، چارتِ همان نماد را مستقیم تمام‌صفحه باز می‌کند (بازه‌های ۱ ماه تا ۱ سال)؛ خط نارنجیِ چارت موینگ ۶۳ اسپیشیال است و خط مشکی، موینگ ۱۲۶ (نسخهٔ ۶۴). و از همین نسخه کندل‌ها و خطوطِ چارت دقیقاً بر پیکسل‌های واقعیِ صفحه‌تان ترسیم می‌شوند تا لبه‌ها روی گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند، نه مات (نسخهٔ ۶۵). و تضمینِ «تعدیل‌شده» از نسخهٔ ۶۶ سخت‌گیرانه‌تر است: هر هفت نمادِ بورس با فاکتورهای رسمیِ تعدیلِ TSETMC کشیده می‌شوند و اگر آن فاکتورها از خطِ شما نرسد، چارت با نوارِ هشدارِ «تعدیل‌نشده» باز می‌شود و برنامه هر ۱۵ دقیقه خودکار دوباره تلاش می‌کند — چارتِ تعدیل‌نشده دیگر بی‌خبر نشان داده نمی‌شود. و تازه‌های نسخهٔ ۶۷: دکمهٔ ⤢ سرِ هر چارت، همان چارت را تمام‌صفحه برای بررسی و تحلیل باز می‌کند — با آمارِ بازهٔ نمایش و نشانِ «زنده» و تازه‌سازی؛ و با «＋ نماد از دیده‌بان رابین» هر نمادِ دیده‌بانِ کارگزاری رابین را به همین پنل اضافه می‌کنید — همان قیمت لحظه‌ای و همان کندلِ تعدیل‌شده، بدونِ نام کاربری و رمز (حذف با × روی کارت). و تازه‌های نسخهٔ ۶۸: چارت با لمسِ خودِ کارت مستقیم تمام‌صفحه باز می‌شود؛ با دکمه‌های ＋ و − و ↺ سرِ چارت، دو انگشت، کشیدنِ انگشت و چرخِ موس بزرگ/کوچک‌نمایی و جابه‌جایی می‌کنید (برچسبِ «نمایشِ N کندل از M» وضعیت را می‌گوید)؛ دکمهٔ «خطی» همان چارت را به‌شکل نمودارِ خطیِ هموار با ناحیهٔ سایه‌دار نشان می‌دهد تا روند، کف‌ها (بهترین موقعیتِ خرید) و اصلاح‌ها در یک نما معلوم باشند؛ و خطِ چارتِ کوچکِ کارت‌ها بلندتر و پررنگ‌تر شد و کف و سقفِ بازه با نقطه رویش علامت می‌خورد.</p>
     </div></div>
   </section>
 
@@ -3025,6 +3039,19 @@ body {
         دستگاه» (devicePixelRatio) ترسیم می‌شوند؛ روی صفحه‌های پرتراکم مثل گلکسی M13 لبه‌ها دیگر
         بین دو پیکسل پخش و مات نمی‌شوند، بین بدنه‌های کنارِ هم حداقل یک پیکسلِ دستگاه فاصله می‌ماند
         و چارت هم کمی بلندتر شد. خطوطِ موینگ مثل قبل با نرمیِ قوسی کشیده می‌شوند.
+     ـــــــــ نسخهٔ ۶۸ (چارتِ تحلیلی): سه درخواستِ تازهٔ علی — «نمودار خطی واضح‌تر تا موقعیتِ خرید
+     و اصلاح‌های سهام مشخص باشن»، «چارت کندلی قابل تحلیل و بزرگ و کوچک نمایی، و کندل‌ها در نگاهِ اول
+     معلوم» و «لمسِ کارت، چارت تمام‌صفحه باز بشه».
+       ۱) لمسِ هر کارت حالا مستقیم چارت را در حالتِ تمام‌صفحه باز می‌کند (همان نمایِ ⤢ با آمار و
+          راهنما)؛ دکمهٔ ⤢ سرِ چارت هم سر جایش است (خروج/ورود)؛
+       ۲) بزرگ/کوچک‌نمایی واقعی: دکمه‌های ＋/−/↺ سرِ چارت، دو انگشت (pinch)، کشیدنِ انگشت برای
+          جابه‌جایی و چرخِ موس در کامپیوتر؛ پنجرهٔ نمایش {start,count} است، نوارِ آمار و برچسبِ
+          ماه‌ها از خودِ پنجره حساب می‌شوند و برچسبِ «نمایشِ N کندل از M» وضعیت را می‌گوید؛
+       ۳) دکمهٔ «خطی» سرِ چارت: همان بازه به‌شکل نمودارِ خطیِ هموار با ناحیهٔ سایه‌دار — روند،
+          کف‌ها (بهترین موقعیتِ خرید) و اصلاح‌ها در یک نما؛
+       ۴) خطِ چارتِ کوچکِ کارت‌ها: ۲۶→۴۲ پیکسل، خطِ پررنگ‌تر (۱٫۶→۲٫۲)، نقطهٔ کف و سقفِ بازه و
+          آخرینِ قیمت روی خط؛
+       ۵) بدنهٔ کندل‌ها پهن‌تر: ۰٫۶۲→۰٫۷۲ عرضِ خانه و سقفِ ۱۱→۱۳ پیکسل — در نگاهِ اول معلوم.
      ـــــــــ نسخهٔ ۶۷ (دیده‌بانِ رابین + چارتِ تمام‌صفحهٔ زنده): دو درخواستِ تازهٔ علی —
      «app.rabin.ir/watchList — کارگزاری زابین اضافه کن» و «چارت‌های نمایش‌داده‌شده به‌صورت زنده و
      تمام‌صفحه قابل برسی و تحلیل باشند».
@@ -3264,15 +3291,15 @@ body {
       var b = el('button', 'wcard');
       b.type = 'button';
       b.setAttribute('data-wid', w.id);
-      b.setAttribute('title', 'چارت کندلی یک‌سالهٔ ' + w.name + ' — در همین برنامه باز می‌شود');
-      b.setAttribute('aria-label', w.name + '؛ نمایش چارت کندلی');
+      b.setAttribute('title', 'چارتِ تمام‌صفحهٔ ' + w.name + ' — لمس کنید');
+      b.setAttribute('aria-label', w.name + '؛ نمایش چارتِ تمام‌صفحه');
       var head = el('span', 'wc-head'), nm = el('span', 'wc-name'), chg = el('span', 'wc-chg');
       nm.textContent = w.name; head.appendChild(nm); head.appendChild(chg);
       var price = el('span', 'wc-price'), v = el('b', 'wc-v'), u = el('i', 'wc-u');
       v.textContent = '—'; u.textContent = w.unit;
       price.appendChild(v); price.appendChild(u);
       var svg = document.createElementNS(SVGNS, 'svg');
-      svg.setAttribute('class', 'wc-spark'); svg.setAttribute('viewBox', '0 0 100 30');
+      svg.setAttribute('class', 'wc-spark'); svg.setAttribute('viewBox', '0 0 100 44');
       svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
       b.appendChild(head); b.appendChild(price); b.appendChild(svg);
       if (w.custom) {
@@ -3283,7 +3310,7 @@ body {
         del.addEventListener('click', function (ev) { ev.stopPropagation(); removeCustom(w.id); });
         b.appendChild(del);
       }
-      b.addEventListener('click', function () { openChart(w.id); });
+      b.addEventListener('click', function () { openChart(w.id, true); });   /* نسخهٔ ۶۸: لمسِ کارت → تمام‌صفحه */
       grid.appendChild(b);
     });
   }
@@ -3389,17 +3416,26 @@ body {
     paintRabCount();
   })();
 
-  /* خط چارت کوچک: قدیمی‌ترین نقطه چپ، تازه‌ترین راست؛ رنگ سبز/قرمز از روند کل بازهٔ یک‌ساله */
+  /* خط چارت کوچک (نسخهٔ ۶۸ — خواستهٔ علی: «نمودار خطی واضح‌تر تا موقعیتِ خرید و اصلاح‌ها مشخص باشن»):
+     قدیمی‌ترین نقطه چپ، تازه‌ترین راست؛ رنگ سبز/قرمز از روند کل بازهٔ یک‌ساله؛
+     کف و سقفِ بازه برمی‌گردد تا روی خط نقطه بخورد — کف یعنی بهترین موقعیتِ خریدِ بازه */
   function sparkPath(arr) {
     var n = arr.length, min = Math.min.apply(null, arr), max = Math.max.apply(null, arr);
     if (!isFinite(min) || !isFinite(max) || n < 2) return null;
-    var span = max - min, pts = [];
+    var span = max - min, pts = [], iMin = 0, iMax = 0;
     for (var i = 0; i < n; i++) {
+      if (arr[i] <= arr[iMin]) iMin = i;
+      if (arr[i] >= arr[iMax]) iMax = i;
       var x = i / (n - 1) * 100;
-      var y = span > 0 ? 27 - (arr[i] - min) / span * 24 : 15;
+      var y = span > 0 ? 38 - (arr[i] - min) / span * 30 : 23;
       pts.push(x.toFixed(2) + ' ' + y.toFixed(2));
     }
-    return { d: 'M' + pts.join(' L'), up: arr[n - 1] >= arr[0] };
+    return {
+      d: 'M' + pts.join(' L'), up: arr[n - 1] >= arr[0],
+      lo: { x: iMin / (n - 1) * 100, y: span > 0 ? 38 - (arr[iMin] - min) / span * 30 : 23 },
+      hi: { x: iMax / (n - 1) * 100, y: span > 0 ? 38 - (arr[iMax] - min) / span * 30 : 23 },
+      last: { x: 100, y: span > 0 ? 38 - (arr[n - 1] - min) / span * 30 : 23 }
+    };
   }
 
   function paintWatch(w) {
@@ -3417,11 +3453,11 @@ body {
         chg.textContent = (q.pct >= 0 ? '+' : '-') + Math.abs(q.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
       }
       card.classList.toggle('stale', q.old || Date.now() - (q.ts || 0) > 30 * 60000);   /* نشانِ صادقانهٔ دیتای کهنه — نسخهٔ ۶۴ */
-      card.setAttribute('title', 'چارت کندلی یک‌سالهٔ ' + w.name + ' — منبع: ' + (q.src || '') + (q.d ? '؛ دیتا به تاریخِ ' + faNum(q.d) : '') + '؛ آخرین دریافت: ' + tfmt(q.ts || Date.now()));
+      card.setAttribute('title', 'چارتِ تمام‌صفحهٔ ' + w.name + ' — منبع: ' + (q.src || '') + (q.d ? '؛ دیتا به تاریخِ ' + faNum(q.d) : '') + '؛ آخرین دریافت: ' + tfmt(q.ts || Date.now()));
     }
     var rows = h && Array.isArray(h.rows) ? h.rows : null;
     if (rows && rows.length > 1) {
-      var arr = [], step = Math.max(1, Math.ceil(rows.length / 80));
+      var arr = [], step = Math.max(1, Math.ceil(rows.length / 110));
       for (var i = 0; i < rows.length; i += step) arr.push(rows[i][4]);
       var lastC = rows[rows.length - 1][4];
       if (arr[arr.length - 1] !== lastC) arr.push(lastC);
@@ -3431,13 +3467,20 @@ body {
         svg.textContent = '';
         svg.setAttribute('class', 'wc-spark ' + (sp.up ? 'up' : 'down'));
         var area = document.createElementNS(SVGNS, 'path');
-        area.setAttribute('d', sp.d + ' L100 30 L0 30 Z');
+        area.setAttribute('d', sp.d + ' L100 42 L0 42 Z');
         area.setAttribute('class', 'wc-area');
         var line = document.createElementNS(SVGNS, 'path');
         line.setAttribute('d', sp.d);
         line.setAttribute('class', 'wc-line');
         line.setAttribute('vector-effect', 'non-scaling-stroke');
         svg.appendChild(area); svg.appendChild(line);
+        /* نقطهٔ کف و سقفِ بازه + آخرینِ قیمت (نسخهٔ ۶۸) */
+        [[sp.lo, 'wc-dot', 2.4], [sp.hi, 'wc-dot', 2.4], [sp.last, 'wc-dot last', 2.6]].forEach(function (p) {
+          var c = document.createElementNS(SVGNS, 'circle');
+          c.setAttribute('cx', p[0].x.toFixed(2)); c.setAttribute('cy', p[0].y.toFixed(2));
+          c.setAttribute('r', p[2]); c.setAttribute('class', p[1]);
+          svg.appendChild(c);
+        });
       }
     } else svg.textContent = '';
   }
@@ -3744,6 +3787,13 @@ body {
           '<button type="button" data-r="180">۶ ماه</button>' +
           '<button type="button" data-r="365">۱ سال</button>' +
         '</div>' +
+        '<div class="cm-zoombar" id="cmZoomBar">' +
+          '<button type="button" id="cmMode" aria-pressed="false" title="نمودارِ خطیِ هموار: روند، کف‌ها (موقعیتِ خرید) و اصلاح‌ها در یک نما">خطی</button>' +
+          '<button type="button" id="cmZoomIn" aria-label="بزرگ‌نمایی چارت" title="بزرگ‌نمایی">＋</button>' +
+          '<button type="button" id="cmZoomOut" aria-label="کوچک‌نمایی چارت" title="کوچک‌نمایی">−</button>' +
+          '<button type="button" id="cmZoomAll" aria-label="نمایش همهٔ بازه" title="نمایشِ همهٔ بازه">↺</button>' +
+          '<span class="cm-zoominfo" id="cmZoomInfo"></span>' +
+        '</div>' +
         '<div class="cm-warn" id="cmWarn" hidden></div>' +
         '<div class="cm-plot" id="cmPlot">' +
           '<canvas id="cmCanvas"></canvas>' +
@@ -3752,7 +3802,7 @@ body {
         '</div>' +
         '<div class="cm-stats" id="cmStats"></div>' +
         '<div class="cm-legend" id="cmLegend"><span><i style="background:#C97B00"></i>موینگ ۶۳ اسپیشیال</span><span><i style="background:#000;box-shadow:0 0 0 1px #999"></i>موینگ ۱۲۶</span><span class="live"><i></i>زنده — به‌روزرسانی خودکار هر ۲ دقیقه</span><button class="cm-refr" id="cmRefr" type="button">تازه‌سازی</button></div>' +
-        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمس روی نمودار، جزئیات هر روز را نشان می‌دهد. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶).</div>' +
+        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶).</div>' +
       '</div>';
     document.body.appendChild(bd);
     chartModal = bd;
@@ -3766,15 +3816,89 @@ body {
       b.addEventListener('click', function () {
         if (!chartState) return;
         chartState.range = parseInt(b.getAttribute('data-r'), 10) || 365;
+        chartState.view = null;   /* نسخهٔ ۶۸: عوض‌کردنِ بازه، بزرگ‌نمایی را ریست می‌کند */
         $$('#cmRanges button', bd).forEach(function (x) { x.classList.toggle('on', x === b); });
         hideTip(); renderChart();
       });
     });
     var cv = $('#cmCanvas', bd);
-    cv.addEventListener('pointermove', chartPointer);
-    cv.addEventListener('pointerdown', chartPointer);
-    cv.addEventListener('pointerleave', hideTip);
-    cv.addEventListener('pointercancel', hideTip);
+    /* ── حرکت روی چارت (نسخهٔ ۶۸): لمسِ کوتاه = خطِ راهنما و جزئیات؛ کشیدن = جابه‌جاییِ چارتِ
+       بزرگ‌نمایی‌شده؛ دو انگشت = بزرگ/کوچک‌نمایی؛ چرخِ موس هم در کامپیوتر ── */
+    var ptrs = new Map(), pinch = null, drag = null;
+    cv.addEventListener('pointerdown', function (ev) {
+      if (!chartState || chartModal.hidden || !chartState.data || !chartState.data.length) return;
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (ptrs.size === 2) {
+        var a = []; ptrs.forEach(function (p) { a.push(p); });
+        pinch = {
+          d0: Math.max(8, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y)),
+          c0: chartState.view ? chartState.view.count : chartState.data.length
+        };
+        drag = null; hideTip();
+      } else if (ptrs.size === 1) {
+        drag = { sx: ev.clientX, lastX: ev.clientX };
+      }
+    });
+    cv.addEventListener('pointermove', function (ev) {
+      if (!chartState || chartModal.hidden || !chartState.data || !chartState.data.length) return;
+      if (ptrs.has(ev.pointerId)) ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (pinch && ptrs.size >= 2) {
+        var a2 = []; ptrs.forEach(function (p) { a2.push(p); });
+        var dd = Math.max(8, Math.hypot(a2[0].x - a2[1].x, a2[0].y - a2[1].y));
+        var rc = cv.getBoundingClientRect();
+        cmZoomTo(pinch.c0 * pinch.d0 / dd, (a2[0].x + a2[1].x) / 2 - rc.left);
+        return;
+      }
+      if (drag) {
+        var dx = ev.clientX - drag.lastX;
+        drag.lastX = ev.clientX;
+        if (chartState.view) {
+          if (Math.abs(ev.clientX - drag.sx) > 7) cmPan(-dx);
+          return;
+        }
+      }
+      chartPointer(ev);   /* هاورِ موس / کشیدنِ تک‌انگشتی روی چارتِ کامل: جزئیات دنبال می‌شود */
+    });
+    var cmPtrUp = function (ev) {
+      if (ptrs.has(ev.pointerId)) ptrs.delete(ev.pointerId);
+      if (ptrs.size < 2) pinch = null;
+      if (ptrs.size === 0) {
+        if (drag && chartState && chartState.view && Math.abs(ev.clientX - drag.sx) <= 7) chartPointer(ev);   /* لمسِ کوتاه */
+        drag = null;
+      }
+    };
+    cv.addEventListener('pointerup', cmPtrUp);
+    cv.addEventListener('pointercancel', cmPtrUp);
+    cv.addEventListener('pointerleave', function () { if (!ptrs.size) hideTip(); });
+    cv.addEventListener('wheel', function (ev) {
+      if (!chartState || chartModal.hidden || !chartState.data || !chartState.data.length) return;
+      ev.preventDefault();
+      var rw = cv.getBoundingClientRect();
+      cmZoomTo((chartState.view ? chartState.view.count : chartState.data.length) * (ev.deltaY > 0 ? 1.35 : 0.72), ev.clientX - rw.left);
+    }, { passive: false });
+    /* دکمه‌های ＋ / − / ↺ و حالتِ خطی (نسخهٔ ۶۸) */
+    $('#cmZoomIn', bd).addEventListener('click', function () {
+      if (!chartState || !chartState.data || !chartState.data.length) return;
+      cmZoomTo((chartState.view ? chartState.view.count : chartState.data.length) * 0.7, null);
+    });
+    $('#cmZoomOut', bd).addEventListener('click', function () {
+      if (!chartState || !chartState.data || !chartState.data.length) return;
+      cmZoomTo((chartState.view ? chartState.view.count : chartState.data.length) * 1.4, null);
+    });
+    $('#cmZoomAll', bd).addEventListener('click', function () {
+      if (!chartState) return;
+      chartState.view = null; hideTip(); cmApplyView();
+    });
+    $('#cmMode', bd).addEventListener('click', function () {
+      if (!chartState) return;
+      chartState.mode = chartState.mode === 'line' ? 'candle' : 'line';
+      var mb = $('#cmMode', bd);
+      mb.textContent = chartState.mode === 'line' ? 'کندلی' : 'خطی';
+      mb.setAttribute('aria-pressed', chartState.mode === 'line' ? 'true' : 'false');
+      mb.classList.toggle('on', chartState.mode === 'line');
+      hideTip(); cmApplyView();
+    });
     window.addEventListener('resize', function () { if (chartModal && !chartModal.hidden) renderChart(); });
     var tb = $('#themeBtn');
     if (tb) tb.addEventListener('click', function () { if (chartModal && !chartModal.hidden) setTimeout(renderChart, 30); });
@@ -3782,9 +3906,8 @@ body {
   }
   /* ── تمام‌صفحهٔ چارت (نسخهٔ ۶۷ — خواستهٔ علی: «چارت‌ها به‌صورت زنده و تمام‌صفحه قابل برسی و تحلیل») ── */
   function cmOnFsChange() { if (chartModal && !chartModal.hidden) setTimeout(renderChart, 80); }
-  function cmToggleFull() {
+  function cmSetFull(on) {
     if (!chartModal || chartModal.hidden) return;
-    var on = !chartModal.classList.contains('fs');
     hideTip();
     chartModal.classList.toggle('fs', on);
     var fb = $('#cmFull', chartModal);
@@ -3795,6 +3918,7 @@ body {
     } catch (e) {}
     setTimeout(renderChart, 60);
   }
+  function cmToggleFull() { cmSetFull(!chartModal.classList.contains('fs')); }
   /* نوارِ آمارِ بازهٔ نمایش — اعدادِ همین چارتِ همین بازه */
   function cmStatsPaint(data) {
     var box = $('#cmStats'); if (!box) return;
@@ -3810,6 +3934,7 @@ body {
       '<span>کمترینِ بازه: <b>' + cmFmt(lo) + '</b></span>';
   }
   function cmFmt(v) { return v.toLocaleString('fa-IR', { maximumFractionDigits: v < 1000 ? 2 : 0 }); }
+  function cmRgba(hex, a) { var v = parseInt(hex.slice(1), 16); return 'rgba(' + ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255) + ',' + a + ')'; }
   function cmPaintHead(w) {
     var q = wCache.quotes[w.id];
     var v = $('#cmV'), u = $('#cmU'), chg = $('#cmChg');
@@ -3823,13 +3948,21 @@ body {
       }
     } else { v.textContent = '—'; chg.textContent = ''; chg.className = 'cm-chg'; }
   }
-  function openChart(id) {
+  function openChart(id, fs) {
     var w = WATCH_BY_ID[id]; if (!w) return;
-    var keep = chartState && chartState.id === id ? chartState.range : 365;
-    chartState = { id: id, range: keep };
+    var same = chartState && chartState.id === id;
+    var keep = same ? chartState.range : 365;
+    var keepMode = same ? chartState.mode : null;
+    chartState = { id: id, range: keep, mode: keepMode || 'candle', view: null, data: null, viewData: null };
     ensureChartModal();
-    $('#cmName').textContent = 'چارت کندلی — ' + w.name;
+    $('#cmName').textContent = 'چارت — ' + w.name;
     cmPaintHead(w);
+    var mb = $('#cmMode');
+    if (mb) {
+      mb.textContent = chartState.mode === 'line' ? 'کندلی' : 'خطی';
+      mb.setAttribute('aria-pressed', chartState.mode === 'line' ? 'true' : 'false');
+      mb.classList.toggle('on', chartState.mode === 'line');
+    }
     $$('#cmRanges button').forEach(function (b) {
       b.classList.toggle('on', (parseInt(b.getAttribute('data-r'), 10) || 365) === chartState.range);
     });
@@ -3838,6 +3971,7 @@ body {
     document.body.style.overflow = 'hidden';
     renderChart();
     $('#cmClose').focus();
+    if (fs) cmSetFull(true);   /* نسخهٔ ۶۸ — خواستهٔ علی: «لمسِ کارت، چارت تمام‌صفحه باز بشه» */
   }
   function closeChart() {
     if (!chartModal || chartModal.hidden) return;
@@ -3902,13 +4036,20 @@ body {
     if (!data.length) {
       if (warn) warn.hidden = true;
       var sb = $('#cmStats'); if (sb) sb.textContent = '';
+      cmZoomPaint();
       canvas.style.display = 'none'; tip.hidden = true; empty.hidden = false;
       empty.textContent = 'تاریخچهٔ این نماد از میزبانش نیامده (api.tgju.org از بعضی خط‌های اینترنت ایران پاسخ نمی‌دهد). نرخِ روی کارت تازه و درست است؛ از این به بعد برنامه هر روز یک کندل از نرخِ واقعیِ همین دستگاه ضبط می‌کند و این چارت کم‌کم پُر می‌شود. دکمهٔ «به‌روزرسانی» سرِ پنل هم دوباره تلاش می‌کند.';
       return;
     }
     canvas.style.display = ''; empty.hidden = true;
-    drawCandles(canvas, data);
-    cmStatsPaint(data);
+    /* پنجرهٔ بزرگ‌نمایی (نسخهٔ ۶۸): اگر دیتا تازه شده و پنجره به لبهٔ راست چسبیده بود،
+       تازه‌ترین کندل هم داخلِ پنجره می‌ماند */
+    if (chartState.view && chartState.viewData && chartState.viewData.length) {
+      var grew = data.length - chartState.viewData.length;
+      if (grew > 0 && chartState.view.start + chartState.view.count === chartState.viewData.length)
+        chartState.view.start += grew;
+    }
+    cmApplyView();
   }
   /* برچسب جمع‌وجور محور قیمت: میلیون/هزار/میلیارد با اعداد فارسی */
   function cmAxis(v) {
@@ -3934,12 +4075,19 @@ body {
     var up = dark ? '#4ADE9A' : '#0B8A5A';
     var dn = dark ? '#FF8080' : '#D43232';
     var n = data.length, min = Infinity, max = -Infinity;
+    /* نسخهٔ ۶۸: مقیاسِ پایه فقط کندل‌های همین پنجره‌اند تا چارت له نشود؛ موینگ‌هایی که «نزدیکِ»
+       بازهٔ قیمتند (تا یک برابرِ دامنه فاصله) هم در مقیاس حساب می‌شوند و موینگِ خیلی عقب‌مانده
+       با clip از لبهٔ محوطه وارد/خارج می‌شود — کندلِ بزرگ و قابل تحلیل + موینگِ در دسترس */
     for (var i = 0; i < n; i++) {
       if (data[i][3] < min) min = data[i][3]; if (data[i][2] > max) max = data[i][2];
+    }
+    if (!isFinite(min) || !isFinite(max) || min >= max) { min = min - 1; max = max + 1; }
+    var span0 = max - min || 1, mLo = min - span0, mHi = max + span0;
+    for (var i = 0; i < n; i++) {
       var mv = data[i][5];
-      if (mv != null && isFinite(mv)) { if (mv < min) min = mv; if (mv > max) max = mv; }
+      if (mv != null && isFinite(mv) && mv >= mLo && mv <= mHi) { if (mv < min) min = mv; if (mv > max) max = mv; }
       var mv2 = data[i][6];
-      if (mv2 != null && isFinite(mv2)) { if (mv2 < min) min = mv2; if (mv2 > max) max = mv2; }
+      if (mv2 != null && isFinite(mv2) && mv2 >= mLo && mv2 <= mHi) { if (mv < min) min = mv; if (mv > max) max = mv; }
     }
     if (!isFinite(min) || !isFinite(max) || min >= max) { min = min - 1; max = max + 1; }
     var span = max - min || 1;
@@ -3964,14 +4112,33 @@ body {
        پرتراکم مثل گلکسی M13 هر لبه تیز و یکدست دیده شود؛ بین بدنه‌های کنارِ هم همیشه
        حداقل یک پیکسلِ دستگاه فاصله می‌ماند تا کندل‌های ریز در هم نروند */
     var cw = plotW / n;
-    var bwDev = Math.max(1, Math.floor(cw * 0.62 * dpr));   /* پهنای بدنه بر پیکسلِ دستگاه */
+    var bwDev = Math.max(1, Math.floor(cw * 0.72 * dpr));   /* نسخهٔ ۶۸: بدنهٔ پهن‌تر — کندل در نگاهِ اول معلوم */
     if (cw * dpr - bwDev < 1) bwDev = Math.max(1, Math.floor(cw * dpr) - 1);   /* حداقل ۱ پیکسلِ دستگاه فاصلهٔ بین بدنه‌ها */
-    if (bwDev > Math.round(11 * dpr)) bwDev = Math.round(11 * dpr);            /* همان سقفِ ۱۱ پیکسلِ CSSِ قبلی */
+    if (bwDev > Math.round(13 * dpr)) bwDev = Math.round(13 * dpr);            /* سقفِ ۱۳ پیکسلِ CSS */
     var bw = bwDev / dpr;
     var wickDev = Math.max(1, Math.round(dpr));             /* فتیلهٔ تیزِ حدوداً یک پیکسلِ CSS */
     if (wickDev > bwDev + 1) wickDev = bwDev + 1;
+    var bmin = Math.max(1 / dpr, 1.4);   /* نسخهٔ ۶۸: بدنهٔ حداقلیِ ۱٫۴ پیکسلِ CSS — کندل در نگاهِ اول معلوم؛ دوجی هم */
     var x0 = padL + cw / 2;
-    for (var i = 0; i < n; i++) {
+    /* حالتِ خطی (نسخهٔ ۶۸ — خواستهٔ علی: «نمودار خطی واضح‌تر تا موقعیتِ خرید و اصلاح‌ها مشخص باشن»):
+       خطِ پایانی با ناحیهٔ سایه‌دار — کف‌ها، سقف‌ها و اصلاح‌ها در یک نما دیده می‌شوند */
+    if (chartState && chartState.mode === 'line') {
+      var lc = data[n - 1][4] >= data[0][4] ? up : dn;
+      var grad = ctx.createLinearGradient(0, padT, 0, cssH - padB);
+      grad.addColorStop(0, cmRgba(lc, .28));
+      grad.addColorStop(1, cmRgba(lc, .03));
+      ctx.beginPath();
+      ctx.moveTo(x0, Y(data[0][4]));
+      for (var iL = 0; iL < n; iL++) ctx.lineTo(x0 + iL * cw, Y(data[iL][4]));
+      ctx.lineTo(x0 + (n - 1) * cw, cssH - padB); ctx.lineTo(x0, cssH - padB); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x0, Y(data[0][4]));
+      for (var iL2 = 0; iL2 < n; iL2++) ctx.lineTo(x0 + iL2 * cw, Y(data[iL2][4]));
+      ctx.strokeStyle = lc; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+    } else for (var i = 0; i < n; i++) {
       var d = data[i], o = d[1], l = d[2], h = d[3], c = d[4];
       var col = c >= o ? up : dn;
       var xc = x0 + i * cw;
@@ -3985,11 +4152,14 @@ body {
       var bl = Math.round(xc * dpr - bwDev / 2) / dpr;
       var qt = Math.round(Math.min(Y(o), Y(c)) * dpr) / dpr;
       var qb = Math.round(Math.max(Y(o), Y(c)) * dpr) / dpr;
-      if (qb - qt < 1 / dpr) qb = qt + 1 / dpr;
+      if (qb - qt < bmin) qb = qt + bmin;   /* بدنهٔ حداقلی — حتی دوجی هم در نگاهِ اول دیده می‌شود */
       ctx.fillRect(bl, qt, bw, qb - qt);
     }
     /* موینگ ۱۲۶ (خواستهٔ علی — نسخهٔ ۶۴): خط مشکی میانگین متحرک سادهٔ ۱۲۶ روز کاری؛
        در زمینهٔ تیره با هالهٔ روشن کشیده می‌شود تا «مشکی» واقعاً دیده شود */
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT, plotW, plotH); ctx.clip();   /* نسخهٔ ۶۸: موینگ‌ها از لبهٔ محوطه بیرون نمی‌زنند */
     ctx.beginPath();
     var st126 = false;
     for (var i = 0; i < n; i++) {
@@ -4012,6 +4182,7 @@ body {
       if (!started) { ctx.moveTo(xm, ym); started = true; } else ctx.lineTo(xm, ym);
     }
     ctx.stroke();
+    ctx.restore();
     var last = data[n - 1];
     var yl = Math.round(Y(last[4]) * dpr) / dpr;   /* نسخهٔ ۶۵: خط‌چینِ آخرین قیمت هم روی شبکهٔ پیکسل */
     ctx.save();
@@ -4038,13 +4209,14 @@ body {
   function chartPointer(ev) {
     var st = chartState; if (!st || !st.geom || !st.data || !st.data.length) return;
     var g = st.geom, cv = $('#cmCanvas');
+    var arr = st.viewData || st.data;   /* نسخهٔ ۶۸: ایندکس‌ها بر پنجرهٔ نمایش */
     var r = cv.getBoundingClientRect();
     var x = ev.clientX - r.left;
     var i = Math.round((x - g.x0) / g.cw);
-    i = Math.max(0, Math.min(st.data.length - 1, i));
-    drawCandles(cv, st.data);
+    i = Math.max(0, Math.min(arr.length - 1, i));
+    drawCandles(cv, arr);
     var ctx = cv.getContext('2d');
-    var d = st.data[i];
+    var d = arr[i];
     var cx = g.x0 + i * g.cw;
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var dpr = g.dpr || window.devicePixelRatio || 1;
@@ -4073,7 +4245,62 @@ body {
     if (py < 4) py = (ev.clientY - r.top) + plotTop + 16;
     tip.style.left = px + 'px'; tip.style.top = py + 'px';
   }
-  function hideTip() { var tip = $('#cmTip'); if (tip) tip.hidden = true; if (chartModal && !chartModal.hidden && chartState && chartState.data) drawCandles($('#cmCanvas'), chartState.data); }
+  function hideTip() { var tip = $('#cmTip'); if (tip) tip.hidden = true; if (chartModal && !chartModal.hidden && chartState && chartState.data) drawCandles($('#cmCanvas'), chartState.viewData || chartState.data); }
+
+  /* ── بزرگ/کوچک‌نمایی و جابه‌جایی چارت (نسخهٔ ۶۸ — خواستهٔ علی: «چارت کندلی قابل تحلیل و بزرگ و کوچک نمایی») ──
+     پنجرهٔ نمایش = {start, count} روی دادهٔ بازه؛ آمار و برچسبِ ماه‌ها از خودِ پنجره حساب می‌شوند */
+  function cmZoomPaint() {
+    var zi = $('#cmZoomInfo'); if (!zi) return;
+    if (!chartState || !chartState.data || !chartState.data.length) { zi.textContent = ''; return; }
+    var len = chartState.data.length, v = chartState.view;
+    zi.textContent = v ? ('نمایشِ ' + faNum(String(v.count)) + ' کندل از ' + faNum(String(len))) : ('همهٔ ' + faNum(String(len)) + ' کندلِ بازه');
+    var za = $('#cmZoomAll'); if (za) za.hidden = !v;
+  }
+  function cmApplyView() {
+    if (!chartState || !chartState.data || !chartState.data.length) return;
+    var data = chartState.data, len = data.length, v = chartState.view;
+    if (v) {
+      v.count = Math.max(12, Math.min(len, Math.round(v.count)));
+      if (v.count >= len) v = chartState.view = null;
+      else v.start = Math.max(0, Math.min(len - v.count, Math.round(v.start)));
+    }
+    chartState.viewData = v ? data.slice(v.start, v.start + v.count) : data;
+    var tip = $('#cmTip'); if (tip) tip.hidden = true;
+    cmZoomPaint();
+    drawCandles($('#cmCanvas'), chartState.viewData);
+    cmStatsPaint(chartState.viewData);
+  }
+  function cmZoomTo(newCount, focusX) {
+    if (!chartState || !chartState.data || !chartState.data.length) return;
+    var len = chartState.data.length, g = chartState.geom;
+    var cur = chartState.view ? chartState.view.count : len;
+    var curStart = chartState.view ? chartState.view.start : 0;
+    newCount = Math.max(12, Math.min(len, Math.round(newCount)));
+    if (newCount === cur) return;
+    /* تمرکزِ بزرگ‌نمایی: اگر نقطهٔ فوکُس داده شد همان کندل سر جایش می‌ماند، وگرنه لبهٔ راست (تازه‌ترین) */
+    var ci = (focusX != null && g) ? (curStart + (focusX - g.x0) / g.cw) : (curStart + cur);
+    var ns = Math.round(ci - (ci - curStart) * (newCount / cur));
+    chartState.view = newCount >= len ? null : { start: ns, count: newCount };
+    cmApplyView();
+  }
+  function cmPan(dxPx) {
+    if (!chartState || !chartState.view || !chartState.geom) return;
+    var shift = Math.round(dxPx / chartState.geom.cw);
+    if (!shift) return;
+    var v = chartState.view, len = chartState.data.length;
+    var ns = Math.max(0, Math.min(len - v.count, v.start + shift));
+    if (ns === v.start) return;
+    v.start = ns;
+    cmApplyView();
+  }
+  /* برای عیب‌یابی و تست‌ها: وضعیتِ پنجرهٔ نمایش */
+  window.__cmDebug = function () {
+    return chartState ? {
+      id: chartState.id, range: chartState.range, mode: chartState.mode,
+      view: chartState.view ? { start: chartState.view.start, count: chartState.view.count } : null,
+      len: chartState.data ? chartState.data.length : 0
+    } : null;
+  };
 
   /* اول از کش محلی نقاشی می‌شود تا بدون اینترنت هم پنل زنده باشد، بعد به‌روزرسانی بی‌صدا */
   var grid0 = $('#watchGrid');
