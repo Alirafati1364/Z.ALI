@@ -401,7 +401,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 }
 @media (hover: hover) { .wcard:hover { transform: translateY(-2px); border-color: hsl(var(--h) 60% 60% / .7); } }
 /* نسخهٔ ۷۲ (خواستهٔ علی): عددِ قیمت به جلوِ نامِ نماد آمد و ردیفِ جداگانهٔ قیمت حذف شد تا فضای چارتِ کارت بیشتر شود */
-.wc-head { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; min-width: 0; }
+.wc-head { display: flex; align-items: baseline; justify-content: flex-start; gap: 3px; min-width: 0; }
 .wc-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--muted); }
 .wc-chg { flex: none; margin-inline-start: auto; font-size: 10px; line-height: 1.3; font-weight: 800; white-space: nowrap; }
 .wc-chg:empty { display: none; }
@@ -409,10 +409,25 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 .wc-chg.old { color: var(--muted); font-weight: 700; }
 [data-theme="dark"] .wc-chg.up { color: #4ADE9A; } [data-theme="dark"] .wc-chg.down { color: #FF8080; }
 /* نسخهٔ ۷۲: قیمت حالا جزو ردیفِ سرِ کارت است — له نمی‌شود و همیشه کامل دیده می‌شود */
-.wc-price { flex: none; display: flex; align-items: baseline; gap: 3px; min-width: 0; }
+.wc-price { flex: none; display: flex; align-items: baseline; gap: 2px; min-width: 0; }
 .wc-v { font-size: 13.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .wc-u { flex: none; font-style: normal; font-size: 9px; color: var(--muted); }
 .wcard.stale .wc-v { opacity: .5; }
+/* نسخهٔ ۷۵ (خواستهٔ علی): در موبایلِ باریک نامِ نماد باید همیشه کامل دیده شود — فونتِ نام کمی جمع‌تر
+   و کفِ افقیِ کارت کمی بازتر، تا «عددِ کامل + نام + درصد» در یک سطر جا شود */
+@media (max-width: 430px) {
+  .wc-name { font-size: 10px; }
+  .wcard { padding-inline: 8px; }
+}
+/* ردهٔ خیلی باریک (۳۶۰ و پایین‌تر): عدد کمی کوچک‌تر، درصد و فاصله‌ها جمع‌تر و واحدِ «دلار» هم موقتاً جمع می‌شود
+   تا نامِ نماد همیشه کامل دیده شود — واحد در سرِ چارتِ تمام‌صفحه هست */
+@media (max-width: 380px) {
+  .wc-head { gap: 2px; }
+  .wc-name { font-size: 9.5px; }
+  .wc-v { font-size: 12px; }
+  .wc-chg { font-size: 9px; }
+  .wc-u { display: none; }
+}
 /* نسخهٔ ۷۲: با حذفِ ردیفِ قیمت، ارتفاعِ آزادشده به چارت رسید — ۴۲→۶۰ پیکسل */
 .wc-spark { display: block; width: 100%; height: 60px; margin-top: 3px; }
 .wc-spark:empty { display: none; }
@@ -1616,11 +1631,11 @@ body {
       
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-gov" data-h="245" data-total="10" style="--h:245">
+    <section class="panel cat collapsed" id="c-gov" data-h="245" data-total="11" style="--h:245">
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-gov">
         <span class="badge" aria-hidden="true">🏛️</span>
         <span class="cat-name">خدمات دولتی و شهروندی</span>
-        <span class="count">۱۰</span>
+        <span class="count">۱۱</span>
       </button>
       <div class="body" id="b-gov"><div class="inner"><div class="grid">
         <div class="tile"><a href="https://iran.ir/#Index" data-search="ایران لینک سایت"><span class="mono" aria-hidden="true">ل</span><span class="name">لینکهای ایران</span></a></div>
@@ -1628,6 +1643,7 @@ body {
         <div class="tile"><a href="https://my.gov.ir/dashboard" data-search="هوشمند خدمات دولت من"><span class="mono" aria-hidden="true">د</span><span class="name">دولت من</span></a></div>
         <div class="tile"><a href="https://amlak.mrud.ir/dashboard" data-search="املاک واسکان ملک اقامت محل خانه سکونت محل"><span class="mono" aria-hidden="true">ا</span><span class="name">املاک و اسکان</span></a></div>
         <div class="tile"><a href="https://kala.sfara.ir/account" data-search="سامانه کالابرگ"><span class="mono" aria-hidden="true">ک</span><span class="name">کالابرگ</span></a></div>
+        <div class="tile"><a href="https://hemayat.sfara.ir/" data-search="سامانه حمایت دامداران دام نهاده یارانه پشتیبانی امور دام hemayat"><span class="mono" aria-hidden="true">ح</span><span class="name">سامانه حمایت</span></a></div>
         <div class="tile"><a href="https://hamta.ntsw.ir/" data-search="سامانه همتا رجیستر"><span class="mono" aria-hidden="true">س</span><span class="name">سامانه همتا</span></a></div>
         <div class="tile"><a href="https://mail.iran.ir/mail/message?query=2&amp;page=1&amp;type=inbox" data-search="ایمیل ملی جیمیل نامه پیام صندوق ورودی"><span class="mono" aria-hidden="true">ا</span><span class="name">ایمیل ملی</span></a></div>
         <div class="tile"><a href="https://adliran.ir/" data-search="دولت ثنا عدل ایران"><span class="mono" aria-hidden="true">ث</span><span class="name">ثنا عدل ایران</span></a></div>
@@ -3154,20 +3170,27 @@ body {
   /* kind: tgju = نرخ مستقیم TGJU (بدون هیچ محاسبه‌ای — خواستهٔ نسخهٔ ۶۰)؛ bp = بازار معاملاتی بیت‌پین با
      جانشین TGJU؛ tse = نماد بورس (نسخهٔ ۶۵: kind idx با حذف شاخص کل حذف شد)
      tf = ضریب هم‌مقیاس‌سازی جانشین TGJU (ریال→تومان) — فقط برای تتر که واحد کارت تومان است */
+  /* نسخهٔ ۷۴ (خواستهٔ علی): چیدمانِ گروهیِ کارت‌ها — «دلار و تتر کنار هم؛ طلا و عیار و جهانی با هم؛
+     مس با فملی کنار هم و سهام با هم». ترتیبِ کارت‌ها دقیقاً همین آرایه است؛ بیت‌کوین (که در این
+     گروه‌بندی نامش نیامده بود) به آخرِ ردیف رفت. «صندوق طلای مفید» هم نامِ رسمیِ خودِ عیار است
+     (صندوق طلای عیار مفید در TSETMC) و کارتِ تازه‌ای لازم ندارد. */
+  /* نسخهٔ ۷۵ (خواستهٔ علی): نامِ کارتِ طلا «طلای داخلی» بود که با عددِ کامل و درصد در یک سطر، جا برای نام نمی‌ماند؛
+     به «طلا» کوتاه شد — همان نامی که خودِ علی صدا می‌زند — و «مس جهانی» به «مس» و «دلار تهران» هم به «دلار» کوتاه شد.
+     سرِ کارت همچنان: عددِ کامل + نامِ کامل + درصد؛ نوشتهٔ «تومان» هم از سطرِ سرِ کارت حذف شد (واحدِ دلار ماند). */
   var WATCH = [
-    { id: 'usdt',   name: 'دلار تهران', kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
+    { id: 'usdt',   name: 'دلار',   kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
     { id: 'usdtw',  name: 'تتر',        kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
-    { id: 'g18w',   name: 'طلای داخلی', kind: 'tgju', key: 'geram18',         div: 10, unit: 'تومان' },
+    { id: 'g18w',   name: 'طلا',    kind: 'tgju', key: 'geram18',         div: 10, unit: 'تومان' },
+    { id: 'ayar',   name: 'عیار',   kind: 'tse', ins: '34144395039913458', div: 10, unit: 'تومان' },
     { id: 'ons',    name: 'انس طلا',    kind: 'bp', mk: 'PAXG_USDT', key: 'ons',      div: 1,  unit: 'دلار' },
-    { id: 'cu',     name: 'مس جهانی',   kind: 'tgju', key: 'basemetal-london-copper', div: 1,  unit: 'دلار' },
-    { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
+    { id: 'cu',     name: 'مس',     kind: 'tgju', key: 'basemetal-london-copper', div: 1,  unit: 'دلار' },
     { id: 'famli',  name: 'فملی',   kind: 'tse', ins: '35425587644337450', div: 10, unit: 'تومان' },
     { id: 'nouri',  name: 'نوری',   kind: 'tse', ins: '19040514831923530', div: 10, unit: 'تومان' },
     { id: 'shaspa', name: 'شسپا',   kind: 'tse', ins: '49188729526980541', div: 10, unit: 'تومان' },
-    { id: 'ayar',   name: 'عیار',   kind: 'tse', ins: '34144395039913458', div: 10, unit: 'تومان' },
     { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
     { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
-    { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' }
+    { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' },
+    { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' }
   ];
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
@@ -3316,8 +3339,14 @@ body {
          فضای آزادشده به چارتِ کارت می‌رسد (۴۲→۶۰ پیکسل) */
       var head = el('span', 'wc-head'), nm = el('span', 'wc-name'), chg = el('span', 'wc-chg');
       var price = el('span', 'wc-price'), v = el('b', 'wc-v'), u = el('i', 'wc-u');
-      v.textContent = '—'; u.textContent = w.unit;
-      price.appendChild(v); price.appendChild(u);
+      v.textContent = '—';
+      /* نسخهٔ ۷۵ (خواستهٔ علی): «چون نام طلا و عدد به تومان و درصد در یک سطر نوشته میشه باعث شده نام نماد دیده نشه» —
+         نوشتهٔ «تومان» از ردیفِ سرِ کارت حذف شد؛ همهٔ کارت‌ها به‌طورِ پیش‌فرض تومان‌اند و این نوشته
+         جای نام را می‌فشرد (نامِ «طلای داخلی» له می‌شد). واحدِ غیرِ تومان — «دلار» روی انس طلا،
+         مس جهانی و بیت‌کوین — سرِ جایش ماند تا عددِ دلاری گمراه‌کننده نباشد؛ واحدِ کامل در سرِ
+         چارتِ تمام‌صفحه هم هست. */
+      price.appendChild(v);
+      if (w.unit !== 'تومان') { u.textContent = w.unit; price.appendChild(u); }
       nm.textContent = w.name;
       head.appendChild(price); head.appendChild(nm); head.appendChild(chg);
       var svg = document.createElementNS(SVGNS, 'svg');
@@ -3373,7 +3402,8 @@ body {
       else if (q.pct == null) { chg.textContent = ''; chg.className = 'wc-chg'; }
       else {
         chg.className = 'wc-chg ' + (q.pct >= 0 ? 'up' : 'down');
-        chg.textContent = (q.pct >= 0 ? '+' : '-') + Math.abs(q.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
+        /* نسخهٔ ۷۵: درصدِ روی کارت با حداکثر یک رقمِ اعشار — تا در کنارِ عددِ کامل و نام، سطرِ سرِ کارت همیشه جا شود؛ چارتِ تمام‌صفحه همان دو رقم را دارد */
+        chg.textContent = (q.pct >= 0 ? '+' : '-') + Math.abs(q.pct).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + '٪';
       }
       card.classList.toggle('stale', q.old || Date.now() - (q.ts || 0) > 30 * 60000);   /* نشانِ صادقانهٔ دیتای کهنه — نسخهٔ ۶۴ */
       card.setAttribute('title', 'چارتِ تمام‌صفحهٔ ' + w.name + ' — منبع: ' + (q.src || '') + (q.d ? '؛ دیتا به تاریخِ ' + faNum(q.d) : '') + '؛ آخرین دریافت: ' + tfmt(q.ts || Date.now()));
