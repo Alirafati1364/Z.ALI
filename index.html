@@ -576,6 +576,37 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
   font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 [data-theme="dark"] .count { background: hsl(var(--h) 40% 22%); color: hsl(var(--h) 70% 84%); }
+/* ── نسخهٔ ۷۸: سه‌گانهٔ کم‌کاربرد — تقویم، اوقات شرعی و دفترچه کنار هم در یک سطر ──
+   کارت‌های کوچکِ هم‌عرض؛ لمسِ هر کارت همان پنلِ کامل را زیرِ سطر باز می‌کند (هر بار یکی) */
+.trio-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+.trio-card {
+  appearance: none; -webkit-appearance: none;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 6px 8px;
+  border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  color: inherit; font: inherit; cursor: pointer;
+  transition: box-shadow .2s, transform .15s;
+  min-width: 0;
+}
+@media (hover: hover) { .trio-card:hover { box-shadow: var(--shadow-lift); } }
+.trio-card:active { transform: scale(.97); }
+.t-badge {
+  width: 27px; height: 27px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(140deg, hsl(var(--th) 85% 92%), hsl(var(--th) 65% 82%));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+  font-size: 13px; line-height: 1;
+}
+[data-theme="dark"] .t-badge { background: linear-gradient(140deg, hsl(var(--th) 45% 28%), hsl(var(--th) 50% 16%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.t-name { font-size: 12.5px; font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-sub { font-size: 10.5px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; color: hsl(var(--th) 45% 38%); }
+[data-theme="dark"] .t-sub { color: hsl(var(--th) 45% 72%); }
+.trio-card.on { border-color: hsl(var(--th) 55% 55%); box-shadow: inset 0 0 0 1px hsl(var(--th) 55% 55%), var(--shadow-soft); }
+/* پنلِ کاملِ سه‌گانه تا لمسِ کارت پنهان است (با !important تا هیچ قاعدهٔ display غالب نشود) */
+.panel.trio-sec[hidden] { display: none !important; }
 
 .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s ease; }
 .inner { min-height: 0; overflow: hidden; padding: 2px 0 0; }
@@ -1359,6 +1390,8 @@ body {
 
 <main>
   <!-- پنل «بازار در یک نگاه»: طبق خواستهٔ نسخهٔ ۵۷ همیشه باز است (کلاس collapsed ندارد).
+       نسخهٔ ۷۷ (خواستهٔ علی): «همیشه باز نشان داده بشه» — سرصفحه هم static شد؛ لمسِ سرصفحه یا
+       چیپِ ناوبری یا برگشتن به بالای صفحه هیچ‌وقت این پنل را جمع نمی‌کند.
        نسخهٔ ۶۵ (خواستهٔ علی): شاخص کل از همه‌جا حذف شد — کارت، چارت، کد و کشِ دستگاه؛
        و وضوح کندل‌ها: ترسیم دقیقِ بدنه و فتیله بر شبکهٔ پیکسلِ خودِ صفحه تا لبه‌ها روی
        گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند.
@@ -1372,11 +1405,11 @@ body {
        خوراکِ لحظه‌ای ساخته می‌شود) + ساعاتِ معاملاتِ سهام ۹:۰۰–۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰–۱۸:۰۰
        + بازهٔ ۹ ماهه + نمودارِ خطیِ پررنگ‌تر با نقطهٔ پایانی -->
   <section class="panel cat" id="c-watch" style="--h:168">
-    <button class="cat-head" type="button" aria-expanded="true" aria-controls="watchBody">
+    <div class="cat-head static">
       <span class="badge" aria-hidden="true">📊</span>
       <span class="cat-name">بازار در یک نگاه</span>
       <span class="count" id="watchTime" title="آخرین به‌روزرسانی قیمت‌ها">—</span>
-    </button>
+    </div>
     <div class="body" id="watchBody"><div class="inner">
       <div class="watch-meta">
         <span class="wm-status">کندلِ تعدیل‌شدهٔ بورس + کندلِ زندهٔ سه‌منبعیِ امروز — لمسِ کارت: چارتِ تمام‌صفحه با بزرگ‌نمایی</span>
@@ -1388,7 +1421,27 @@ body {
   </section>
 
 
-  <section class="panel calpanel collapsed" id="mcal" style="--h:222">
+  <!-- نسخهٔ ۷۸ (خواستهٔ علی): تقویم، اوقات شرعی و دفترچه — سه پنلِ کم‌کاربرد — کوچک شدند و کنار هم
+       در یک سطر می‌آیند؛ لمسِ هر کارت همان پنلِ کامل را زیرِ سطر باز می‌کند (هر بار یکی) و
+       لمسِ دوبارهٔ همان کارت یا سرصفحهٔ پنلِ باز، آن را جمع می‌کند -->
+  <div class="trio-row" id="trioRow" role="group" aria-label="تقویم، اوقات شرعی و دفترچه">
+    <button class="trio-card" type="button" data-sec="mcal" style="--th:222" aria-expanded="false" aria-controls="mcal">
+      <span class="t-badge" aria-hidden="true">🗓️</span>
+      <span class="t-name">تقویم</span>
+      <span class="t-sub" id="trioCalSub">—</span>
+    </button>
+    <button class="trio-card" type="button" data-sec="owq" style="--th:150" aria-expanded="false" aria-controls="owq">
+      <span class="t-badge" aria-hidden="true">🕌</span>
+      <span class="t-name">اوقات شرعی</span>
+      <span class="t-sub" id="trioOwqSub">—</span>
+    </button>
+    <button class="trio-card" type="button" data-sec="notePanel" style="--th:40" aria-expanded="false" aria-controls="notePanel">
+      <span class="t-badge" aria-hidden="true">📝</span>
+      <span class="t-name">دفترچه</span>
+      <span class="t-sub" id="trioNoteSub">—</span>
+    </button>
+  </div>
+  <section class="panel calpanel collapsed trio-sec" id="mcal" style="--h:222" hidden>
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🗓️</span>
       <span class="cat-name">تقویم</span>
@@ -1426,7 +1479,7 @@ body {
     </div></div>
   </section>
 
-  <section class="panel owq collapsed" id="owq">
+  <section class="panel owq collapsed trio-sec" id="owq" hidden>
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🕌</span>
       <span class="cat-name">اوقات شرعی مشهد</span>
@@ -1446,7 +1499,7 @@ body {
     </div></div>
   </section>
 
-  <section class="panel cat note-panel collapsed" id="notePanel" style="--h:210">
+  <section class="panel cat note-panel collapsed trio-sec" id="notePanel" style="--h:210" hidden>
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-notes">
       <span class="badge" aria-hidden="true">📝</span>
       <span class="cat-name">دفترچهٔ من — کارها و یادداشت</span>
@@ -2360,7 +2413,9 @@ body {
       document.body.classList.add('nav-render');
       /* گروه مقصد از پیش باز شود: هم ارتفاع صفحه درست حساب می‌شود هم چشمک روی محتوای واقعی می‌افتد */
       c.classList.remove('collapsed');
-      autoOpened[c.id] = true;
+      /* نسخهٔ ۷۷: پنلِ بازار همیشه باز است؛ در autoOpened ثبتش نکن تا closeAutoOpened هنگام
+         برگشتنِ به بالای صفحه آن را جمع نکند */
+      if (c.id !== 'c-watch') autoOpened[c.id] = true;
       var chHead = $('.cat-head', c); if (chHead) chHead.setAttribute('aria-expanded', 'true');
       void document.body.offsetHeight;
       syncBar();
@@ -2437,7 +2492,8 @@ body {
     });
   }
   $$('#cats .panel.cat').forEach(function (sec) { var h = $('.cat-head', sec); if (h) makeFold(h, sec); });
-  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#c-watch', '.cat-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
+  /* نسخهٔ ۷۷ (خواستهٔ علی): «#c-watch» از فهرستِ جمع‌شدنی‌ها حذف شد — پنلِ بازار همیشه باز است */
+  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
     var sec = $(p[0]); if (!sec) return;
     var h = $(p[1], sec); if (!h) return;
     makeFold(h, sec);
@@ -2856,6 +2912,8 @@ body {
       cnt.hidden = !tasks.length;
       $('#taskClear').hidden = !tasks.some(function (t) { return t.d; });
       $('#taskEmpty').hidden = !!tasks.length;
+      var tN = $('#trioNoteSub');   /* نسخهٔ ۷۸: خلاصهٔ کارتِ کوچکِ دفترچه */
+      if (tN) tN.textContent = left ? fa(left) + ' کار باز' : (tasks.length ? 'همه انجام شد' : 'خالی است');
     }
     $('#taskForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -2946,6 +3004,53 @@ body {
     });
     var bkBtn = $('#noteBackup');
     if (bkBtn) bkBtn.addEventListener('click', function () { noteBackupFile(); });
+  })();
+
+  /* ── نسخهٔ ۷۸ (خواستهٔ علی): «از آنجا که کاراییِ تقویم و دفترچه یادداشت و اوقات شرعی کمتر است،
+     سه‌تاشون را کوچک کن، کنار هم در یک سطر دیده بشن» —
+     سه پنلِ کم‌کاربرد به سه کارتِ کوچکِ هم‌عرض در یک سطر تبدیل شدند و پنلِ کاملِ هرکدام از دید
+     پنهان است. لمسِ هر کارت همان پنل را زیرِ سطر باز می‌کند (هر بار فقط یکی)، لمسِ دوبارهٔ همان
+     کارت یا سرصفحهٔ پنلِ باز، جمعش می‌کند. کارت‌ها زنده‌اند: تاریخِ امروز، اذانِ بعدی و تعدادِ
+     کارهای باز روی خودِ کارت تازه می‌شوند (به‌روزرسانی از حلقهٔ اوقات شرعی و دفترچه می‌آید). */
+  (function () {
+    var TRIO_IDS = ['mcal', 'owq', 'notePanel'];
+    function cardOf(id) { return document.querySelector('.trio-card[data-sec="' + id + '"]'); }
+    function closeAll() {
+      TRIO_IDS.forEach(function (id) {
+        var s = document.getElementById(id), c = cardOf(id);
+        if (s) s.hidden = true;
+        if (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+    function toggle(id) {
+      var s = document.getElementById(id), c = cardOf(id);
+      if (!s || !c) return;
+      var wasOpen = !s.hidden;
+      closeAll();
+      if (wasOpen) return;   /* لمسِ دوبارهٔ همان کارت: جمع شود */
+      if (id === 'mcal' && (!jFmt || !monFmt)) return;   /* تقویم شمسی در این دستگاه پشتیبانی نمی‌شود */
+      s.hidden = false;
+      s.classList.remove('collapsed');   /* پنل کامل باز شود، نه فقط سرصفحه */
+      var h = s.querySelector('.cat-head');
+      if (h) h.setAttribute('aria-expanded', 'true');
+      c.classList.add('on'); c.setAttribute('aria-expanded', 'true');
+      try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+    $$('.trio-card').forEach(function (c) {
+      c.addEventListener('click', function () { toggle(c.getAttribute('data-sec')); });
+    });
+    /* سرصفحهٔ پنلِ باز = جمع‌کردن (تقویم و اوقات شرعی سرصفحهٔ static دارند؛ شنوندهٔ سرصفحهٔ دفترچه
+       اول کلاسِ جمع‌شدن را عوض می‌کند، بعد این شنونده پنهان می‌کند — باز شدنِ بعدی دوباره باز می‌شود) */
+    TRIO_IDS.forEach(function (id) {
+      var s = document.getElementById(id), h = s ? s.querySelector('.cat-head') : null;
+      if (h) h.addEventListener('click', function () { closeAll(); });
+    });
+    function paintCalSub() {
+      var t = $('#trioCalSub');
+      if (t) t.textContent = dayText(Date.now());   /* «دوشنبه ۲۴ آذر» */
+    }
+    paintCalSub();
+    setInterval(paintCalSub, 60000);
   })();
 
   /* ── ابزارهای دریافت داده (مشترک پنل بازار) ── */
@@ -3184,9 +3289,16 @@ body {
      محاسبه‌ای (فلسفهٔ نسخهٔ ۶۰)؛ هر ۸ بازار در ۱۴۰۴/۰۹/۲۴ زنده واکشی و تایید شد. برای ارزهایی که
      قیمتشان زیرِ یک دلار است (سویی، آکاش، میپل، تراک، رندر) نمایشِ عدد تا ۴ رقمِ اعشار می‌رود تا
      تغییرِ روزانه در کارت و چارت دیده شود (تا قبل: ۲ رقم). */
+  /* نسخهٔ ۷۷ (خواستهٔ علی): «اسامی رمز ارزها را به انگلیسی یا مخفف بنویس» — همهٔ کارت‌های
+     رمزارز نامِ لاتینِ تیکری گرفتند: USDT، BTC، ETH، SOL، SUI، TAO، RENDER، AKT؛ فقط «انس طلا»
+     سرِ جایش ماند (طلاست، نه رمزارز). خواستهٔ «TAO اگر نیست اضافه‌اش کن» از قبل برقرار بود —
+     کارتِ TAO (بیت‌تنسورِ نسخهٔ ۷۶) در لیست است و حالا با نامِ خودش دیده می‌شود.
+     «دو تا رمز ارز آخر حذف کن»: میپل (SYRUP) و تراک (TRAC) از لیست حذف شدند.
+     و «پنل بالای صفحه همیشه باز نشان داده بشه»: سرصفحهٔ «بازار در یک نگاه» static شد —
+     لمسِ سرصفحه، ناوبریِ چیپ و برگشتنِ به بالای صفحه هیچ‌کدام پنل را جمع نمی‌کنند. */
   var WATCH = [
     { id: 'usdt',   name: 'دلار',   kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
-    { id: 'usdtw',  name: 'تتر',        kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
+    { id: 'usdtw',  name: 'USDT',       kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
     { id: 'g18w',   name: 'طلا',    kind: 'tgju', key: 'geram18',         div: 10, unit: 'تومان' },
     { id: 'ayar',   name: 'عیار',   kind: 'tse', ins: '34144395039913458', div: 10, unit: 'تومان' },
     { id: 'ons',    name: 'انس طلا',    kind: 'bp', mk: 'PAXG_USDT', key: 'ons',      div: 1,  unit: 'دلار' },
@@ -3197,16 +3309,14 @@ body {
     { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
     { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
     { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' },
-    { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
-    /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ (به ترتیبِ ارزشِ بازار، بعد از بیت‌کوین) ── */
-    { id: 'eth',    name: 'اتریوم',     kind: 'bp', mk: 'ETH_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'sol',    name: 'سولانا',     kind: 'bp', mk: 'SOL_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'sui',    name: 'سویی',       kind: 'bp', mk: 'SUI_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'tao',    name: 'تنسور',      kind: 'bp', mk: 'TAO_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'render', name: 'رندر',       kind: 'bp', mk: 'RENDER_USDT', div: 1,  unit: 'دلار' },
-    { id: 'akt',    name: 'آکاش',       kind: 'bp', mk: 'AKT_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'syrup',  name: 'میپل',       kind: 'bp', mk: 'SYRUP_USDT',  div: 1,  unit: 'دلار' },
-    { id: 'trac',   name: 'تراک',       kind: 'bp', mk: 'TRAC_USDT',   div: 1,  unit: 'دلار' }
+    { id: 'btc',    name: 'BTC',        kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
+    /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ — نام‌ها از نسخهٔ ۷۷ تیکرِ لاتین است ── */
+    { id: 'eth',    name: 'ETH',        kind: 'bp', mk: 'ETH_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'sol',    name: 'SOL',        kind: 'bp', mk: 'SOL_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'sui',    name: 'SUI',        kind: 'bp', mk: 'SUI_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'tao',    name: 'TAO',        kind: 'bp', mk: 'TAO_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'render', name: 'RENDER',     kind: 'bp', mk: 'RENDER_USDT', div: 1,  unit: 'دلار' },
+    { id: 'akt',    name: 'AKT',        kind: 'bp', mk: 'AKT_USDT',    div: 1,  unit: 'دلار' }
   ];
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
@@ -3233,6 +3343,10 @@ body {
   try { if (!store.get('watch_v65_clean', '')) {   /* نسخهٔ ۶۵: شاخص کل از همه‌جا حذف شد — دادهٔ کهنهٔ کش‌شده‌اش هم یک‌بار از دستگاه پاک شود */
     delete wCache.quotes.tsex; delete wCache.hists.tsex; delete wCache.snaps.tsex;
     wDirty = true; store.set('watch_v65_clean', '1');
+  } } catch (e) {}
+  try { if (!store.get('watch_v77_clean', '')) {   /* نسخهٔ ۷۷: میپل و تراک از لیست حذف شدند — کشِ دستگاه‌شان هم یک‌بار پاک شود */
+    ['syrup', 'trac'].forEach(function (id) { delete wCache.quotes[id]; delete wCache.hists[id]; delete wCache.snaps[id]; });
+    wDirty = true; store.set('watch_v77_clean', '1');
   } } catch (e) {}
   /* ── دیده‌بانِ رابین (نسخهٔ ۶۷): نمادهای شخصیِ علی — دقیقاً همان ماشینِ کارت‌های بورس
      (قیمتِ لحظه‌ای + تاریخچهٔ تعدیل‌شدهٔ نسخهٔ ۶۶). اتصالِ مستقیم به api.rabin.ir از مرورگر
@@ -4575,6 +4689,11 @@ body {
     });
     var pill = $('#owqNext');
     if (pill) { pill.hidden = false; pill.textContent = next.label + ' · ' + hm(next.ts - now); }
+    var tOwq = $('#trioOwqSub');   /* نسخهٔ ۷۸: خلاصهٔ کارتِ کوچکِ اوقات شرعی */
+    if (tOwq) {
+      var OSHORT = { 'اذان صبح': 'صبح', 'طلوع آفتاب': 'طلوع', 'اذان ظهر': 'ظهر', 'اذان عصر': 'عصر', 'غروب آفتاب': 'غروب', 'اذان مغرب': 'مغرب', 'نیمه‌شب شرعی': 'نیمه‌شب', 'اذان صبح فردا': 'صبح فردا' };
+      tOwq.textContent = (OSHORT[next.label] || next.label) + ' · ' + tfmt(next.ts);
+    }
     /* یادآور اذان: در لحظهٔ هر اذان یک توست کوتاه */
     OWQ_ALARM.forEach(function (k) {
       var r = rows.filter(function (x) { return x.k === k; })[0];
