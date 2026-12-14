@@ -3177,6 +3177,13 @@ body {
   /* نسخهٔ ۷۵ (خواستهٔ علی): نامِ کارتِ طلا «طلای داخلی» بود که با عددِ کامل و درصد در یک سطر، جا برای نام نمی‌ماند؛
      به «طلا» کوتاه شد — همان نامی که خودِ علی صدا می‌زند — و «مس جهانی» به «مس» و «دلار تهران» هم به «دلار» کوتاه شد.
      سرِ کارت همچنان: عددِ کامل + نامِ کامل + درصد؛ نوشتهٔ «تومان» هم از سطرِ سرِ کارت حذف شد (واحدِ دلار ماند). */
+  /* نسخهٔ ۷۶ (خواستهٔ علی): «اتریوم و سولانا و این عکس به لیست قیمت‌ها اضافه کن» — با دو اسکرین‌شاتِ
+     معرفیِ ارزهای هوش مصنوعی: تنسور (TAO/Bittensor)، سویی (SUI)، آکاش (AKT/Akash)، رندر (RENDER)،
+     میپل (SYRUP/Maple) و تراک (TRAC/اوریجین‌تریل). هر ۸ کارتِ تازه دقیقاً مثل بیت‌کوین از بازارِ
+     معاملاتیِ خودشان روی بیت‌پین (جفتِ USDT) تغذیه می‌شوند — قیمتِ واقعیِ معاملات، بدونِ هیچ
+     محاسبه‌ای (فلسفهٔ نسخهٔ ۶۰)؛ هر ۸ بازار در ۱۴۰۴/۰۹/۲۴ زنده واکشی و تایید شد. برای ارزهایی که
+     قیمتشان زیرِ یک دلار است (سویی، آکاش، میپل، تراک، رندر) نمایشِ عدد تا ۴ رقمِ اعشار می‌رود تا
+     تغییرِ روزانه در کارت و چارت دیده شود (تا قبل: ۲ رقم). */
   var WATCH = [
     { id: 'usdt',   name: 'دلار',   kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
     { id: 'usdtw',  name: 'تتر',        kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
@@ -3190,7 +3197,16 @@ body {
     { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
     { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
     { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' },
-    { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' }
+    { id: 'btc',    name: 'بیت‌کوین',   kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
+    /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ (به ترتیبِ ارزشِ بازار، بعد از بیت‌کوین) ── */
+    { id: 'eth',    name: 'اتریوم',     kind: 'bp', mk: 'ETH_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'sol',    name: 'سولانا',     kind: 'bp', mk: 'SOL_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'sui',    name: 'سویی',       kind: 'bp', mk: 'SUI_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'tao',    name: 'تنسور',      kind: 'bp', mk: 'TAO_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'render', name: 'رندر',       kind: 'bp', mk: 'RENDER_USDT', div: 1,  unit: 'دلار' },
+    { id: 'akt',    name: 'آکاش',       kind: 'bp', mk: 'AKT_USDT',    div: 1,  unit: 'دلار' },
+    { id: 'syrup',  name: 'میپل',       kind: 'bp', mk: 'SYRUP_USDT',  div: 1,  unit: 'دلار' },
+    { id: 'trac',   name: 'تراک',       kind: 'bp', mk: 'TRAC_USDT',   div: 1,  unit: 'دلار' }
   ];
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
@@ -3397,7 +3413,8 @@ body {
     var vb = $('.wc-v', card), chg = $('.wc-chg', card), svg = $('.wc-spark', card);
     if (q && isFinite(q.v) && q.v > 0) {
       var t = q.v / w.div;
-      vb.textContent = t.toLocaleString('fa-IR', { maximumFractionDigits: t < 1000 ? 2 : 0 });
+      /* نسخهٔ ۷۶: زیرِ ۱ واحد تا ۴ رقمِ اعشار — میپلِ ۰٫۰۷۵ و آکاشِ ۰٫۴۰ با ۲ رقم همیشه گرد و بی‌تغییر دیده می‌شدند */
+      vb.textContent = t.toLocaleString('fa-IR', { maximumFractionDigits: t < 1 ? 4 : t < 1000 ? 2 : 0 });
       if (q.old) { chg.textContent = 'قدیمی'; chg.className = 'wc-chg old'; }
       else if (q.pct == null) { chg.textContent = ''; chg.className = 'wc-chg'; }
       else {
@@ -3685,13 +3702,18 @@ body {
       }).then(function () { return pause(300); });
     });
     jobs.push(tchain);
-    /* ۲) تتر/انس طلا/بیت‌کوین: بازار معاملاتی بیت‌پین (بدون فیلترشکن)؛ جانشین: خوراک TGJU با هم‌مقیاس‌سازی ریال→تومان */
+    /* ۲) رمزارزها: بازار معاملاتی بیت‌پین (بدون فیلترشکن)؛ جانشینِ TGJU فقط برای کارتِ تومانیِ تتر.
+       نسخهٔ ۷۶: کارتِ دلاری جانشینِ ریالیِ TGJU ندارد — نرخِ ریالی زیرِ برچسبِ «دلار» دادهٔ
+       گمراه‌کننده است (همان صادق‌بودنی که فلسفهٔ نسخهٔ ۶۰ است)؛ اگر بیت‌پین از خطِ کاربر جواب
+       ندهد، کارت صادقانه خطا نشان می‌دهد تا بیت‌پین برگردد. */
     WATCH.forEach(function (w) {
       if (w.kind !== 'bp') return;
       jobs.push(bpQuote(w).then(function (r) { gotQuote(w, r, 'BITPIN'); }, function (e) {
+        if (w.unit !== 'تومان') { fail(w, e); return; }
         return tgjuQuote(w.key).then(function (r) { gotQuote(w, { v: r.v * (w.tf || 1), pct: r.pct }, 'TGJU'); }, function () { fail(w, e); });
       }));
       if (stale[w.id]) jobs.push(bpHist(w).then(function (rows) { gotHist(w, rows); }, function (e) {
+        if (w.unit !== 'تومان') { fail(w, e); return; }
         return tgjuHist(w.key).then(function (rows) { gotHist(w, histTf(w, rows)); }, function () { fail(w, e); });
       }));
     });
@@ -3916,7 +3938,8 @@ body {
       '<span>کمترینِ بازه: <b>' + cmFmt(lo) + '</b></span>' +
       (stTxt ? '<span class="mk-status">' + stTxt + '</span>' : '');
   }
-  function cmFmt(v) { return v.toLocaleString('fa-IR', { maximumFractionDigits: v < 1000 ? 2 : 0 }); }
+  /* نسخهٔ ۷۶: زیرِ ۱ واحد تا ۴ رقمِ اعشار — هم‌قاعده با کارتِ پنل بازار */
+  function cmFmt(v) { return v.toLocaleString('fa-IR', { maximumFractionDigits: v < 1 ? 4 : v < 1000 ? 2 : 0 }); }
   function cmRgba(hex, a) { var v = parseInt(hex.slice(1), 16); return 'rgba(' + ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255) + ',' + a + ')'; }
   /* ── وضعیتِ بازارِ امروز (نسخهٔ ۶۹ — اطلاعِ علی از ساعاتِ معاملات):
      سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰؛ صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰؛ پنجشنبه و جمعه تعطیل.
