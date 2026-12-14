@@ -605,8 +605,37 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
 .t-sub { font-size: 10.5px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; color: hsl(var(--th) 45% 38%); }
 [data-theme="dark"] .t-sub { color: hsl(var(--th) 45% 72%); }
 .trio-card.on { border-color: hsl(var(--th) 55% 55%); box-shadow: inset 0 0 0 1px hsl(var(--th) 55% 55%), var(--shadow-soft); }
-/* پنلِ کاملِ سه‌گانه تا لمسِ کارت پنهان است (با !important تا هیچ قاعدهٔ display غالب نشود) */
-.panel.trio-sec[hidden] { display: none !important; }
+/* نسخهٔ ۷۹: پنلِ کاملِ کارت‌ها تا لمسِ کارت پنهان است (با !important تا هیچ قاعدهٔ display غالب نشود) */
+.panel.dash-sec[hidden], .fav-panel.dash-sec[hidden] { display: none !important; }
+.dash-card[hidden] { display: none !important; }
+/* ── نسخهٔ ۷۹ (خواستهٔ علی): میزکارِ هوشمند — همهٔ کارت‌ها مثلِ سه‌گانه، کوچک و کنار هم؛
+   چیدمانِ مصرف‌محور: پرکاربردی‌ها بالاتر (دکمهٔ ✨ بینِ «هوشمند» و «پیش‌فرض» سوئیچ می‌کند) ── */
+.dash { margin: 12px 0 4px; --h: 210; }
+.dash-cap { display: flex; align-items: center; gap: 8px; padding: 0 4px 8px; }
+.dc-t { font-size: 12.5px; font-weight: 800; color: hsl(var(--h) 45% 32%); }
+[data-theme="dark"] .dc-t { color: hsl(var(--h) 45% 74%); }
+.dc-hint { flex: 1; min-width: 0; font-size: 10px; font-weight: 600; opacity: .55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-sort {
+  appearance: none; -webkit-appearance: none; flex: none;
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid hsl(var(--h) 45% 80%); background: hsl(var(--h) 70% 94%);
+  color: hsl(var(--h) 55% 30%); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  transition: transform .15s;
+}
+[data-theme="dark"] .dc-sort { background: hsl(var(--h) 40% 20%); border-color: hsl(var(--h) 40% 34%); color: hsl(var(--h) 50% 76%); }
+.dc-sort:active { transform: scale(.96); }
+.dash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .dash-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dash-card .t-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+.dash-card .t-sub { white-space: normal; line-height: 1.25; }   /* زیرنویسِ دومخطی: USDT و BTC با هم روی کارتِ بازار */
+body.searching .dash { display: none; }
+/* ── نسخهٔ ۸۰ (خواستهٔ علی): «نمیشه پنل همونجا که هست باز بشه؟» — پنلِ کاملِ هر کارت دیگر زیرِ
+   کلِ میزکار باز نمی‌شود؛ درست بعد از همان کارتِ لمس‌شده داخلِ گرید باز می‌شود و صفحه پرش ندارد.
+   dense: بقیهٔ کارت‌های همان سطر جای خالی را پر می‌کنند تا سطرِ کارت کامل بماند و پنل زیرِ آن بیاید ── */
+.dash-grid { grid-auto-flow: row dense; overflow-anchor: none; }   /* نسخهٔ ۸۰: لنگرِ اسکرول مرورگر با جابه‌جاییِ پنل کاری نداشته باشد */
+.dash-grid > .dash-inline { grid-column: 1 / -1; margin: 2px 0 4px; animation: dashIn .22s ease; }
+@keyframes dashIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s ease; }
 .inner { min-height: 0; overflow: hidden; padding: 2px 0 0; }
@@ -1326,10 +1355,10 @@ body {
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
 </svg>
 
-<header class="hero hdr collapsed" id="hdr">
+<header class="hero hdr" id="hdr">
   <span class="orb o1" aria-hidden="true"></span>
   <span class="orb o2" aria-hidden="true"></span>
-  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrBody" aria-label="بازکردن یا بستن پنل خوش‌آمد">
+  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="true" aria-controls="hdrBody" aria-label="بازکردن یا بستن پنل خوش‌آمد">
     <span class="g2" id="g2">علی جان، خوش آمدید</span>
   </button>
   <div class="body" id="hdrBody"><div class="inner">
@@ -1389,9 +1418,10 @@ body {
 </div>
 
 <main>
-  <!-- پنل «بازار در یک نگاه»: طبق خواستهٔ نسخهٔ ۵۷ همیشه باز است (کلاس collapsed ندارد).
-       نسخهٔ ۷۷ (خواستهٔ علی): «همیشه باز نشان داده بشه» — سرصفحه هم static شد؛ لمسِ سرصفحه یا
-       چیپِ ناوبری یا برگشتن به بالای صفحه هیچ‌وقت این پنل را جمع نمی‌کند.
+  <!-- پنل «بازار در یک نگاه»: تا نسخهٔ ۷۷ همیشه باز بود؛ نسخهٔ ۷۹ (خواستهٔ علی): «با تمام کارتها
+       همین کارو بکن حتی با بازار در یک نگاه» — پنل هم به کارتِ کوچکِ میزکار تبدیل شد و از دید
+       پنهان است؛ کارتِ آن خلاصهٔ زندهٔ تتر و بیت‌کوین را نشان می‌دهد و لمسش پنلِ کامل را زیرِ
+       میزکار باز می‌کند (لمسِ دوباره یا سرصفحه، جمعش می‌کند).
        نسخهٔ ۶۵ (خواستهٔ علی): شاخص کل از همه‌جا حذف شد — کارت، چارت، کد و کشِ دستگاه؛
        و وضوح کندل‌ها: ترسیم دقیقِ بدنه و فتیله بر شبکهٔ پیکسلِ خودِ صفحه تا لبه‌ها روی
        گوشی‌های پرتراکم مثل گلکسی M13 تیز و شفاف باشند.
@@ -1404,7 +1434,22 @@ body {
        نسخهٔ ۶۹: کندلِ زندهٔ امروز (میزبانِ تاریخچه فقط روزهای بسته‌شده را می‌دهد — کندلِ امروز از
        خوراکِ لحظه‌ای ساخته می‌شود) + ساعاتِ معاملاتِ سهام ۹:۰۰–۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰–۱۸:۰۰
        + بازهٔ ۹ ماهه + نمودارِ خطیِ پررنگ‌تر با نقطهٔ پایانی -->
-  <section class="panel cat" id="c-watch" style="--h:168">
+  <!-- نسخهٔ ۷۹ (خواستهٔ علی): «سه‌گانهٔ کم‌کاربرد خیلی قشنگ شد؛ حالا خوبه که با تمام کارتها همین
+       کارو بکن، حتی با بازار در یک نگاه، با مرتب‌سازی هوشمند و پیشرفته» — میزکارِ هوشمند:
+       همهٔ پنل‌ها به کارت‌های کوچکِ هم‌عرض تبدیل شدند و در این گرید کنارِ هم می‌نشینند؛ کارت‌ها
+       خلاصهٔ زنده دارند (تاریخ، اذانِ بعدی، کارهای باز، شمارِ لینک‌ها و قیمتِ تتر/بیت‌کوین) و
+       ترتیب‌شان بر اساسِ استفادهٔ خودِ علی چیده می‌شود: هر پنلی که بیشتر باز شود، در باز شدنِ       بعدی بالاتر می‌نشیند (دکمهٔ ✨ بینِ چیدمانِ هوشمند و پیش‌فرض سوئیچ می‌کند). لمسِ هر کارت
+       همان پنل را — از نسخهٔ ۸۰ — درست بعد از همان کارت داخلِ گرید باز می‌کند، بدونِ پرشِ صفحه؛
+       هر بار فقط یکی؛ لمسِ دوباره یا سرصفحه، جمعش می‌کند و پنل به خانهٔ اصلی‌اش برمی‌گردد -->
+  <div class="dash" id="dash">
+    <div class="dash-cap">
+      <span class="dc-t">میزکار</span>
+      <span class="dc-hint" id="dashHint">پرکاربردی‌ها بالای میزکار</span>
+      <button class="dc-sort" id="dashSortBtn" type="button" aria-pressed="true" title="سوئیچ بینِ چیدمانِ هوشمند (پرکاربردی‌ها بالا) و چیدمانِ پیش‌فرض"><span aria-hidden="true">✨</span><span id="dashSortLb">هوشمند</span></button>
+    </div>
+    <div class="dash-grid" id="dashGrid" role="group" aria-label="میزکار — همهٔ بخش‌ها"></div>
+  </div>
+  <section class="panel cat dash-sec" id="c-watch" style="--h:168" hidden>
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">📊</span>
       <span class="cat-name">بازار در یک نگاه</span>
@@ -1421,27 +1466,9 @@ body {
   </section>
 
 
-  <!-- نسخهٔ ۷۸ (خواستهٔ علی): تقویم، اوقات شرعی و دفترچه — سه پنلِ کم‌کاربرد — کوچک شدند و کنار هم
-       در یک سطر می‌آیند؛ لمسِ هر کارت همان پنلِ کامل را زیرِ سطر باز می‌کند (هر بار یکی) و
-       لمسِ دوبارهٔ همان کارت یا سرصفحهٔ پنلِ باز، آن را جمع می‌کند -->
-  <div class="trio-row" id="trioRow" role="group" aria-label="تقویم، اوقات شرعی و دفترچه">
-    <button class="trio-card" type="button" data-sec="mcal" style="--th:222" aria-expanded="false" aria-controls="mcal">
-      <span class="t-badge" aria-hidden="true">🗓️</span>
-      <span class="t-name">تقویم</span>
-      <span class="t-sub" id="trioCalSub">—</span>
-    </button>
-    <button class="trio-card" type="button" data-sec="owq" style="--th:150" aria-expanded="false" aria-controls="owq">
-      <span class="t-badge" aria-hidden="true">🕌</span>
-      <span class="t-name">اوقات شرعی</span>
-      <span class="t-sub" id="trioOwqSub">—</span>
-    </button>
-    <button class="trio-card" type="button" data-sec="notePanel" style="--th:40" aria-expanded="false" aria-controls="notePanel">
-      <span class="t-badge" aria-hidden="true">📝</span>
-      <span class="t-name">دفترچه</span>
-      <span class="t-sub" id="trioNoteSub">—</span>
-    </button>
-  </div>
-  <section class="panel calpanel collapsed trio-sec" id="mcal" style="--h:222" hidden>
+  <!-- کارت‌های کوچکِ میزکار (تقویم، اوقات شرعی، دفترچه، سنجاق‌شده‌ها و همهٔ دسته‌ها) از نسخهٔ ۷۹
+       بالای صفحه، پیش از پنل بازار ساخته می‌شوند -->
+  <section class="panel calpanel collapsed dash-sec" id="mcal" style="--h:222" hidden>
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🗓️</span>
       <span class="cat-name">تقویم</span>
@@ -1479,7 +1506,7 @@ body {
     </div></div>
   </section>
 
-  <section class="panel owq collapsed trio-sec" id="owq" hidden>
+  <section class="panel owq collapsed dash-sec" id="owq" hidden>
     <div class="cat-head static">
       <span class="badge" aria-hidden="true">🕌</span>
       <span class="cat-name">اوقات شرعی مشهد</span>
@@ -1499,7 +1526,7 @@ body {
     </div></div>
   </section>
 
-  <section class="panel cat note-panel collapsed trio-sec" id="notePanel" style="--h:210" hidden>
+  <section class="panel cat note-panel collapsed dash-sec" id="notePanel" style="--h:210" hidden>
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-notes">
       <span class="badge" aria-hidden="true">📝</span>
       <span class="cat-name">دفترچهٔ من — کارها و یادداشت</span>
@@ -1523,7 +1550,7 @@ body {
     </div></div>
   </section>
 
-  <section class="fav-panel collapsed" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
+  <section class="fav-panel collapsed dash-sec" id="favPanel" aria-label="سایت‌های سنجاق‌شده" hidden>
     <div class="fav-head">📌 سایت‌های موردعلاقه</div>
     <div class="body" id="favBody"><div class="inner">
     <div class="fav-grid" id="favGrid"></div>
@@ -1531,7 +1558,7 @@ body {
   </section>
 
   <div id="cats">
-    <section class="panel cat collapsed" id="c-mine" data-h="150" data-total="0" style="--h:150" hidden>
+    <section class="panel cat collapsed dash-sec" id="c-mine" data-h="150" data-total="0" style="--h:150" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-mine">
         <span class="badge" aria-hidden="true">⭐</span>
         <span class="cat-name">لینک‌های من</span>
@@ -1539,7 +1566,7 @@ body {
       </button>
       <div class="body" id="b-mine"><div class="inner"><div class="grid"></div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-bank" data-h="222" data-total="20" style="--h:222">
+    <section class="panel cat collapsed dash-sec" id="c-bank" data-h="222" data-total="20" style="--h:222" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-bank">
         <span class="badge" aria-hidden="true">💳</span>
         <span class="cat-name">شبکه بانکی</span>
@@ -1568,7 +1595,7 @@ body {
         <div class="tile"><a href="https://user.imerat.ir/#!/login" data-search="مرآت بانک "><span class="mono" aria-hidden="true">م</span><span class="name">مرآت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-bourse" data-h="140" data-total="35" style="--h:140">
+    <section class="panel cat collapsed dash-sec" id="c-bourse" data-h="140" data-total="35" style="--h:140" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-bourse">
         <span class="badge" aria-hidden="true">📈</span>
         <span class="cat-name">بورس و کارگزاری</span>
@@ -1612,7 +1639,7 @@ body {
         <div class="tile"><a href="https://rahavard365.com/asset/1560/chart" data-search="بورس نمودار رهاورد ارز نمودار طلا شاخص چارت"><span class="mono" aria-hidden="true">ر</span><span class="name">رهاورد ۳۶۵</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-operators" data-h="18" data-total="9" style="--h:18">
+    <section class="panel cat collapsed dash-sec" id="c-operators" data-h="18" data-total="9" style="--h:18" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-operators">
         <span class="badge" aria-hidden="true">📶</span>
         <span class="cat-name">اپراتورها</span>
@@ -1630,7 +1657,7 @@ body {
         <div class="tile"><a href="https://internet.tci.ir/panel/" data-search="اپراتور مخابرات اینترنت adsl 2020 تلفن۲۰۲۰"><span class="mono" aria-hidden="true">ا</span><span class="name">اینترنت مخابرات</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-travel" data-h="190" data-total="5" style="--h:190">
+    <section class="panel cat collapsed dash-sec" id="c-travel" data-h="190" data-total="5" style="--h:190" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-travel">
         <span class="badge" aria-hidden="true">🗺️</span>
         <span class="cat-name">نقشه، سفر و حمل‌ونقل</span>
@@ -1644,7 +1671,7 @@ body {
         <div class="tile"><a href="https://app.snapp.taxi/?superapp_service=home" data-search="سفر خرید اسنپ"><span class="mono" aria-hidden="true">ا</span><span class="name">اسنپ</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-prices" data-h="52" data-total="3" style="--h:52">
+    <section class="panel cat collapsed dash-sec" id="c-prices" data-h="52" data-total="3" style="--h:52" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-prices">
         <span class="badge" aria-hidden="true">💰</span>
         <span class="cat-name">قیمت طلا و دلار</span>
@@ -1656,7 +1683,7 @@ body {
         <div class="tile"><a href="https://milli.gold/app/home" data-search="خرید قیمت میلی طلا"><span class="mono" aria-hidden="true">ق</span><span class="name">قیمت طلا میلی</span></a></div>
         </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-forex" data-h="82" data-total="16" style="--h:82">
+    <section class="panel cat collapsed dash-sec" id="c-forex" data-h="82" data-total="16" style="--h:82" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-forex">
         <span class="badge" aria-hidden="true">💱</span>
         <span class="cat-name">بروکرها و صرافی‌ها</span>
@@ -1684,7 +1711,7 @@ body {
       
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-gov" data-h="245" data-total="11" style="--h:245">
+    <section class="panel cat collapsed dash-sec" id="c-gov" data-h="245" data-total="11" style="--h:245" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-gov">
         <span class="badge" aria-hidden="true">🏛️</span>
         <span class="cat-name">خدمات دولتی و شهروندی</span>
@@ -1704,7 +1731,7 @@ body {
         <div class="tile"><a href="https://sakha.epolice.ir/portal/login" data-search="پلیس خودرو سخا"><span class="mono" aria-hidden="true">س</span><span class="name">سخا</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-social" data-h="172" data-total="9" style="--h:172">
+    <section class="panel cat collapsed dash-sec" id="c-social" data-h="172" data-total="9" style="--h:172" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-social">
         <span class="badge" aria-hidden="true">💬</span>
         <span class="cat-name">شبکه‌های اجتماعی</span>
@@ -1722,7 +1749,7 @@ body {
         <div class="tile"><a href="https://www.instagram.com/" data-search="پیام رسان اینستاگرام"><span class="mono" aria-hidden="true">ا</span><span class="name">اینستاگرام</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-shops" data-h="330" data-total="14" style="--h:330">
+    <section class="panel cat collapsed dash-sec" id="c-shops" data-h="330" data-total="14" style="--h:330" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-shops">
         <span class="badge" aria-hidden="true">🛒</span>
         <span class="cat-name">فروشگاه‌های اینترنتی</span>
@@ -1745,7 +1772,7 @@ body {
         <div class="tile"><a href="https://pwa.tara.mobi/" data-search="تارا قسط خرید"><span class="mono" aria-hidden="true">ت</span><span class="name">تارا</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-cars" data-h="48" data-total="8" style="--h:48">
+    <section class="panel cat collapsed dash-sec" id="c-cars" data-h="48" data-total="8" style="--h:48" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-cars">
         <span class="badge" aria-hidden="true">🚗</span>
         <span class="cat-name">خدمات خودرو</span>
@@ -1762,7 +1789,7 @@ body {
         <div class="tile"><a href="https://eservice.mashhad.ir/fa/FAQ/2863192" data-search="آنی رو سمیع عوارض خودرو شهرداری پرداخت"><span class="mono" aria-hidden="true">ع</span><span class="name">عوارض خودرو</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-ai" data-h="262" data-total="12" style="--h:262">
+    <section class="panel cat collapsed dash-sec" id="c-ai" data-h="262" data-total="12" style="--h:262" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-ai">
         <span class="badge" aria-hidden="true">🤖</span>
         <span class="cat-name">هوش مصنوعی</span>
@@ -1783,7 +1810,7 @@ body {
         <div class="tile"><a href="https://copilot.microsoft.com/" data-search="هوش مصنوعی کوپایلوت copilot مایکروسافت"><span class="mono" aria-hidden="true">ک</span><span class="name">کوپایلوت</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-google" data-h="200" data-total="13" style="--h:200">
+    <section class="panel cat collapsed dash-sec" id="c-google" data-h="200" data-total="13" style="--h:200" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-google">
         <span class="badge" aria-hidden="true">🌎</span>
         <span class="cat-name">سرویس‌های گوگل</span>
@@ -1805,7 +1832,7 @@ body {
         <div class="tile"><a href="https://docs.google.com/" data-search="داکس اسناد گوگل"><span class="mono" aria-hidden="true">د</span><span class="name">داکس</span></a></div>
       </div></div></div>
     </section>
-    <section class="panel cat collapsed" id="c-picks" data-h="292" data-total="15" style="--h:292">
+    <section class="panel cat collapsed dash-sec" id="c-picks" data-h="292" data-total="15" style="--h:292" hidden>
       <button class="cat-head" type="button" aria-expanded="false" aria-controls="b-picks">
         <span class="badge" aria-hidden="true">💗</span>
         <span class="cat-name">سایت‌های پیشنهادی</span>
@@ -1974,8 +2001,11 @@ body {
   } catch (e) {}
   function saveCustomLinks() { store.set('custom_links', JSON.stringify(customLinks)); }
   function showMine(on) {
-    var sec = $('#c-mine'); if (sec) sec.hidden = !on;
+    var sec = $('#c-mine');
+    /* نسخهٔ ۷۹: پنلِ «لینک‌های من» پشتِ کارتِ میزکار است؛ پنل فقط با کارتِ خودش باز می‌شود */
+    if (sec) sec.hidden = !(on && window.__dash && window.__dash.isOpen('c-mine'));
     var chip = $('.chip[data-target="c-mine"]'); if (chip) chip.hidden = !on;
+    if (window.__dash) window.__dash.paintCounts();
   }
   function buildCustomTile(l) {
     var t = el('div', 'tile custom');
@@ -2066,7 +2096,10 @@ body {
   } catch (e) { favs = []; }
   function renderFavs() {
     var box = $('#favGrid'); box.textContent = '';
-    $('#favPanel').hidden = !favs.length;
+    /* نسخهٔ ۷۹: پنلِ سنجاق‌شده‌ها پشتِ کارتِ میزکار است؛ پنل فقط با کارتِ خودش باز می‌شود */
+    var fpEl = $('#favPanel');
+    if (!(window.__dash && window.__dash.isOpen('favPanel'))) fpEl.hidden = true;
+    if (window.__dash) window.__dash.favSync();
     if (!favs.length) return;
     favs.forEach(function (href) {
       var source = tiles.filter(function (t) { var a=$('a',t); return a && a.getAttribute('href')===href; })[0];
@@ -2250,6 +2283,8 @@ body {
     });
     statusEl.textContent = q && total ? fa(total) + ' نتیجه' : '';
     document.body.classList.toggle('no-results', !!q && total === 0);
+    /* نسخهٔ ۷۹: پایانِ جستجو — پنل‌های رندرشدهٔ جستجو دوباره پشتِ میزکار بروند */
+    if (!q && window.__dash) window.__dash.syncHidden();
     syncBar();
   }
   function clearSearch() { input.value = ''; runSearch(); input.focus(); }
@@ -2358,6 +2393,7 @@ body {
     if (document.body.classList.contains('searching')) return;
     var th = (bar.offsetHeight || 0) + 150, cur = null;
     for (var i = 0; i < cats.length; i++) {
+      if (cats[i].hidden) continue;   /* نسخهٔ ۷۹: پنلِ پنهانِ میزکار هایلایت نمی‌گیرد */
       if (cats[i].getBoundingClientRect().top <= th) cur = cats[i];
     }
     var ch = cur ? $('.chip[data-target="' + cur.id + '"]') : null;
@@ -2389,13 +2425,14 @@ body {
     var want = parseFloat(getComputedStyle(c).scrollMarginTop) || 0;
     return Math.max(0, Math.round(c.getBoundingClientRect().top + window.pageYOffset - want));
   }
-  var navDoneAt = -1;
+  var navDoneAt = -1, navGuardUntil = 0;   /* نسخهٔ ۸۰: تا لح‌هایی بعد از فرودِ چیپ، برگشتِ به بالا پنلِ تازه‌باز را نمی‌بندد */
   /* چشمک دسته: به‌محض فرود اسکرول، کل پنل مقصد یک‌بار خاموش و روشن می‌شود —
      فقط یک‌بار در هر ناوبری (سپر navDoneAt) تا ضمانت ۵ ثانیه‌ای دوبار نزند */
   function navDone(epoch, sec) {
     if (epoch !== navEpoch || epoch === navDoneAt) return;
     navDoneAt = epoch;
     navActive = false;
+    navGuardUntil = Date.now() + 1200;   /* نسخهٔ ۸۰: پنلِ درون‌گرید ممکن است بالای صفحه فرود بیاید */
     if (sec) {
       var r = sec.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 60) { sec.classList.remove('blink'); void sec.offsetWidth; sec.classList.add('blink'); }
@@ -2405,6 +2442,8 @@ body {
   chips.forEach(function (ch) {
     ch.addEventListener('click', function () {
       var c = document.getElementById(ch.getAttribute('data-target')); if (!c) return;
+      /* نسخهٔ ۷۹: پنل‌ها پشتِ میزکار پنهان‌اند؛ چیپ همان پنل را از میزکار باز می‌کند */
+      if (window.__dash) window.__dash.open(c.id, true);
       setChipsOpen(false, true);
       var epoch = ++navEpoch;
       navActive = true;
@@ -2413,9 +2452,9 @@ body {
       document.body.classList.add('nav-render');
       /* گروه مقصد از پیش باز شود: هم ارتفاع صفحه درست حساب می‌شود هم چشمک روی محتوای واقعی می‌افتد */
       c.classList.remove('collapsed');
-      /* نسخهٔ ۷۷: پنلِ بازار همیشه باز است؛ در autoOpened ثبتش نکن تا closeAutoOpened هنگام
-         برگشتنِ به بالای صفحه آن را جمع نکند */
-      if (c.id !== 'c-watch') autoOpened[c.id] = true;
+      /* نسخهٔ ۷۹: همهٔ پنل‌ها (از جمله بازار) پشتِ میزکارند؛ برگشتنِ به بالای صفحه پنلِ
+         بازشدهٔ با چیپ را دوباره جمع می‌کند تا میزکار تمیز بماند */
+      autoOpened[c.id] = true;
       var chHead = $('.cat-head', c); if (chHead) chHead.setAttribute('aria-expanded', 'true');
       void document.body.offsetHeight;
       syncBar();
@@ -2454,7 +2493,7 @@ body {
     $('#upBtn').classList.toggle('dim', window.scrollY < 40);
     /* برگشتن به بالای صفحه (اسکرول دستی یا دکمهٔ ⬆): گروه‌هایی که با چیپ‌ها خودکار باز شده بودند
        دوباره جمع می‌شوند؛ وسط ناوبری چیپ هم بسته نمی‌شوند تا مقصد نیمه‌راه نبند */
-    if (window.scrollY < 160 && !navActive) closeAutoOpened();
+    if (window.scrollY < 160 && !navActive && Date.now() > navGuardUntil) closeAutoOpened();
     syncActive();
   }
   window.addEventListener('scroll', function () {
@@ -2474,7 +2513,9 @@ body {
   function closeAutoOpened() {
     for (var id in autoOpened) {
       var s = document.getElementById(id);
-      if (s) setFold(s, false);
+      /* نسخهٔ ۷۹: پنل‌های میزکار کامل جمع و پنهان می‌شوند، نه فقط سرصفحه‌شان */
+      if (s && window.__dash && s.classList.contains('dash-sec')) window.__dash.close(id);
+      else if (s) setFold(s, false);
       delete autoOpened[id];
     }
   }
@@ -2492,7 +2533,8 @@ body {
     });
   }
   $$('#cats .panel.cat').forEach(function (sec) { var h = $('.cat-head', sec); if (h) makeFold(h, sec); });
-  /* نسخهٔ ۷۷ (خواستهٔ علی): «#c-watch» از فهرستِ جمع‌شدنی‌ها حذف شد — پنلِ بازار همیشه باز است */
+  /* نسخهٔ ۷۷: «#c-watch» از فهرستِ جمع‌شدنی‌ها حذف شد؛ از نسخهٔ ۷۹ پنلِ بازار کارتِ میزکار دارد
+     و جمع‌شدنش با همان سیستمِ کارت‌هاست — نه با آکاردئونِ سرصفحه */
   [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
     var sec = $(p[0]); if (!sec) return;
     var h = $(p[1], sec); if (!h) return;
@@ -2946,7 +2988,7 @@ body {
     setNoteCollapsed(true);   /* مثل بقیهٔ کارت‌ها، پیش‌فرض جمع */
     head.addEventListener('click', function () { setNoteCollapsed(!panel.classList.contains('collapsed')); });
 
-    renderTasks();
+    setTimeout(renderTasks, 0);   /* نسخهٔ ۷۹: بعد از ساختِ کارت‌های میزکار — تا زیرنویسِ کارتِ دفترچه در بارگیریِ اول پر شود */
 
     /* ── خروجی یادداشت‌ها: اشتراک‌گذاری و پشتیبان متنی ──
        navigator.share در اندروید صفحهٔ اشتراک سیستم را باز می‌کند و می‌توان مقصد را
@@ -3006,48 +3048,232 @@ body {
     if (bkBtn) bkBtn.addEventListener('click', function () { noteBackupFile(); });
   })();
 
-  /* ── نسخهٔ ۷۸ (خواستهٔ علی): «از آنجا که کاراییِ تقویم و دفترچه یادداشت و اوقات شرعی کمتر است،
-     سه‌تاشون را کوچک کن، کنار هم در یک سطر دیده بشن» —
-     سه پنلِ کم‌کاربرد به سه کارتِ کوچکِ هم‌عرض در یک سطر تبدیل شدند و پنلِ کاملِ هرکدام از دید
-     پنهان است. لمسِ هر کارت همان پنل را زیرِ سطر باز می‌کند (هر بار فقط یکی)، لمسِ دوبارهٔ همان
-     کارت یا سرصفحهٔ پنلِ باز، جمعش می‌کند. کارت‌ها زنده‌اند: تاریخِ امروز، اذانِ بعدی و تعدادِ
-     کارهای باز روی خودِ کارت تازه می‌شوند (به‌روزرسانی از حلقهٔ اوقات شرعی و دفترچه می‌آید). */
+  /* ── نسخهٔ ۷۹ (خواستهٔ علی): «سه‌گانهٔ کم‌کاربرد خیلی قشنگ شد؛ حالا خوبه که با تمام کارتها همین     کارو بکن، حتی با بازار در یک نگاه، با مرتب‌سازی هوشمند و پیشرفته» —
+     میزکارِ هوشمند: همهٔ پنل‌ها (بازار، تقویم، اوقات شرعی، دفترچه، سنجاق‌شده‌ها و هر ۱۴ دستهٔ لینک)
+     به کارت‌های کوچکِ هم‌عرض تبدیل شدند و در گریدِ بالای صفحه کنارِ هم می‌نشینند؛ پنلِ کاملِ هرکدام
+     از دید پنهان است و لمسِ کارت، همان را باز می‌کند (هر بار فقط یکی).
+     نسخهٔ ۸۰ (خواستهٔ علی): «نمیشه پنل همونجا که هست باز بشه؟» — پنلِ کامل به‌جای زیرِ کلِ میزکار،
+     درست بعد از همان کارتِ لمس‌شده داخلِ گرید باز می‌شود؛ با بستن به خانهٔ اصلی‌اش برمی‌گردد و
+     اسکرول فقط وقتی سرِ پنل زیرِ قابِ دید افتاده باشد و فقط به‌اندازهٔ لازم انجام می‌شود.
+     مرتب‌سازیِ هوشمند: هر بار که پنلی باز می‌شود شمرده می‌شود و در بارگیریِ بعدی کارت‌های
+     پرکاربرد بالاتر می‌نشینند؛ دکمهٔ ✨ بینِ «هوشمند» و «پیش‌فرض» سوئیچ می‌کند و انتخاب می‌ماند.
+     پنل خوش‌آمد هم پیش‌فرض باز است (خواستهٔ نسخهٔ ۷۹) و جمع‌کردنِ دستیِ علی به یادش می‌ماند. */
   (function () {
-    var TRIO_IDS = ['mcal', 'owq', 'notePanel'];
-    function cardOf(id) { return document.querySelector('.trio-card[data-sec="' + id + '"]'); }
-    function closeAll() {
-      TRIO_IDS.forEach(function (id) {
-        var s = document.getElementById(id), c = cardOf(id);
-        if (s) s.hidden = true;
-        if (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); }
+    var USE_KEY = 'dash_use', SMART_KEY = 'dash_smart', HDR_KEY = 'hdr_open';
+    var grid = $('#dashGrid'), sortBtn = $('#dashSortBtn'), sortLb = $('#dashSortLb'), hint = $('#dashHint');
+    var cards = {}, ids = [], openId = null;
+    var use = {};
+    try { use = JSON.parse(store.get(USE_KEY, '{}')) || {}; } catch (e) { use = {}; }
+    if (!use || typeof use !== 'object') use = {};
+    if (!grid) return;
+
+    function hueOf(s) { var v = parseInt((s && s.style ? s.style.getPropertyValue('--h') : ''), 10); return isNaN(v) ? 210 : v; }
+    function makeCard(id, icon, name, subId, hue) {
+      var s = document.getElementById(id);
+      if (!s || cards[id]) return;
+      var b = el('button', 'trio-card dash-card');
+      b.type = 'button';
+      b.setAttribute('data-sec', id);
+      b.style.setProperty('--th', hue);
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', id);
+      var bg = el('span', 't-badge', icon); bg.setAttribute('aria-hidden', 'true');
+      var sb = el('span', 't-sub', '—'); if (subId) sb.id = subId;
+      b.appendChild(bg);
+      b.appendChild(el('span', 't-name', name));
+      b.appendChild(sb);
+      b.addEventListener('click', function () { toggle(id); });
+      grid.appendChild(b);
+      cards[id] = b; ids.push(id);
+    }
+    /* نام و نشانِ هر کارت از سرصفحهٔ خودِ پنل خوانده می‌شود — یک منبع، بدونِ دوباره‌نویسی */
+    (function build() {
+      var w = $('#c-watch');
+      if (w) makeCard('c-watch', '📊', (($('.cat-name', w) || {}).textContent || 'بازار در یک نگاه'), 'dashWatchSub', hueOf(w));
+      var cal = $('#mcal'); if (cal) makeCard('mcal', '🗓️', 'تقویم', 'trioCalSub', hueOf(cal));
+      var ow = $('#owq'); if (ow) makeCard('owq', '🕌', 'اوقات شرعی', 'trioOwqSub', 150);
+      var nt = $('#notePanel'); if (nt) makeCard('notePanel', '📝', 'دفترچه', 'trioNoteSub', hueOf(nt));
+      makeCard('favPanel', '📌', 'سایت‌های موردعلاقه', 'dashFavSub', 350);
+      $$('#cats .panel.cat').forEach(function (s) {
+        var bd = $('.badge', s), nm = $('.cat-name', s);
+        makeCard(s.id, bd ? bd.textContent : '🔗', nm ? nm.textContent : s.id, null, hueOf(s));
+      });
+      paintCounts();
+      favSync();
+    })();
+
+    function favSync() {
+      var fc = cards['favPanel']; if (!fc) return;
+      fc.hidden = !favs.length;
+      var sb = $('.t-sub', fc);
+      if (sb) sb.textContent = favs.length ? fa(favs.length) + ' سایت' : '—';
+    }
+    function paintCounts() {
+      $$('#cats .panel.cat').forEach(function (s) {
+        var c = cards[s.id]; if (!c) return;
+        var sb = $('.t-sub', c);
+        if (sb) sb.textContent = fa(parseInt(s.getAttribute('data-total') || '0', 10)) + ' لینک';
+        if (s.id === 'c-mine') c.hidden = !customLinks.length;   /* کارتِ «لینک‌های من» فقط با لینکِ شخصی */
       });
     }
-    function toggle(id) {
-      var s = document.getElementById(id), c = cardOf(id);
-      if (!s || !c) return;
+
+    /* ── باز و بستن: هر بار فقط یک پنل ── */
+    /* نسخهٔ ۸۰: جای اصلیِ هر پنل در صفحه — قبل از اولین جابه‌جایی یک‌بار ذخیره می‌شود */
+    function home(s) {
+      if (!s.__home) s.__home = { p: s.parentNode, n: s.nextSibling };
+      return s.__home;
+    }
+    /* پنل از میزکار به خانهٔ خودش در صفحه برمی‌گردد تا ترتیبِ پیش‌فرضِ پنل‌ها به‌هم نخورد */
+    function restore(id) {
+      var s = document.getElementById(id);
+      if (!s || !s.__home) return;
+      try { s.__home.p.insertBefore(s, s.__home.n); }
+      catch (e) { try { s.__home.p.appendChild(s); } catch (e2) {} }
+      s.style.order = '';
+      s.classList.remove('dash-inline');
+    }
+    function close(id) {
+      var s = document.getElementById(id), c = cards[id];
+      if (s && s.classList.contains('dash-sec')) {
+        s.hidden = true;
+        restore(id);              /* اگر داخلِ میزکار باز بود، اول به خانه‌اش برگردد */
+      }
+      if (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); }
+      if (autoOpened[id]) delete autoOpened[id];
+      if (openId === id) openId = null;
+    }
+    function closeAll() { ids.forEach(close); }
+    function open(id, viaChip) {
+      var s = document.getElementById(id), c = cards[id];
+      if (!s || !c) return false;
       var wasOpen = !s.hidden;
       closeAll();
-      if (wasOpen) return;   /* لمسِ دوبارهٔ همان کارت: جمع شود */
-      if (id === 'mcal' && (!jFmt || !monFmt)) return;   /* تقویم شمسی در این دستگاه پشتیبانی نمی‌شود */
+      if (wasOpen && !viaChip) return false;                    /* لمسِ دوبارهٔ همان کارت: جمع شود */
+      if (id === 'mcal' && (!jFmt || !monFmt)) return false;    /* تقویم شمسی در این دستگاه پشتیبانی نمی‌شود */
+      home(s);
+      c.insertAdjacentElement('afterend', s);   /* نسخهٔ ۸۰: پنل درست بعد از کارتِ خودش باز می‌شود — نه زیرِ کلِ میزکار */
+      s.classList.add('dash-inline');
+      s.style.order = c.style.order;            /* هم‌ترازِ کارت در چیدمانِ هوشمند؛ با ترتیبِ DOM سرِ کارت می‌ماند */
       s.hidden = false;
-      s.classList.remove('collapsed');   /* پنل کامل باز شود، نه فقط سرصفحه */
-      var h = s.querySelector('.cat-head');
+      s.classList.remove('collapsed');                          /* پنل کامل باز شود، نه فقط سرصفحه */
+      var h = $('.cat-head', s) || $('.fav-head', s);
       if (h) h.setAttribute('aria-expanded', 'true');
       c.classList.add('on'); c.setAttribute('aria-expanded', 'true');
-      try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      openId = id;
+      bump(id);
+      return true;
     }
-    $$('.trio-card').forEach(function (c) {
-      c.addEventListener('click', function () { toggle(c.getAttribute('data-sec')); });
+    /* نسخهٔ ۸۰: فقط اگر سرِ پنل زیرِ قابِ دید افتاد، حداقلِ ممکن پایین می‌رویم — بدونِ پرشِ صفحه */
+    function reveal(s) {
+      var r = s.getBoundingClientRect();
+      var cut = r.top - (window.innerHeight - 96);
+      if (cut > 0) {
+        try { window.scrollTo({ top: window.pageYOffset + cut, behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+    function toggle(id) {
+      if (!open(id)) return;
+      var s = document.getElementById(id); if (!s) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { reveal(s); });
+      });
+    }
+    /* سرصفحهٔ پنلِ باز = جمع‌کردن؛ شنونده‌ها با تأخیرِ صفر ثبت می‌شوند تا بعد از شنوندهٔ
+       آکاردئون (makeFold) اجرا شوند: اول کلاسِ جمع‌شدن عوض می‌شود، بعد پنهان می‌شود */
+    setTimeout(function () {
+      ids.forEach(function (id) {
+        var s = document.getElementById(id); if (!s) return;
+        var h = $('.cat-head', s) || $('.fav-head', s);
+        if (h) h.addEventListener('click', function () { close(id); });
+      });
+    }, 0);
+
+    /* پایانِ جستجو: پنل‌های رندرشدهٔ جستجو دوباره پشتِ میزکار بروند (پنلِ دستِ بازِ علی می‌ماند) */
+    function syncHidden() {
+      ids.forEach(function (id) {
+        var s = document.getElementById(id), c = cards[id];
+        if (id === openId) {
+          if (s && s.classList.contains('dash-sec')) s.hidden = false;   /* نسخهٔ ۸۰: پنلِ دستِ باز دوباره پیدا شود */
+          return;
+        }
+        if (s && s.classList.contains('dash-sec')) {
+          s.hidden = true;
+          restore(id);          /* نسخهٔ ۸۰: پنلِ جابه‌جاشده به خانه‌اش برگردد */
+        }
+        if (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); }
+      });
+      paintCounts(); favSync();
+    }
+
+    /* ── مرتب‌سازیِ هوشمند: شمارشِ استفاده در بارگیریِ بعدی اعمال می‌شود ── */
+    function bump(id) {
+      var u = use[id] || { n: 0, t: 0 };
+      use[id] = { n: u.n + 1, t: Date.now() };
+      try { store.set(USE_KEY, JSON.stringify(use)); } catch (e) {}
+    }
+    function applyOrder() {
+      var smart = true;
+      try { smart = store.get(SMART_KEY, '1') !== '0'; } catch (e) {}
+      if (sortLb) sortLb.textContent = smart ? 'هوشمند' : 'پیش‌فرض';
+      if (sortBtn) sortBtn.setAttribute('aria-pressed', smart ? 'true' : 'false');
+      if (hint) hint.textContent = smart ? 'پرکاربردی‌ها بالای میزکار' : 'چیدمانِ ثابتِ پیش‌فرض';
+      if (!smart) { ids.forEach(function (id) { cards[id].style.order = ''; }); return; }
+      ids.slice().sort(function (a, b) {
+        var ua = use[a] || {}, ub = use[b] || {};
+        if ((ub.n || 0) !== (ua.n || 0)) return (ub.n || 0) - (ua.n || 0);
+        if ((ub.t || 0) !== (ua.t || 0)) return (ub.t || 0) - (ua.t || 0);
+        return ids.indexOf(a) - ids.indexOf(b);
+      }).forEach(function (id, i) { cards[id].style.order = i; });
+    }
+    if (sortBtn) sortBtn.addEventListener('click', function () {
+      var toSmart = true;
+      try { toSmart = store.get(SMART_KEY, '1') === '0'; store.set(SMART_KEY, toSmart ? '1' : '0'); } catch (e) {}
+      applyOrder();
+      if (openId) {                             /* نسخهٔ ۸۰: پنلِ باز هم‌ترازِ کارتِ خودش بماند */
+        var oc = cards[openId], os = document.getElementById(openId);
+        if (oc && os && !os.hidden) os.style.order = oc.style.order;
+      }
+      if (typeof showToast === 'function') showToast(toSmart ? '✨ چیدمانِ هوشمند: پرکاربردی‌ها بالا' : 'چیدمانِ پیش‌فرض');
     });
-    /* سرصفحهٔ پنلِ باز = جمع‌کردن (تقویم و اوقات شرعی سرصفحهٔ static دارند؛ شنوندهٔ سرصفحهٔ دفترچه
-       اول کلاسِ جمع‌شدن را عوض می‌کند، بعد این شنونده پنهان می‌کند — باز شدنِ بعدی دوباره باز می‌شود) */
-    TRIO_IDS.forEach(function (id) {
-      var s = document.getElementById(id), h = s ? s.querySelector('.cat-head') : null;
-      if (h) h.addEventListener('click', function () { closeAll(); });
+    applyOrder();
+
+    /* ── کارتِ پنل خوش‌آمد: پیش‌فرض باز؛ جمع‌کردنِ دستیِ علی یادش می‌ماند ── */
+    try {
+      if (store.get(HDR_KEY, '1') === '0') {
+        var hdrEl = $('#hdr');
+        if (hdrEl) hdrEl.classList.add('collapsed');
+        var hdrA = $('#hdrToggle');
+        if (hdrA) hdrA.setAttribute('aria-expanded', 'false');
+      }
+    } catch (e) {}
+    var hdrT = $('#hdrToggle');
+    if (hdrT) hdrT.addEventListener('click', function () {
+      try { store.set(HDR_KEY, $('#hdr').classList.contains('collapsed') ? '0' : '1'); } catch (e) {}
     });
+
+    /* خلاصهٔ زندهٔ کارتِ بازار — از paintWatch صدا زده می‌شود (تترِ تومانی + بیت‌کوین) */
+    function watchSub() {
+      var t = document.getElementById('dashWatchSub'); if (!t) return;
+      if (typeof WATCH === 'undefined' || typeof wCache === 'undefined') return;
+      var parts = [];
+      ['usdtw', 'btc'].forEach(function (id) {
+        var w = null;
+        WATCH.forEach(function (x) { if (x.id === id) w = x; });
+        var q = w ? wCache.quotes[id] : null;
+        if (w && q && isFinite(q.v) && q.v > 0) {
+          var v = q.v / (w.div || 1);
+          parts.push(w.name + ' ' + v.toLocaleString('fa-IR', { maximumFractionDigits: v < 1 ? 4 : v < 1000 ? 2 : 0 }) + (w.unit !== 'تومان' ? '$' : ''));
+        }
+      });
+      if (parts.length) t.textContent = parts.join(' · ');
+    }
+
+    window.__dash = { open: open, close: close, isOpen: function (id) { return openId === id; }, syncHidden: syncHidden, watchSub: watchSub, favSync: favSync, paintCounts: paintCounts };
+
+    /* تاریخِ روی کارتِ تقویم — مثلِ نسخهٔ ۷۸ */
     function paintCalSub() {
       var t = $('#trioCalSub');
-      if (t) t.textContent = dayText(Date.now());   /* «دوشنبه ۲۴ آذر» */
+      if (t) t.textContent = dayText(Date.now());
     }
     paintCalSub();
     setInterval(paintCalSub, 60000);
@@ -3562,6 +3788,7 @@ body {
            نقطه‌های کف/سقف/آخرین از چارتِ کارت‌ها حذف شد؛ فقط ابرِ قیمت و خطِ مو‌نازک می‌ماند */
       }
     } else svg.textContent = '';
+    if (window.__dash) window.__dash.watchSub();   /* نسخهٔ ۷۹: خلاصهٔ زندهٔ کارتِ بازار روی میزکار */
   }
 
   /* ── کندلِ ضبط‌شدهٔ خودِ دستگاه (نسخهٔ ۶۳): نرخِ واقعیِ هر روز روی همین گوشی ذخیره می‌شود تا
