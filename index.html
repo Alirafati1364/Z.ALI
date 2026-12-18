@@ -439,7 +439,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 .wc-spark.up { color: #0B8A5A; } .wc-spark.down { color: #D43232; }
 [data-theme="dark"] .wc-spark.up { color: #4ADE9A; } [data-theme="dark"] .wc-spark.down { color: #FF8080; }
 
-/* ── نسخهٔ ۸۱: صدرشکارِ بازار — دو ستونِ رشد/افت بالای کارت‌های پنل بازار ── */
+/* ── نسخهٔ ۸۱/۸۲: صدرشکارِ لیستِ من — دو ستونِ رشد/افت بالای کارت‌های پنل بازار ── */
 .movers { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 8px 9px 7px; background: color-mix(in srgb, hsl(168 70% 45%) 5%, transparent); }
 .mv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .mv-title { font-weight: 800; font-size: 11.5px; }
@@ -1489,10 +1489,10 @@ body {
         <span class="wm-status">کندلِ تعدیل‌شدهٔ بورس + کندلِ زندهٔ سه‌منبعیِ امروز — لمسِ کارت: چارتِ تمام‌صفحه با بزرگ‌نمایی</span>
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
-      <!-- نسخهٔ ۸۱ (خواستهٔ علی): «بالای صفحهٔ بازار در یک نگاه نشان بده چه ارز و سهامی بیشترین افت و بیشترین رشد را داشته» -->
+      <!-- نسخهٔ ۸۱/۸۲ (خواستهٔ علی): صدرشکارِ بالای «بازار در یک نگاه» — از نسخهٔ ۸۲ فقط از لیستِ خودت سنجیده می‌شود -->
       <div class="movers" id="movers">
         <div class="mv-top">
-          <span class="mv-title">🏆 صدرشکارِ بازار</span>
+          <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
           <div class="mv-tabs" id="mvTabs" role="group" aria-label="بازهٔ صدرشکار">
             <button type="button" data-i="d" class="on">۲۴ ساعت</button>
             <button type="button" data-i="w">هفته</button>
@@ -1501,7 +1501,7 @@ body {
           </div>
         </div>
         <div class="mv-cols" id="mvCols"></div>
-        <div class="mv-note" id="mvNote">در حال آماده‌سازیِ بازار…</div>
+        <div class="mv-note" id="mvNote">در حال آماده‌سازیِ کارت‌ها…</div>
       </div>
       <div class="watch-grid" id="watchGrid"></div>
       <!-- نسخهٔ ۷۳ (خواستهٔ علی): توضیحاتِ زیرِ نمودارها و فرمِ «افزودن از دیده‌بان رابین» حذف شد -->
@@ -3567,7 +3567,8 @@ body {
      لمسِ سرصفحه، ناوبریِ چیپ و برگشتنِ به بالای صفحه هیچ‌کدام پنل را جمع نمی‌کنند. */
   /* نسخهٔ ۸۱ (خواسته‌های علی): «صدرشکارِ بازار» بالای همین پنل — بیشترین رشد و افت در چهار بازهٔ
      ۲۴ ساعت/هفته/ماه/سال، از خوراکِ یکجای بیت‌پین (v1/mkt/markets — همهٔ ۵۹۳ جفتِ تتری با یک درخواست)
-     + کارت‌های همین برنامه (بورس و طلا و ارز)؛ لمسِ هر ردیف، چارتِ کندلیِ همان ارز را باز می‌کند. */
+     + کارت‌های همین برنامه (بورس و طلا و ارز)؛ لمسِ هر ردیف، چارتِ کندلیِ همان ارز را باز می‌کند.
+     نسخهٔ ۸۲ (اشتباهی که علی پیدا کرد): صدرشکار فقط از لیستِ خودت سنجیده می‌شود — نه از کلِ بازار. */
   var WATCH = [
     { id: 'usdt',   name: 'دلار',   kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
     { id: 'usdtw',  name: 'USDT',       kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
@@ -3614,7 +3615,7 @@ body {
       if (savedW.snaps && typeof savedW.snaps === 'object') wCache.snaps = savedW.snaps;   /* کندل‌های ضبط‌شدهٔ خودِ دستگاه — نسخهٔ ۶۳ */
     }
   } catch (e) {}
-  try { store.set('watch_v1', ''); store.set('watch_v2', ''); store.set('ticker_cache_v4', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل */
+  try { store.set('watch_v1', ''); store.set('watch_v2', ''); store.set('ticker_cache_v4', ''); store.set('bp_mkt_v1', ''); store.set('mv_top_v1', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل — ۸۲: خوراکِ حذف‌شدهٔ کلِ بازار هم */
   try { if (!store.get('watch_v60_clean', '')) {   /* دادهٔ طلایِ محاسبه‌شدهٔ نسخهٔ ۵۹ یک‌بار پاک شود — از نسخهٔ ۶۰ همه‌چیز نرخ مستقیم است */
     delete wCache.quotes.g18w; delete wCache.hists.g18w; wDirty = true; store.set('watch_v60_clean', '1');
   } } catch (e) {}
@@ -4084,10 +4085,12 @@ body {
       delete wErr[w.id];
       snapQuote(w.id, r.v, r.jd);   /* کندلِ واقعیِ امروز ضبط می‌شود — نسخهٔ ۶۳؛ با تاریخِ خودش — نسخهٔ ۷۰ */
       scheduleSave(); paintWatch(w); refreshChartIf(w.id);
+      paintMovers();   /* نسخهٔ ۸۲: صدرشکارِ لیست با رسیدنِ هر نرخ زنده رندر می‌شود — نه فقط در پایانِ کلِ به‌روزرسانی */
     }
     function gotHist(w, rows, adjusted) {
       wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false };
       delete wErr[w.id]; scheduleSave(); paintWatch(w); refreshChartIf(w.id);
+      paintMovers();   /* نسخهٔ ۸۲: ستون‌های هفته/ماه/سال هم با رسیدنِ هر تاریخچه کامل‌تر می‌شوند */
     }
     function fail(w, e) { wErr[w.id] = (e && e.message) || String(e); }
     var jobs = [];
@@ -4142,47 +4145,16 @@ body {
     }
   }
 
-  /* ═══════════ نسخهٔ ۸۱ — صدرشکارِ بازار + خوراکِ یکجا + تاریخچهٔ جهانی + چارتِ زندهٔ داخل‌روزی ═══════════ */
-  /* خوراکِ یکجای بیت‌پین (خواستهٔ دومِ علی): «سایت ارز دیجیتال API برای دریافت کل قیمت‌ها یکجا دارد» —
-     همان بیت‌پین خودش چنین خوراکی دارد: v1/mkt/markets همهٔ ۱۳۹۵ بازار را با یک درخواست می‌دهد
-     (نرخ + تغییرِ ۲۴ ساعت + حجم)؛ پاسخش سنگین است (۳MB) پس فقط برای صدرشکار و هنگامِ نیاز گرفته
-     می‌شود و ۱۰ دقیقه روی دستگاه کش می‌ماند — واکشیِ نرخِ کارت‌ها همان مسیرِ سبکِ قبلی است. */
-  var BPM = 'https://api.bitpin.ir/v1/mkt/markets/';
-  var bpMkt = { p: null, ts: 0 };
-  function bpMktAll() {
-    if (bpMkt.p && Date.now() - bpMkt.ts < 600000) return bpMkt.p;
-    bpMkt.ts = Date.now();
-    bpMkt.p = getJSON(BPM).then(function (j) {
-      var arr = (j && j.results) || [], out = [];
-      for (var i = 0; i < arr.length; i++) {
-        var m = arr[i];
-        if (!m || !m.tradable || m.suspended || m.coming_soon) continue;
-        if (!m.currency2 || m.currency2.code !== 'USDT') continue;
-        var c1 = m.currency1 || {}, pi = m.price_info || {};
-        var v = num(pi.price), chg = num(pi.change);
-        if (!isFinite(v) || v <= 0) continue;
-        out.push({ mk: (c1.code || '') + '_USDT', code: c1.code || '', fa: c1.title_fa || '', v: v, chg: isFinite(chg) ? chg : null, vol: num(m.volume_24h) || 0 });
-      }
-      if (out.length < 20) throw new Error('bad bp markets');
-      try { store.set('bp_mkt_v1', JSON.stringify({ ts: Date.now(), rows: out })); } catch (e) {}
-      return out;
-    }).then(function (x) { bpMkt.ts = Date.now(); return x; }).catch(function (e) {
-      bpMkt.p = null;
-      var d = bpMktDisk();
-      if (d && Date.now() - (d.ts || 0) < 86400000) return d.rows;
-      throw e;
-    });
-    return bpMkt.p;
-  }
-  function bpMktDisk() {
-    try { var c = JSON.parse(store.get('bp_mkt_v1', '{}') || '{}'); if (c && Array.isArray(c.rows) && c.rows.length > 20) return c; } catch (e) {}
-    return null;
-  }
+  /* ═══════════ نسخهٔ ۸۱ — صدرشکار + تاریخچهٔ جهانی + چارتِ زندهٔ داخل‌روزی ═══════════ */
+  /* نسخهٔ ۸۲ (اشتباهی که علی پیدا کرد): «من می‌خواستم بیشترین و کمترینِ رشدِ لیستِ خودم نمایش داده
+     شود ولی الان از کلِ بازارِ رمزارزها نمایش می‌دهد» — درست شد: صدرشکار فقط روی کارت‌های
+     «بازار در یک نگاه» (لیستِ خودت: دلار، طلا، بورس، BTC و…) سنجیده می‌شود؛ خوراکِ سنگینِ
+     کلِ بازارِ بیت‌پین (v1/mkt/markets، حدودِ ۳ مگابایت) که نسخهٔ ۸۱ فقط برای همین می‌گرفت
+     حذف شد — نرخِ کارت‌ها همان مسیرِ سبکِ همیشگی می‌آید و صدرشکار هم از همان کش ساخته می‌شود. */
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
-  var mvState = { i: 'd', busy: false };
+  var mvState = { i: 'd' };
   var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', y: '۱ سال' };
-  var STABLE = { USDC: 1, FDUSD: 1, TUSD: 1, DAI: 1, USDE: 1, USD1: 1, PYUSD: 1, USDD: 1, USDP: 1, GUSD: 1, BUSD: 1, EURC: 1, USDT: 1 };
   function appItemPct(w, iv) {
     var q = wCache.quotes[w.id];
     if (iv === 'd') return (q && isFinite(q.pct)) ? q.pct : null;
@@ -4197,40 +4169,6 @@ body {
     if (!isFinite(cur) || cur <= 0) return null;
     return (cur / base - 1) * 100;
   }
-  /* بازه‌های هفته/ماه/سال روی ۶۰ ارزِ پرمعاملهٔ بیت‌پین: تاریخچهٔ روزانهٔ هرکدام با یک درخواست،
-     استخرِ شش‌تاییِ هم‌زمان؛ نتیجه (سه درصد برای هر ارز) ۱۵ دقیقه کش می‌شود — نه کلِ کندل‌ها */
-  var mvTop = { p: null, ts: 0 };
-  function mvTop60() {
-    if (mvTop.p && Date.now() - mvTop.ts < 900000) return mvTop.p;
-    return bpMktAll().then(function (list) {
-      var top = list.slice().sort(function (a, b) { return (b.vol || 0) - (a.vol || 0); }).slice(0, 60);
-      var out = {}, pool = top.slice();
-      function one() {
-        var it = pool.shift();
-        if (!it) return Promise.resolve();
-        return bpBars(it.mk, 366).then(function (rows) {
-          var n = rows.length, last = (it.v > 0) ? it.v : rows[n - 1][4];
-          function pctBack(b) { var i = n - 1 - b; if (i < 0) i = 0; var c = rows[i][4]; return (isFinite(c) && c > 0 && last > 0) ? (last / c - 1) * 100 : null; }
-          out[it.mk] = { code: it.code, fa: it.fa, v: it.v, n: n, pw: pctBack(7), pm: pctBack(30), py: pctBack(365) };
-        }).catch(function () {}).then(one);
-      }
-      var starters = [];
-      for (var s = 0; s < 6; s++) starters.push(one());
-      return Promise.all(starters).then(function () {
-        mvTop.ts = Date.now();
-        try { store.set('mv_top_v1', JSON.stringify({ ts: mvTop.ts, rows: out })); } catch (e) {}
-        mvTop.p = Promise.resolve(out);
-        return out;
-      });
-    }).catch(function (e) {
-      try {
-        var c = JSON.parse(store.get('mv_top_v1', '{}') || '{}');
-        if (c.rows && Date.now() - (c.ts || 0) < 86400000) return c.rows;
-      } catch (e2) {}
-      mvTop.p = null;
-      throw e;
-    });
-  }
   function mvEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function mvRowHtml(r) {
     var p = (r.pct >= 0 ? '+' : '-') + Math.abs(r.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
@@ -4238,49 +4176,24 @@ body {
   }
   function paintMovers() {
     var cols = $('#mvCols'), note = $('#mvNote'); if (!cols || !note) return;
-    var iv = mvState.i, list = [], watchMk = {};
-    WATCH.forEach(function (w) { if (w.mk) watchMk[w.mk] = 1; });
-    WATCH.forEach(function (w) {
+    var iv = mvState.i, list = [];
+    WATCH.forEach(function (w) {   /* نسخهٔ ۸۲: فقط کارت‌های لیستِ خودت — نه کلِ بازار */
       var p = appItemPct(w, iv);
       if (p == null) return;
       list.push({ code: w.name, fa: w.kind === 'tse' ? 'بورس' : (w.kind === 'tgju' ? (w.unit === 'دلار' ? 'جهانی' : 'داخلی') : 'بیت‌پین'), pct: p, wid: w.id, v: (wCache.quotes[w.id] || {}).v });
     });
-    if (iv === 'd') {
-      var disk = bpMktDisk();
-      if (disk) disk.rows.forEach(function (r) {
-        if (watchMk[r.mk] || STABLE[r.code]) return;
-        if (isFinite(r.chg)) list.push({ code: r.code, fa: r.fa, pct: r.chg, mk: r.mk, v: r.v });
-      });
-      note.textContent = disk
-        ? ('۲۴ ساعت: همهٔ ' + faNum(String(disk.rows.length)) + ' جفتِ تتریِ بیت‌پین در یک درخواستِ یکجا + کارت‌های همین برنامه — لمسِ هر ردیف: چارتِ کندلیِ همان ارز.')
-        : 'اولین دریافتِ کلِ بازار بیت‌پین در جریان است…';
-      if (!bpMkt.p && (!disk || Date.now() - (disk.ts || 0) > 600000) && !mvState.busy) {
-        mvState.busy = true;
-        bpMktAll().then(function () { mvState.busy = false; paintMovers(); }, function () { mvState.busy = false; });
-      }
-    } else {
-      var top = null;
-      try { var c = JSON.parse(store.get('mv_top_v1', '{}') || '{}'); if (c.rows && Date.now() - (c.ts || 0) < 86400000) top = c.rows; } catch (e) {}
-      if (top) {
-        for (var k in top) {
-          var r = top[k];
-          if (watchMk[k] || STABLE[r.code]) continue;   /* ارزهای پایدار رشد/افتِ معنادار ندارند — نسخهٔ ۸۱ */
-          var p = iv === 'w' ? r.pw : iv === 'm' ? r.pm : r.py;
-          if (isFinite(p)) list.push({ code: r.code, fa: r.fa, pct: p, mk: k, v: r.v });
-        }
-        note.textContent = MV_IV[iv] + ': ۶۰ ارزِ پرمعاملهٔ بیت‌پین + کارت‌های همین برنامه؛ پایه، پایانیِ همان بازهٔ قبل است' + (iv === 'y' ? ' — ارزهایی که کمتر از یک سال در بیت‌پین‌اند از آغازِ عرضه‌شان سنجیده می‌شوند.' : '.');
-      } else if (!mvState.busy) {
-        mvState.busy = true;
-        mvTop60().then(function () { mvState.busy = false; paintMovers(); }, function () { mvState.busy = false; paintMovers(); });
-        note.textContent = 'در حال گرفتنِ تاریخچهٔ ۶۰ ارزِ پرمعامله از بیت‌پین… چند ثانیه صبر کن.';
-      }
-    }
     list.sort(function (a, b) { return b.pct - a.pct; });
     var ups = list.filter(function (r) { return r.pct > 0.05; }).slice(0, 5);
     var dns = list.slice().reverse().filter(function (r) { return r.pct < -0.05; }).slice(0, 5);
+    var wait = !list.length;
+    note.textContent = wait
+      ? 'نرخِ کارت‌ها هنوز آماده نیست — چند ثانیه صبر کن یا «به‌روزرسانی» را بزن.'
+      : (iv === 'd'
+          ? '۲۴ ساعت: تغییرِ همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — لمسِ هر ردیف: چارتِ همان کارت.'
+          : MV_IV[iv] + ': از کارت‌های لیستِ خودت؛ پایه، پایانیِ همان بازهٔ قبل است' + (iv === 'y' ? ' — کارت‌هایی که کمتر از یک سال قدمت دارند از آغازِ داده‌شان سنجیده می‌شوند.' : '.'));
     cols.innerHTML =
-      '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">در این بازه رشدِ چشمگیری نبود</div>') + '</div>' +
-      '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">در این بازه افتِ چشمگیری نبود</div>') + '</div>';
+      '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه رشدِ چشمگیری نبود') + '</div>') + '</div>' +
+      '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه افتِ چشمگیری نبود') + '</div>') + '</div>';
   }
   /* لمسِ ردیفِ صدرشکار → چارت: کارت‌های دیده‌بان مستقیم؛ ارزهای دیگر با «کارتِ مجازی» که
      تاریخچه‌اش هنگامِ باز شدن از بیت‌پین گرفته می‌شود (بدونِ ورود به دیده‌بان) */
@@ -5153,7 +5066,7 @@ body {
   var wrBtn = $('#watchRefresh');
   if (wrBtn) wrBtn.addEventListener('click', function () { refreshWatch(true); });
   refreshWatch(false);
-  /* ── نسخهٔ ۸۱: صدرشکارِ بازار — بیشترین رشد و افت در چهار بازه؛ لمسِ هر ردیف = چارتِ همان ارز ── */
+  /* ── نسخهٔ ۸۱/۸۲: صدرشکارِ لیستِ خودت — بیشترین رشد و افت در چهار بازه؛ لمسِ هر ردیف = چارتِ همان کارت ── */
   paintMovers();
   $$('#mvTabs button').forEach(function (b) {
     b.addEventListener('click', function () {
