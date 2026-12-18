@@ -439,6 +439,35 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 .wc-spark.up { color: #0B8A5A; } .wc-spark.down { color: #D43232; }
 [data-theme="dark"] .wc-spark.up { color: #4ADE9A; } [data-theme="dark"] .wc-spark.down { color: #FF8080; }
 
+/* ── نسخهٔ ۸۱: صدرشکارِ بازار — دو ستونِ رشد/افت بالای کارت‌های پنل بازار ── */
+.movers { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 8px 9px 7px; background: color-mix(in srgb, hsl(168 70% 45%) 5%, transparent); }
+.mv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.mv-title { font-weight: 800; font-size: 11.5px; }
+.mv-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.mv-tabs button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.mv-tabs button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
+[data-theme="dark"] .mv-tabs button.on { color: hsl(168 70% 62%); }
+.mv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+.mv-col { min-width: 0; }
+.mv-colh { font-size: 9.5px; font-weight: 800; margin: 0 2px 3px; }
+.mv-col.up .mv-colh { color: #0B8A5A; } .mv-col.dn .mv-colh { color: #D43232; }
+[data-theme="dark"] .mv-col.up .mv-colh { color: #4ADE9A; } [data-theme="dark"] .mv-col.dn .mv-colh { color: #FF8080; }
+.mv-row { display: flex; align-items: center; gap: 5px; width: 100%; appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 4px 6px; border-radius: 8px; font: inherit; cursor: pointer; text-align: start; min-width: 0; }
+.mv-row:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mv-row .mv-c { font-weight: 800; font-size: 10.5px; flex: none; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-row .mv-fa { font-size: 8.5px; color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-row .mv-p { font-size: 10.5px; font-weight: 800; flex: none; font-variant-numeric: tabular-nums; }
+.mv-row .mv-p.up { color: #0B8A5A; } .mv-row .mv-p.down { color: #D43232; }
+[data-theme="dark"] .mv-row .mv-p.up { color: #4ADE9A; } [data-theme="dark"] .mv-row .mv-p.down { color: #FF8080; }
+.mv-note { margin-top: 6px; font-size: 8.5px; color: var(--muted); line-height: 1.8; }
+.mv-empty { font-size: 9.5px; color: var(--muted); padding: 6px 4px; }
+/* ── نسخهٔ ۸۱: ردیفِ تایم‌فریم چارت (۱۵ دقیقه/۱ ساعت/۴ ساعت/روزانه) — فقط رمزارزها ── */
+.cm-res { display: flex; gap: 6px; margin: 0 0 8px; }
+.cm-res[hidden] { display: none; }
+.cm-res button { flex: 1; padding: 7px 0; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.cm-res button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
+[data-theme="dark"] .cm-res button.on { color: hsl(168 70% 62%); }
+
 /* ── نسخهٔ ۵۸: ردیف ابزار پنل بازار + دکمه‌کارت‌ها + مودال چارت کندلی ── */
 .watch-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .watch-meta .wm-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--muted); }
@@ -1459,6 +1488,20 @@ body {
       <div class="watch-meta">
         <span class="wm-status">کندلِ تعدیل‌شدهٔ بورس + کندلِ زندهٔ سه‌منبعیِ امروز — لمسِ کارت: چارتِ تمام‌صفحه با بزرگ‌نمایی</span>
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
+      </div>
+      <!-- نسخهٔ ۸۱ (خواستهٔ علی): «بالای صفحهٔ بازار در یک نگاه نشان بده چه ارز و سهامی بیشترین افت و بیشترین رشد را داشته» -->
+      <div class="movers" id="movers">
+        <div class="mv-top">
+          <span class="mv-title">🏆 صدرشکارِ بازار</span>
+          <div class="mv-tabs" id="mvTabs" role="group" aria-label="بازهٔ صدرشکار">
+            <button type="button" data-i="d" class="on">۲۴ ساعت</button>
+            <button type="button" data-i="w">هفته</button>
+            <button type="button" data-i="m">ماه</button>
+            <button type="button" data-i="y">۱ سال</button>
+          </div>
+        </div>
+        <div class="mv-cols" id="mvCols"></div>
+        <div class="mv-note" id="mvNote">در حال آماده‌سازیِ بازار…</div>
       </div>
       <div class="watch-grid" id="watchGrid"></div>
       <!-- نسخهٔ ۷۳ (خواستهٔ علی): توضیحاتِ زیرِ نمودارها و فرمِ «افزودن از دیده‌بان رابین» حذف شد -->
@@ -3522,6 +3565,9 @@ body {
      «دو تا رمز ارز آخر حذف کن»: میپل (SYRUP) و تراک (TRAC) از لیست حذف شدند.
      و «پنل بالای صفحه همیشه باز نشان داده بشه»: سرصفحهٔ «بازار در یک نگاه» static شد —
      لمسِ سرصفحه، ناوبریِ چیپ و برگشتنِ به بالای صفحه هیچ‌کدام پنل را جمع نمی‌کنند. */
+  /* نسخهٔ ۸۱ (خواسته‌های علی): «صدرشکارِ بازار» بالای همین پنل — بیشترین رشد و افت در چهار بازهٔ
+     ۲۴ ساعت/هفته/ماه/سال، از خوراکِ یکجای بیت‌پین (v1/mkt/markets — همهٔ ۵۹۳ جفتِ تتری با یک درخواست)
+     + کارت‌های همین برنامه (بورس و طلا و ارز)؛ لمسِ هر ردیف، چارتِ کندلیِ همان ارز را باز می‌کند. */
   var WATCH = [
     { id: 'usdt',   name: 'دلار',   kind: 'tgju', key: 'price_dollar_rl', div: 10, unit: 'تومان' },
     { id: 'usdtw',  name: 'USDT',       kind: 'bp', mk: 'USDT_IRT',  key: 'crypto-tether-irr', tf: 0.1, div: 1, unit: 'تومان' },
@@ -3535,19 +3581,24 @@ body {
     { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
     { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
     { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' },
-    { id: 'btc',    name: 'BTC',        kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار' },
+    { id: 'btc',    name: 'BTC',        kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار', cg: 'bitcoin' },
     /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ — نام‌ها از نسخهٔ ۷۷ تیکرِ لاتین است ── */
-    { id: 'eth',    name: 'ETH',        kind: 'bp', mk: 'ETH_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'sol',    name: 'SOL',        kind: 'bp', mk: 'SOL_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'sui',    name: 'SUI',        kind: 'bp', mk: 'SUI_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'tao',    name: 'TAO',        kind: 'bp', mk: 'TAO_USDT',    div: 1,  unit: 'دلار' },
-    { id: 'render', name: 'RENDER',     kind: 'bp', mk: 'RENDER_USDT', div: 1,  unit: 'دلار' },
-    { id: 'akt',    name: 'AKT',        kind: 'bp', mk: 'AKT_USDT',    div: 1,  unit: 'دلار' }
+    /* نسخهٔ ۸۱: cg = شناسهٔ CoinGecko برای تکمیلِ تاریخچهٔ یک‌سالهٔ ارزهای جوان — بیت‌پین برای
+       TAO فقط ~۱۰۳ کندل روزانه دارد و AKT ~۹۶ کندل (تستِ زندهٔ ۱۴۰۵/۰۹/۲۷)؛ چون این دو به‌تازگی
+       در بیت‌پین عرضه شده‌اند، «نمای یک‌ساله» در چارت‌شان خالی می‌ماند — گزارشِ علی.
+       کندل‌های پیش از اولین کندلِ بیت‌پین از قیمت‌های روزانهٔ CoinGecko ساخته می‌شود (میزبانِ جهانی،
+       CORS باز؛ در بدترین حالتِ محدودیت یا قطعی، چارت همان دادهٔ بیت‌پین را صادقانه نشان می‌دهد). */
+    { id: 'eth',    name: 'ETH',        kind: 'bp', mk: 'ETH_USDT',    div: 1,  unit: 'دلار', cg: 'ethereum' },
+    { id: 'sol',    name: 'SOL',        kind: 'bp', mk: 'SOL_USDT',    div: 1,  unit: 'دلار', cg: 'solana' },
+    { id: 'sui',    name: 'SUI',        kind: 'bp', mk: 'SUI_USDT',    div: 1,  unit: 'دلار', cg: 'sui' },
+    { id: 'tao',    name: 'TAO',        kind: 'bp', mk: 'TAO_USDT',    div: 1,  unit: 'دلار', cg: 'bittensor' },
+    { id: 'render', name: 'RENDER',     kind: 'bp', mk: 'RENDER_USDT', div: 1,  unit: 'دلار', cg: 'render-token' },
+    { id: 'akt',    name: 'AKT',        kind: 'bp', mk: 'AKT_USDT',    div: 1,  unit: 'دلار', cg: 'akash-network' }
   ];
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {} }, wErr = {}, wDirty = false;
+  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {} }, wErr = {}, wDirty = false;
   try {
     var savedW = JSON.parse(store.get('watch_v3', '{}'));
     if (savedW && typeof savedW === 'object' && !Array.isArray(savedW)) {
@@ -3559,6 +3610,7 @@ body {
         });
       }
       if (savedW.adjs && typeof savedW.adjs === 'object') wCache.adjs = savedW.adjs;   /* فاکتورهای تعدیل: یک روز معتبرند */
+      if (savedW.cg && typeof savedW.cg === 'object') wCache.cg = savedW.cg;   /* تاریخچهٔ جهانیِ ارزهای جوان — نسخهٔ ۸۱ */
       if (savedW.snaps && typeof savedW.snaps === 'object') wCache.snaps = savedW.snaps;   /* کندل‌های ضبط‌شدهٔ خودِ دستگاه — نسخهٔ ۶۳ */
     }
   } catch (e) {}
@@ -3605,7 +3657,12 @@ body {
     if (chartModal && !chartModal.hidden && chartState && chartState.id === id) closeChart();
     buildWatchGrid();
   }
-  function saveWatch() { if (!wDirty) return; wDirty = false; try { store.set('watch_v3', JSON.stringify(wCache)); } catch (e) {}
+  function saveWatch() { if (!wDirty) return; wDirty = false; try {
+    /* نسخهٔ ۸۱: تاریخچهٔ مجازیِ نمادهای صدرشکار و دادهٔ داخل‌روزیِ زنده ذخیره نمی‌شوند — حافظه سبک می‌ماند */
+    var h2 = {};
+    for (var k in wCache.hists) { if (wCache.hists[k] && wCache.hists[k].virt) continue; h2[k] = wCache.hists[k]; }
+    store.set('watch_v3', JSON.stringify({ quotes: wCache.quotes, hists: h2, adjs: wCache.adjs, snaps: wCache.snaps, cg: wCache.cg }));
+  } catch (e) {}
   }
   /* ذخیرهٔ تدریجی (نسخهٔ ۶۳): به‌جای انتظار برای تمام‌شدنِ همهٔ درخواست‌ها، هر نتیجه‌ای که رسید تا
      ۱٫۲ ثانیه بعد روی دستگاه ذخیره می‌شود — روی شبکهٔ موبایل که یک درخواستِ بورس می‌تواند طولانی
@@ -3766,6 +3823,7 @@ body {
       card.setAttribute('title', 'چارتِ تمام‌صفحهٔ ' + w.name + ' — منبع: ' + (q.src || '') + (q.d ? '؛ دیتا به تاریخِ ' + faNum(q.d) : '') + '؛ آخرین دریافت: ' + tfmt(q.ts || Date.now()));
     }
     var rows = h && Array.isArray(h.rows) ? h.rows : null;
+    if (w.kind === 'bp' && w.cg && rows && rows.length < 355) { var fr = fullRows(w); if (fr && fr.length > rows.length) rows = fr; }   /* نسخهٔ ۸۱: یک‌سالهٔ کاملِ ارز جوان */
     if (rows && rows.length > 1) {
       var arr = [], step = Math.max(1, Math.ceil(rows.length / 110));
       for (var i = 0; i < rows.length; i += step) arr.push(rows[i][4]);
@@ -4016,6 +4074,7 @@ body {
       saveWatch();
       if (btn) btn.classList.remove('loading');
       var t = $('#watchTime'); if (t) t.textContent = tfmt(Date.now());
+      paintMovers();
       if (/diag/.test(location.hash)) showDiag();
     }
     function gotQuote(w, r, src) {
@@ -4083,6 +4142,224 @@ body {
     }
   }
 
+  /* ═══════════ نسخهٔ ۸۱ — صدرشکارِ بازار + خوراکِ یکجا + تاریخچهٔ جهانی + چارتِ زندهٔ داخل‌روزی ═══════════ */
+  /* خوراکِ یکجای بیت‌پین (خواستهٔ دومِ علی): «سایت ارز دیجیتال API برای دریافت کل قیمت‌ها یکجا دارد» —
+     همان بیت‌پین خودش چنین خوراکی دارد: v1/mkt/markets همهٔ ۱۳۹۵ بازار را با یک درخواست می‌دهد
+     (نرخ + تغییرِ ۲۴ ساعت + حجم)؛ پاسخش سنگین است (۳MB) پس فقط برای صدرشکار و هنگامِ نیاز گرفته
+     می‌شود و ۱۰ دقیقه روی دستگاه کش می‌ماند — واکشیِ نرخِ کارت‌ها همان مسیرِ سبکِ قبلی است. */
+  var BPM = 'https://api.bitpin.ir/v1/mkt/markets/';
+  var bpMkt = { p: null, ts: 0 };
+  function bpMktAll() {
+    if (bpMkt.p && Date.now() - bpMkt.ts < 600000) return bpMkt.p;
+    bpMkt.ts = Date.now();
+    bpMkt.p = getJSON(BPM).then(function (j) {
+      var arr = (j && j.results) || [], out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var m = arr[i];
+        if (!m || !m.tradable || m.suspended || m.coming_soon) continue;
+        if (!m.currency2 || m.currency2.code !== 'USDT') continue;
+        var c1 = m.currency1 || {}, pi = m.price_info || {};
+        var v = num(pi.price), chg = num(pi.change);
+        if (!isFinite(v) || v <= 0) continue;
+        out.push({ mk: (c1.code || '') + '_USDT', code: c1.code || '', fa: c1.title_fa || '', v: v, chg: isFinite(chg) ? chg : null, vol: num(m.volume_24h) || 0 });
+      }
+      if (out.length < 20) throw new Error('bad bp markets');
+      try { store.set('bp_mkt_v1', JSON.stringify({ ts: Date.now(), rows: out })); } catch (e) {}
+      return out;
+    }).then(function (x) { bpMkt.ts = Date.now(); return x; }).catch(function (e) {
+      bpMkt.p = null;
+      var d = bpMktDisk();
+      if (d && Date.now() - (d.ts || 0) < 86400000) return d.rows;
+      throw e;
+    });
+    return bpMkt.p;
+  }
+  function bpMktDisk() {
+    try { var c = JSON.parse(store.get('bp_mkt_v1', '{}') || '{}'); if (c && Array.isArray(c.rows) && c.rows.length > 20) return c; } catch (e) {}
+    return null;
+  }
+
+  /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
+  var mvState = { i: 'd', busy: false };
+  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', y: '۱ سال' };
+  var STABLE = { USDC: 1, FDUSD: 1, TUSD: 1, DAI: 1, USDE: 1, USD1: 1, PYUSD: 1, USDD: 1, USDP: 1, GUSD: 1, BUSD: 1, EURC: 1, USDT: 1 };
+  function appItemPct(w, iv) {
+    var q = wCache.quotes[w.id];
+    if (iv === 'd') return (q && isFinite(q.pct)) ? q.pct : null;
+    var h = wCache.hists[w.id];
+    var rows = h && Array.isArray(h.rows) ? h.rows : null;
+    if ((!rows || rows.length < 8) && wCache.snaps[w.id] && wCache.snaps[w.id].length > 1) rows = wCache.snaps[w.id];
+    if (!rows || rows.length < 8) return null;
+    var back = iv === 'w' ? (w.kind === 'tse' ? 5 : 7) : iv === 'm' ? (w.kind === 'tse' ? 21 : 30) : (w.kind === 'tse' ? 235 : 365);
+    var i = rows.length - 1 - back; if (i < 0) i = 0;
+    var base = num(rows[i][4]); if (!isFinite(base) || base <= 0) return null;
+    var cur = (q && isFinite(q.v) && q.v > 0) ? q.v : num(rows[rows.length - 1][4]);
+    if (!isFinite(cur) || cur <= 0) return null;
+    return (cur / base - 1) * 100;
+  }
+  /* بازه‌های هفته/ماه/سال روی ۶۰ ارزِ پرمعاملهٔ بیت‌پین: تاریخچهٔ روزانهٔ هرکدام با یک درخواست،
+     استخرِ شش‌تاییِ هم‌زمان؛ نتیجه (سه درصد برای هر ارز) ۱۵ دقیقه کش می‌شود — نه کلِ کندل‌ها */
+  var mvTop = { p: null, ts: 0 };
+  function mvTop60() {
+    if (mvTop.p && Date.now() - mvTop.ts < 900000) return mvTop.p;
+    return bpMktAll().then(function (list) {
+      var top = list.slice().sort(function (a, b) { return (b.vol || 0) - (a.vol || 0); }).slice(0, 60);
+      var out = {}, pool = top.slice();
+      function one() {
+        var it = pool.shift();
+        if (!it) return Promise.resolve();
+        return bpBars(it.mk, 366).then(function (rows) {
+          var n = rows.length, last = (it.v > 0) ? it.v : rows[n - 1][4];
+          function pctBack(b) { var i = n - 1 - b; if (i < 0) i = 0; var c = rows[i][4]; return (isFinite(c) && c > 0 && last > 0) ? (last / c - 1) * 100 : null; }
+          out[it.mk] = { code: it.code, fa: it.fa, v: it.v, n: n, pw: pctBack(7), pm: pctBack(30), py: pctBack(365) };
+        }).catch(function () {}).then(one);
+      }
+      var starters = [];
+      for (var s = 0; s < 6; s++) starters.push(one());
+      return Promise.all(starters).then(function () {
+        mvTop.ts = Date.now();
+        try { store.set('mv_top_v1', JSON.stringify({ ts: mvTop.ts, rows: out })); } catch (e) {}
+        mvTop.p = Promise.resolve(out);
+        return out;
+      });
+    }).catch(function (e) {
+      try {
+        var c = JSON.parse(store.get('mv_top_v1', '{}') || '{}');
+        if (c.rows && Date.now() - (c.ts || 0) < 86400000) return c.rows;
+      } catch (e2) {}
+      mvTop.p = null;
+      throw e;
+    });
+  }
+  function mvEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function mvRowHtml(r) {
+    var p = (r.pct >= 0 ? '+' : '-') + Math.abs(r.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
+    return '<button type="button" class="mv-row" data-wid="' + mvEsc(r.wid || '') + '" data-mk="' + mvEsc(r.mk || '') + '" data-code="' + mvEsc(r.code) + '" data-fa="' + mvEsc(r.fa) + '" data-v="' + (isFinite(r.v) ? r.v : '') + '" data-pct="' + r.pct.toFixed(2) + '"><b class="mv-c">' + mvEsc(r.code) + '</b><span class="mv-fa">' + mvEsc(r.fa) + '</span><span class="mv-p ' + (r.pct >= 0 ? 'up' : 'down') + '">' + p + '</span></button>';
+  }
+  function paintMovers() {
+    var cols = $('#mvCols'), note = $('#mvNote'); if (!cols || !note) return;
+    var iv = mvState.i, list = [], watchMk = {};
+    WATCH.forEach(function (w) { if (w.mk) watchMk[w.mk] = 1; });
+    WATCH.forEach(function (w) {
+      var p = appItemPct(w, iv);
+      if (p == null) return;
+      list.push({ code: w.name, fa: w.kind === 'tse' ? 'بورس' : (w.kind === 'tgju' ? (w.unit === 'دلار' ? 'جهانی' : 'داخلی') : 'بیت‌پین'), pct: p, wid: w.id, v: (wCache.quotes[w.id] || {}).v });
+    });
+    if (iv === 'd') {
+      var disk = bpMktDisk();
+      if (disk) disk.rows.forEach(function (r) {
+        if (watchMk[r.mk] || STABLE[r.code]) return;
+        if (isFinite(r.chg)) list.push({ code: r.code, fa: r.fa, pct: r.chg, mk: r.mk, v: r.v });
+      });
+      note.textContent = disk
+        ? ('۲۴ ساعت: همهٔ ' + faNum(String(disk.rows.length)) + ' جفتِ تتریِ بیت‌پین در یک درخواستِ یکجا + کارت‌های همین برنامه — لمسِ هر ردیف: چارتِ کندلیِ همان ارز.')
+        : 'اولین دریافتِ کلِ بازار بیت‌پین در جریان است…';
+      if (!bpMkt.p && (!disk || Date.now() - (disk.ts || 0) > 600000) && !mvState.busy) {
+        mvState.busy = true;
+        bpMktAll().then(function () { mvState.busy = false; paintMovers(); }, function () { mvState.busy = false; });
+      }
+    } else {
+      var top = null;
+      try { var c = JSON.parse(store.get('mv_top_v1', '{}') || '{}'); if (c.rows && Date.now() - (c.ts || 0) < 86400000) top = c.rows; } catch (e) {}
+      if (top) {
+        for (var k in top) {
+          var r = top[k];
+          if (watchMk[k] || STABLE[r.code]) continue;   /* ارزهای پایدار رشد/افتِ معنادار ندارند — نسخهٔ ۸۱ */
+          var p = iv === 'w' ? r.pw : iv === 'm' ? r.pm : r.py;
+          if (isFinite(p)) list.push({ code: r.code, fa: r.fa, pct: p, mk: k, v: r.v });
+        }
+        note.textContent = MV_IV[iv] + ': ۶۰ ارزِ پرمعاملهٔ بیت‌پین + کارت‌های همین برنامه؛ پایه، پایانیِ همان بازهٔ قبل است' + (iv === 'y' ? ' — ارزهایی که کمتر از یک سال در بیت‌پین‌اند از آغازِ عرضه‌شان سنجیده می‌شوند.' : '.');
+      } else if (!mvState.busy) {
+        mvState.busy = true;
+        mvTop60().then(function () { mvState.busy = false; paintMovers(); }, function () { mvState.busy = false; paintMovers(); });
+        note.textContent = 'در حال گرفتنِ تاریخچهٔ ۶۰ ارزِ پرمعامله از بیت‌پین… چند ثانیه صبر کن.';
+      }
+    }
+    list.sort(function (a, b) { return b.pct - a.pct; });
+    var ups = list.filter(function (r) { return r.pct > 0.05; }).slice(0, 5);
+    var dns = list.slice().reverse().filter(function (r) { return r.pct < -0.05; }).slice(0, 5);
+    cols.innerHTML =
+      '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">در این بازه رشدِ چشمگیری نبود</div>') + '</div>' +
+      '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">در این بازه افتِ چشمگیری نبود</div>') + '</div>';
+  }
+  /* لمسِ ردیفِ صدرشکار → چارت: کارت‌های دیده‌بان مستقیم؛ ارزهای دیگر با «کارتِ مجازی» که
+     تاریخچه‌اش هنگامِ باز شدن از بیت‌پین گرفته می‌شود (بدونِ ورود به دیده‌بان) */
+  function openChartMk(mk, code, fa, v, pct) {
+    var id = 'vm_' + mk;
+    if (!WATCH_BY_ID[id]) WATCH_BY_ID[id] = { id: id, name: code || mk.split('_')[0], kind: 'bp', mk: mk, div: 1, unit: 'دلار', virt: true, fa: fa || '' };
+    if (isFinite(v) && v > 0) wCache.quotes[id] = { v: v, pct: isFinite(pct) ? pct : null, ts: Date.now(), src: 'BITPIN' };
+    delete wErr[id];
+    openChart(id, true);
+  }
+
+  /* ── تکمیلِ یک‌سالهٔ ارزهای جوان از CoinGecko (خواستهٔ سومِ علی: «قیمت بعضی از ارزه نمای یک ساله نیست») ── */
+  function fullRows(w) {
+    var h = wCache.hists[w.id];
+    var rows = h && Array.isArray(h.rows) ? h.rows : null;
+    if (!rows || !w.cg || rows.length >= 355) return rows;
+    var cg = wCache.cg[w.id];
+    if (!cg || !Array.isArray(cg.rows) || Date.now() - (cg.ts || 0) > 12 * 3600000) return rows;
+    var firstJdn = jdnOf(rows[0][0]), out = [];
+    for (var i = 0; i < cg.rows.length; i++) { if (jdnOf(cg.rows[i][0]) < firstJdn) out.push(cg.rows[i]); }
+    return out.concat(rows);
+  }
+  function cgFetch(w) {
+    if (!w.cg) return;
+    getJSON('https://api.coingecko.com/api/v3/coins/' + w.cg + '/market_chart?vs_currency=usd&days=365').then(function (j) {
+      var pr = j && j.prices;
+      if (!Array.isArray(pr) || pr.length < 30) throw new Error('bad cg');
+      var rows = [], prev = null;
+      for (var i = 0; i < pr.length; i++) {
+        var v = pr[i][1];
+        if (!isFinite(v) || v <= 0) continue;
+        var d = new Date(pr[i][0] + 12600000);
+        var jd = jalaliOfGreg(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+        var o = prev != null ? prev : v;
+        rows.push([jd, o, Math.min(o, v), Math.max(o, v), v]);
+        prev = v;
+      }
+      if (rows.length < 30) throw new Error('bad cg rows');
+      wCache.cg[w.id] = { ts: Date.now(), rows: rows };
+      delete wCache.cgFail[w.id];
+      wDirty = true; scheduleSave();
+      paintWatch(w); refreshChartIf(w.id);
+    }).catch(function () {
+      /* میزبانِ جهانی محدود/قطع است: ۱۰ دقیقه دوباره تلاش نمی‌شود — چارت صادقانه همان بیت‌پین را می‌دهد */
+      wCache.cgFail[w.id] = Date.now();
+    });
+  }
+
+  /* ── کندلِ داخل‌روزی (خواستهٔ چهارمِ علی: «بررسی و تحلیل زندهٔ چارت») ── */
+  var RES_DAYS = { '240': 60, '60': 14, '15': 2 };   /* پنجرهٔ هر تایم‌فریم: ۴ساعت=۶۰ روز، ۱ساعت=۱۴ روز، ۱۵دقیقه=۴۸ ساعت */
+  function bpBarsRes(mk, res, days) {
+    var per = res === '240' ? 6 : res === '60' ? 24 : 96;
+    var to = Math.floor(Date.now() / 1000), from = to - (days + 1) * 86400;
+    return getJSON(BP + '?symbol=' + mk + '&res=' + res + '&from=' + from + '&to=' + to + '&countBack=' + (days * per + 4)).then(function (arr) {
+      if (!Array.isArray(arr) || arr.length < 2) throw new Error('bad bp intra');
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var b = arr[i] || {};
+        var c = num(b.close); if (!isFinite(c) || c <= 0) continue;
+        var o = num(b.open), l = num(b.low), h = num(b.high);
+        if (!isFinite(o) || o <= 0) o = c;
+        if (!isFinite(l) || l <= 0) l = c;
+        if (!isFinite(h) || h <= 0) h = c;
+        var t = num(b.time);
+        var d = t > 0 ? new Date(t + 12600000) : null;
+        var jd = d ? jalaliOfGreg(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()) : '';
+        var hm = d ? p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) : '';
+        out.push([jd, o, l, h, c, null, null, hm, num(b.volume) || 0]);
+      }
+      return out;
+    });
+  }
+  function cmLegendPaint() {
+    var intra = chartState && chartState.res && chartState.res !== '1D';
+    var a = $('#cmLgA'), b = $('#cmLgB');
+    if (a) a.textContent = intra ? 'موینگ ۷' : 'موینگ ۶۳ اسپیشیال';
+    if (b) b.textContent = intra ? 'موینگ ۲۵' : 'موینگ ۱۲۶';
+  }
+
   /* ── صفحهٔ عیب‌یابی (#diag): وضعیت دادهٔ پنل بازار + بررسی نصب ── */
   function showDiag() {
     var box = $('#diagBox');
@@ -4129,6 +4406,12 @@ body {
           '<button type="button" data-r="270">۹ ماهه</button>' +
           '<button type="button" data-r="365">۱ سال</button>' +
         '</div>' +
+        '<div class="cm-res" id="cmRes" hidden>' +
+          '<button type="button" data-res="15">۱۵ دقیقه</button>' +
+          '<button type="button" data-res="60">۱ ساعت</button>' +
+          '<button type="button" data-res="240">۴ ساعت</button>' +
+          '<button type="button" data-res="1D" class="on">روزانه</button>' +
+        '</div>' +
         '<div class="cm-zoombar" id="cmZoomBar">' +
           '<button type="button" id="cmMode" aria-pressed="false" title="نمودارِ خطیِ هموار: روند، کف‌ها (موقعیتِ خرید) و اصلاح‌ها در یک نما">خطی</button>' +
           '<button type="button" id="cmZoomIn" aria-label="بزرگ‌نمایی چارت" title="بزرگ‌نمایی">＋</button>' +
@@ -4143,7 +4426,7 @@ body {
           '<div class="cm-tip" id="cmTip" hidden></div>' +
         '</div>' +
         '<div class="cm-stats" id="cmStats"></div>' +
-        '<div class="cm-legend" id="cmLegend"><span><i style="background:#C97B00"></i>موینگ ۶۳ اسپیشیال</span><span><i style="background:#000;box-shadow:0 0 0 1px #999"></i>موینگ ۱۲۶</span><span class="live"><i></i>زنده — به‌روزرسانی خودکار هر ۲ دقیقه</span><button class="cm-refr" id="cmRefr" type="button">تازه‌سازی</button></div>' +
+        '<div class="cm-legend" id="cmLegend"><span><i style="background:#C97B00"></i><b id="cmLgA" style="font-weight:inherit">موینگ ۶۳ اسپیشیال</b></span><span><i style="background:#000;box-shadow:0 0 0 1px #999"></i><b id="cmLgB" style="font-weight:inherit">موینگ ۱۲۶</b></span><span class="live"><i></i>زنده — تازه‌سازی خودکار</span><button class="cm-refr" id="cmRefr" type="button">تازه‌سازی</button></div>' +
         '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶). کندلِ روزِ امروز (نسخهٔ ۶۹) از خوراکِ لحظه‌ای زنده ساخته می‌شود چون تاریخچهٔ رسمی TSETMC فقط روزهای بسته‌شده را دارد؛ ساعاتِ معاملات: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰. کندلِ روزِ امروز سه منبع دارد (نسخهٔ ۷۰): نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ ضبط‌شدهٔ همین دستگاه — تا حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نباشد؛ حالتش در نوارِ آمارِ چارت صادقانه اعلام می‌شود. حالتِ خطی («دکمهٔ خطی») هم‌سبکِ نمودارِ مرجع است: خطِ آبیِ پررنگِ تمام‌پهنا با ناحیهٔ سایه‌دارِ واضح و نقطهٔ پایانیِ واضحِ سرِ خط، بدونِ موینگ؛ موینگ‌ها و خط‌چین مالِ حالتِ کندلی‌اند.</div>' +
       '</div>';
     document.body.appendChild(bd);
@@ -4243,6 +4526,21 @@ body {
       mb.classList.toggle('on', chartState.mode === 'line');
       hideTip(); cmApplyView();
     });
+    $$('#cmRes button', bd).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!chartState) return;
+        chartState.res = b.getAttribute('data-res') || '1D';
+        chartState.view = null;
+        $$('#cmRes button', bd).forEach(function (x) { x.classList.toggle('on', x === b); });
+        var rg = $('#cmRanges'); if (rg) rg.hidden = chartState.res !== '1D';
+        cmLegendPaint();
+        hideTip(); renderChart();
+      });
+    });
+    /* تپشِ زندهٔ چارتِ داخل‌روزی: هر دقیقه اگر پنجره دیده می‌شود، کندل‌های تازه می‌آیند (نسخهٔ ۸۱) */
+    setInterval(function () {
+      if (chartModal && !chartModal.hidden && chartState && chartState.res && chartState.res !== '1D' && !document.hidden) renderChart();
+    }, 60000);
     window.addEventListener('resize', function () { if (chartModal && !chartModal.hidden) renderChart(); });
     var tb = $('#themeBtn');
     if (tb) tb.addEventListener('click', function () { if (chartModal && !chartModal.hidden) setTimeout(renderChart, 30); });
@@ -4320,10 +4618,24 @@ body {
     var same = chartState && chartState.id === id;
     var keep = same ? chartState.range : 365;
     var keepMode = same ? chartState.mode : null;
-    chartState = { id: id, range: keep, mode: keepMode || 'candle', view: null, data: null, viewData: null };
+    var keepRes = (same && chartState.res) ? chartState.res : '1D';   /* نسخهٔ ۸۱: تایم‌فریم بینِ باز شدن‌ها می‌ماند */
+    chartState = { id: id, range: keep, mode: keepMode || 'candle', view: null, data: null, viewData: null, res: keepRes, pending: false, extSeam: null };
     ensureChartModal();
     $('#cmName').textContent = 'چارت — ' + w.name;
     cmPaintHead(w);
+    /* نسخهٔ ۸۱: تایم‌فریم‌های داخل‌روزی فقط برای رمزارزها؛ ردیفِ بازه‌ها در نمایِ داخل‌روزی جمع می‌شود */
+    var rRow = $('#cmRes'); if (rRow) rRow.hidden = w.kind !== 'bp';
+    var rg0 = $('#cmRanges'); if (rg0) rg0.hidden = (w.kind === 'bp' && keepRes !== '1D');
+    $$('#cmRes button').forEach(function (x) { x.classList.toggle('on', (x.getAttribute('data-res') || '1D') === (chartState.res || '1D')); });
+    cmLegendPaint();
+    /* کارت‌های صدرشکار (نمادهای بیرون از دیده‌بان): تاریخچه هنگامِ باز شدن از بیت‌پین گرفته می‌شود */
+    if (w.virt && !wCache.hists[id]) {
+      chartState.pending = true;
+      bpHist(w).then(function (rs) {
+        wCache.hists[id] = { ts: Date.now(), rows: rs, virt: 1 };
+        if (chartState && chartState.id === id) { chartState.pending = false; renderChart(); }
+      }, function () { if (chartState && chartState.id === id) chartState.pending = false; });
+    }
     /* نسخهٔ ۷۰ — کندلِ امروز به خوراکِ لحظه‌ایِ تازه نیاز دارد: اگر نرخِ این نماد کهنه است
        (بیش از ۹۰ ثانیه) یا اصلاً نیست یا در دلِ جلسه، dEvenِ امروز را ندارد، همین لحظه یک
        درخواستِ تازه زده می‌شود؛ نتیجه‌اش خودکار روی چارتِ باز و کارت می‌نشیند. این همان
@@ -4373,6 +4685,39 @@ body {
     var w = WATCH_BY_ID[chartState.id];
     var h = wCache.hists[chartState.id];
     var rows = h && Array.isArray(h.rows) ? h.rows : (wCache.snaps[chartState.id] || []);
+    /* ── نسخهٔ ۸۱: چارتِ زندهٔ داخل‌روزی (۱۵ دقیقه/۱ ساعت/۴ ساعت) — فقط رمزارزها؛ کشِ ۹۰ ثانیه‌ای ── */
+    var intraKey = null;
+    if (w.kind === 'bp' && chartState.res && chartState.res !== '1D') {
+      intraKey = chartState.id + '|' + chartState.res;
+      var intr = wCache.intra[intraKey];
+      if (!intr || Date.now() - intr.ts > 90000) {
+        chartState.pending = !intr;
+        bpBarsRes(w.mk, chartState.res, RES_DAYS[chartState.res] || 60).then(function (rs) {
+          wCache.intra[intraKey] = { ts: Date.now(), rows: rs };
+          if (chartModal && !chartModal.hidden && chartState && chartState.id === w.id) { chartState.pending = false; renderChart(); }
+        }, function () { if (chartState) chartState.pending = false; });
+      }
+      if (intr) { rows = intr.rows; chartState.pending = false; } else rows = [];
+    }
+    /* ── نسخهٔ ۸۱: کندلِ زندهٔ روزانهٔ رمزارز — حینِ باز بودنِ چارت، تاریخچه هر ۲ دقیقه تازه می‌شود ── */
+    else if (w.kind === 'bp' && h && Array.isArray(h.rows) && h.rows.length > 1 && Date.now() - (h.ts || 0) > 120000 && !h._f) {
+      h._f = 1;
+      bpHist(w).then(function (rs) {
+        wCache.hists[w.id] = { ts: Date.now(), rows: rs };
+        if (chartModal && !chartModal.hidden && chartState && chartState.id === w.id) renderChart();
+      }, function () { if (wCache.hists[w.id]) { try { delete wCache.hists[w.id]._f; } catch (e) {} } });
+    }
+    /* ── نسخهٔ ۸۱: تکمیلِ یک‌سالهٔ ارزهای جوان (TAO/AKT…) از CoinGecko + هشدارِ صادقانهٔ آمیختن ── */
+    if (w.kind === 'bp' && !intraKey && w.cg) {
+      var cgc = wCache.cg[w.id];
+      var cool = wCache.cgFail[w.id] && Date.now() - wCache.cgFail[w.id] < 600000;
+      if (rows.length < 355 && (!cgc || Date.now() - cgc.ts > 12 * 3600000) && !cool) cgFetch(w);
+      if (rows.length < 355) {
+        var fr = fullRows(w);
+        if (fr && fr.length > rows.length) { chartState.extSeam = rows.length ? rows[0][0] : ''; rows = fr; }
+        else chartState.extSeam = null;
+      } else chartState.extSeam = null;
+    } else if (!intraKey) chartState.extSeam = null;
     /* ── کندلِ زندهٔ امروز (نسخهٔ ۶۹؛ نسخهٔ ۷۰ سه‌منبعی و مقاوم — گزارشِ علی: «نه کندلِ امروز و نه نمودارِ خطی درست نشدن») ──
        میزبانِ تاریخچهٔ TSETMC فقط روزهای بسته‌شده را می‌دهد و کندلِ امروز هیچ‌وقت داخلش نیست.
        نسخهٔ ۶۹ کندلِ امروز را فقط از نرخِ لحظه‌ای می‌گرفت؛ هر جا آن درخواست از خطِ کاربر جواب
@@ -4425,11 +4770,14 @@ body {
       var od = rows.length ? daysOld(rows[rows.length - 1][0]) : 0;
       if (od > 7) msgs.push('آخرین دیتای این چارت به تاریخِ ' + faDate(rows[rows.length - 1][0]) + ' است (' + faNum(String(od)) + ' روز پیش) — میزبانِ تازهٔ داده از خطِ شما در دسترس نیست؛ به‌محضِ درست‌شدنِ اتصال، چارت خودکار تازه می‌شود.');
       /* نسخهٔ ۶۶ — تضمینِ تعدیل: چارتِ تعدیل‌نشده هرگز بی‌خبر دیده نمی‌شود */
+      if (chartState.extSeam) msgs.push('چون این ارز به‌تازگی در بیت‌پین عرضه شده و تاریخچهٔ یک‌سالهٔ کامل ندارد، کندل‌های پیش از ' + faDate(chartState.extSeam) + ' از میزبانِ جهانیِ CoinGecko تکمیل شده‌اند — در آن بخش باز/کمترین/بیشترینِ روز تقریبی است؛ کندل‌های بیت‌پین دقیق‌اند.');
       if (w.kind === 'tse' && h && h.adjusted === false) msgs.push('این چارت فعلاً «تعدیل‌شده» نیست — میزبانِ فاکتورهای رسمیِ تعدیلِ TSETMC از خطِ شما جواب نداده است؛ برنامه هر ۱۵ دقیقه خودش دوباره تلاش می‌کند و تا رسیدنِ فاکتورها، احتمالِ شکافِ افزایش سرمایه در این چارت هست و این هشدار روشن می‌ماند.');
       else if (w.kind === 'tse' && !h && rows.length) msgs.push('این چارت موقتاً از کندل‌های ضبط‌شدهٔ خودِ همین دستگاه ساخته شده — بدون فاکتورِ تعدیل؛ به‌محضِ درست‌شدنِ اتصال، چارتِ رسمیِ تعدیل‌شدهٔ TSETMC جای آن را می‌گیرد.');
       if (msgs.length) { warn.hidden = false; warn.textContent = msgs.join(' '); } else warn.hidden = true;
     }
-    var M63 = 63, M126 = 126, ma = [], ma2 = [];
+    /* نسخهٔ ۸۱: در تایم‌فریمِ داخل‌روزی موینگ‌های کوتاه‌تر معنا دارند — ۷ و ۲۵ کندلی */
+    var intra = chartState.res && chartState.res !== '1D';
+    var M63 = intra ? 7 : 63, M126 = intra ? 25 : 126, ma = [], ma2 = [];
     for (var i = 0; i < rows.length; i++) {
       var s = 0, ok = true;
       if (i < M63 - 1) ok = false;
@@ -4452,7 +4800,7 @@ body {
     /* واحد نمودار = واحد کارت: ریالِ منبع با همان div به تومان/دلار تبدیل می‌شود تا محور و راهنما با کارت یکی باشد */
     data = data.map(function (r, k) {
       var m = ma[off + k], m2 = ma2[off + k];
-      return [r[0], r[1] / w.div, r[2] / w.div, r[3] / w.div, r[4] / w.div, (m == null ? null : m / w.div), (m2 == null ? null : m2 / w.div)];
+      return [r[0], r[1] / w.div, r[2] / w.div, r[3] / w.div, r[4] / w.div, (m == null ? null : m / w.div), (m2 == null ? null : m2 / w.div), r[7] || null, r[8] || null];
     });
     chartState.data = data;
     if (!data.length) {
@@ -4460,7 +4808,9 @@ body {
       var sb = $('#cmStats'); if (sb) sb.textContent = '';
       cmZoomPaint();
       canvas.style.display = 'none'; tip.hidden = true; empty.hidden = false;
-      empty.textContent = 'تاریخچهٔ این نماد از میزبانش نیامده (api.tgju.org از بعضی خط‌های اینترنت ایران پاسخ نمی‌دهد). نرخِ روی کارت تازه و درست است؛ از این به بعد برنامه هر روز یک کندل از نرخِ واقعیِ همین دستگاه ضبط می‌کند و این چارت کم‌کم پُر می‌شود. دکمهٔ «به‌روزرسانی» سرِ پنل هم دوباره تلاش می‌کند.';
+      empty.textContent = chartState.pending
+        ? ('در حال گرفتنِ تاریخچهٔ ' + (w ? w.name : '') + ' از بیت‌پین…')
+        : 'تاریخچهٔ این نماد از میزبانش نیامده (api.tgju.org از بعضی خط‌های اینترنت ایران پاسخ نمی‌دهد). نرخِ روی کارت تازه و درست است؛ از این به بعد برنامه هر روز یک کندل از نرخِ واقعیِ همین دستگاه ضبط می‌کند و این چارت کم‌کم پُر می‌شود. دکمهٔ «به‌روزرسانی» سرِ پنل هم دوباره تلاش می‌کند.';
       return;
     }
     canvas.style.display = ''; empty.hidden = true;
@@ -4621,6 +4971,23 @@ body {
       if (qb - qt < bmin) qb = qt + bmin;   /* بدنهٔ حداقلی — حتی دوجی هم در نگاهِ اول دیده می‌شود */
       ctx.fillRect(bl, qt, bw, qb - qt);
     }
+    /* حجم معاملات (نسخهٔ ۸۱): اگر کندل‌ها حجم داشته باشند (کندلِ داخل‌روزیِ بیت‌پین)، نوارِ حجم
+       در ۱۵٪ پایینِ محوطه با رنگِ همان کندل کشیده می‌شود — موجِ خرید و فروش در نگاه دیده می‌شود */
+    var hasVol = false;
+    for (var iv0 = 0; iv0 < n; iv0++) { if (data[iv0][8] != null && isFinite(data[iv0][8]) && data[iv0][8] > 0) { hasVol = true; break; } }
+    if (hasVol) {
+      var vmax = 0;
+      for (var iv1 = 0; iv1 < n; iv1++) { var vv0 = data[iv1][8]; if (vv0 > vmax) vmax = vv0; }
+      var volH = plotH * 0.15, yBase = cssH - padB;
+      for (var iv2 = 0; iv2 < n; iv2++) {
+        var dv = data[iv2], hv = vmax > 0 ? (dv[8] || 0) / vmax * volH : 0;
+        if (hv <= 0.5) continue;
+        var xv = x0 + iv2 * cw;
+        var vl = Math.round(xv * dpr - bwDev / 2) / dpr;
+        ctx.fillStyle = cmRgba(dv[4] >= dv[1] ? (dark ? '#4ADE9A' : '#0B8A5A') : (dark ? '#FF8080' : '#D43232'), 0.32);
+        ctx.fillRect(vl, yBase - hv, bw, hv);
+      }
+    }
     /* موینگ ۱۲۶ (خواستهٔ علی — نسخهٔ ۶۴): خط مشکی میانگین متحرک سادهٔ ۱۲۶ روز کاری؛
        در زمینهٔ تیره با هالهٔ روشن کشیده می‌شود تا «مشکی» واقعاً دیده شود */
     ctx.save();
@@ -4695,14 +5062,18 @@ body {
     ctx.restore();
     var tip = $('#cmTip');
     tip.hidden = false;
+    /* نسخهٔ ۸۱: برچسبِ موینگ‌ها در راهنما هم در تایم‌فریمِ داخل‌روزی کوتاه می‌شود */
+    var lgATxt = ($('#cmLgA') || {}).textContent || 'موینگ ۶۳';
+    var lgBTxt = ($('#cmLgB') || {}).textContent || 'موینگ ۱۲۶';
     tip.innerHTML =
-      '<span class="r"><b>تاریخ</b><span>' + faDate(d[0]) + '</span></span>' +
+      '<span class="r"><b>تاریخ</b><span>' + (d[7] ? faDate(String(d[0]).slice(0, 10)) + ' — ' + faNum(d[7]) : faDate(d[0])) + '</span></span>' +
       '<span class="r"><b>باز</b><span>' + cmFmt(d[1]) + '</span></span>' +
       '<span class="r"><b>بیشترین</b><span>' + cmFmt(d[3]) + '</span></span>' +
       '<span class="r"><b>کمترین</b><span>' + cmFmt(d[2]) + '</span></span>' +
       '<span class="r"><b>پایانی</b><span>' + cmFmt(d[4]) + '</span></span>' +
-      (d[5] != null && isFinite(d[5]) ? '<span class="r"><b>موینگ ۶۳</b><span>' + cmFmt(d[5]) + '</span></span>' : '') +
-      (d[6] != null && isFinite(d[6]) ? '<span class="r"><b>موینگ ۱۲۶</b><span>' + cmFmt(d[6]) + '</span></span>' : '');
+      (d[5] != null && isFinite(d[5]) ? '<span class="r"><b>' + lgATxt + '</b><span>' + cmFmt(d[5]) + '</span></span>' : '') +
+      (d[6] != null && isFinite(d[6]) ? '<span class="r"><b>' + lgBTxt + '</b><span>' + cmFmt(d[6]) + '</span></span>' : '') +
+      (d[8] != null && isFinite(d[8]) && d[8] > 0 ? '<span class="r"><b>حجم</b><span>' + cmFmt(d[8]) + '</span></span>' : '');
     var px = (ev.clientX - r.left) + 14;
     if (px + tip.offsetWidth > g.cssW - 4) px = (ev.clientX - r.left) - tip.offsetWidth - 14;
     if (px < 4) px = 4;
@@ -4782,6 +5153,23 @@ body {
   var wrBtn = $('#watchRefresh');
   if (wrBtn) wrBtn.addEventListener('click', function () { refreshWatch(true); });
   refreshWatch(false);
+  /* ── نسخهٔ ۸۱: صدرشکارِ بازار — بیشترین رشد و افت در چهار بازه؛ لمسِ هر ردیف = چارتِ همان ارز ── */
+  paintMovers();
+  $$('#mvTabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mvState.i = b.getAttribute('data-i') || 'd';
+      $$('#mvTabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      paintMovers();
+    });
+  });
+  var mvCols0 = $('#mvCols');
+  if (mvCols0) mvCols0.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.mv-row') : null;
+    if (!b) return;
+    var wid = b.getAttribute('data-wid'), mk = b.getAttribute('data-mk');
+    if (wid && WATCH_BY_ID[wid]) { openChart(wid, true); return; }
+    if (mk) openChartMk(mk, b.getAttribute('data-code') || mk.split('_')[0], b.getAttribute('data-fa') || '', num(b.getAttribute('data-v')), num(b.getAttribute('data-pct')));
+  });
   setInterval(function () { if (!document.hidden) refreshWatch(false); }, 120000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - wLast > 60000) refreshWatch(false); });
 
