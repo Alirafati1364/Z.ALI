@@ -454,6 +454,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 [data-theme="dark"] .mv-col.up .mv-colh { color: #4ADE9A; } [data-theme="dark"] .mv-col.dn .mv-colh { color: #FF8080; }
 .mv-row { display: flex; align-items: center; gap: 5px; width: 100%; appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 4px 6px; border-radius: 8px; font: inherit; cursor: pointer; text-align: start; min-width: 0; }
 .mv-row:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mv-row .mv-r { font-size: 8px; color: var(--muted); flex: none; width: 14px; text-align: center; font-variant-numeric: tabular-nums; font-style: normal; }
 .mv-row .mv-c { font-weight: 800; font-size: 10.5px; flex: none; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mv-row .mv-fa { font-size: 8.5px; color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mv-row .mv-p { font-size: 10.5px; font-weight: 800; flex: none; font-variant-numeric: tabular-nums; }
@@ -1489,7 +1490,8 @@ body {
         <span class="wm-status">کندلِ تعدیل‌شدهٔ بورس + کندلِ زندهٔ سه‌منبعیِ امروز — لمسِ کارت: چارتِ تمام‌صفحه با بزرگ‌نمایی</span>
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
-      <!-- نسخهٔ ۸۱/۸۲ (خواستهٔ علی): صدرشکارِ بالای «بازار در یک نگاه» — از نسخهٔ ۸۲ فقط از لیستِ خودت سنجیده می‌شود -->
+      <!-- نسخهٔ ۸۱/۸۲ (خواستهٔ علی): صدرشکارِ بالای «بازار در یک نگاه» — از نسخهٔ ۸۲ فقط از لیستِ خودت سنجیده می‌شود؛
+           نسخهٔ ۸۴: همهٔ نمادها رتبه‌بندی و کامل؛ نسخهٔ ۸۵: بازه‌های ۶ ماه و ۵ سال -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -1497,7 +1499,9 @@ body {
             <button type="button" data-i="d" class="on">۲۴ ساعت</button>
             <button type="button" data-i="w">هفته</button>
             <button type="button" data-i="m">ماه</button>
+            <button type="button" data-i="m6">۶ ماه</button>
             <button type="button" data-i="y">۱ سال</button>
+            <button type="button" data-i="y5">۵ سال</button>
           </div>
         </div>
         <div class="mv-cols" id="mvCols"></div>
@@ -3582,6 +3586,26 @@ body {
     { id: 'system', name: 'سیستم',  kind: 'tse', ins: '47749661205825616', div: 10, unit: 'تومان' },
     { id: 'defra',  name: 'دفرا',   kind: 'tse', ins: '18303237082155264', div: 10, unit: 'تومان' },
     { id: 'caspi',  name: 'کاسپین', kind: 'tse', ins: '28431095903407567', div: 10, unit: 'تومان' },
+    /* ── سهام و صندوق‌های تازهٔ نسخهٔ ۸۳ (خواستهٔ علی): «تیپیکو.وبملت.وبانک.وسپه.سفارس.شپنا.فزر.
+       فسبزوار.شپدیس.آریا.ومعادن.کچاد.صندوق اهرمی نارنج اهرم و جهش به لیست برسی و تحلیل و چارت
+       و مقایسه اضافه کن» — کدِ نمادها از فهرستِ کاملِ TSETMC (با راستی‌آزماییِ ISIN: DTIP/BMLT/
+       BANK/SPAH/SFKZ/PNES/PZA/FSBZ/PRDZ/APO/MADN/CHML)؛ صندوق‌های اهرمی از تابلوی ETF.
+       همه با قیمتِ ریالی — تقسیم بر ۱۰ = تومان؛ چارتِ تعدیل‌شده و تحلیل مثلِ بقیهٔ نمادهای بورس */
+    { id: 'tipico', name: 'تیپیکو',  kind: 'tse', ins: '29758477602878557', div: 10, unit: 'تومان' },   /* سرمایه‌گذاری دارویی تامین */
+    { id: 'bmellat', name: 'وبملت',  kind: 'tse', ins: '778253364357513', div: 10, unit: 'تومان' },   /* بانک ملت */
+    { id: 'bbank',  name: 'وبانک',   kind: 'tse', ins: '48010225447410247', div: 10, unit: 'تومان' },   /* سرمایه‌گذاری گروه توسعه ملی */
+    { id: 'bsepah', name: 'وسپه',    kind: 'tse', ins: '2328862017676109', div: 10, unit: 'تومان' },   /* سرمایه‌گذاری سپه */
+    { id: 'sfars',  name: 'سفارس',   kind: 'tse', ins: '15521712617204216', div: 10, unit: 'تومان' },   /* سیمان فارس و خوزستان */
+    { id: 'shpna',  name: 'شپنا',    kind: 'tse', ins: '7745894403636165', div: 10, unit: 'تومان' },   /* پالایش نفت اصفهان */
+    { id: 'fzar',   name: 'فزر',     kind: 'tse', ins: '8175784894140974', div: 10, unit: 'تومان' },   /* پویا زرکان آق‌دره (فرابورس) */
+    { id: 'fsabz',  name: 'فسبزوار', kind: 'tse', ins: '37284308569715577', div: 10, unit: 'تومان' },   /* پارس فولاد سبزوار */
+    { id: 'shpdis', name: 'شپدیس',   kind: 'tse', ins: '20562694899904339', div: 10, unit: 'تومان' },   /* پتروشیمی پردیس */
+    { id: 'aria',   name: 'آریا',    kind: 'tse', ins: '55127657985997520', div: 10, unit: 'تومان' },   /* پلیمر آریا ساسول (فرابورس) */
+    { id: 'vmaadan', name: 'ومعادن', kind: 'tse', ins: '58931793851445922', div: 10, unit: 'تومان' },   /* توسعه معادن و فلزات */
+    { id: 'kchad',  name: 'کچاد',    kind: 'tse', ins: '18027801615184692', div: 10, unit: 'تومان' },   /* معدنی و صنعتی چادرملو */
+    { id: 'narenj', name: 'نارنج',   kind: 'tse', ins: '35831329532779850', div: 10, unit: 'تومان' },   /* صندوق اهرمی نارنج */
+    { id: 'ahrm',   name: 'اهرم',    kind: 'tse', ins: '17914401175772326', div: 10, unit: 'تومان' },   /* صندوق اهرمی کاریزما */
+    { id: 'jahesh', name: 'جهش',     kind: 'tse', ins: '7681671915916933', div: 10, unit: 'تومان' },   /* صندوق اهرمی جهش فارابی */
     { id: 'btc',    name: 'BTC',        kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار', cg: 'bitcoin' },
     /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ — نام‌ها از نسخهٔ ۷۷ تیکرِ لاتین است ── */
     /* نسخهٔ ۸۱: cg = شناسهٔ CoinGecko برای تکمیلِ تاریخچهٔ یک‌سالهٔ ارزهای جوان — بیت‌پین برای
@@ -3599,7 +3623,7 @@ body {
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {} }, wErr = {}, wDirty = false;
+  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {}, deep: {} }, wErr = {}, wDirty = false;
   try {
     var savedW = JSON.parse(store.get('watch_v3', '{}'));
     if (savedW && typeof savedW === 'object' && !Array.isArray(savedW)) {
@@ -3613,6 +3637,7 @@ body {
       if (savedW.adjs && typeof savedW.adjs === 'object') wCache.adjs = savedW.adjs;   /* فاکتورهای تعدیل: یک روز معتبرند */
       if (savedW.cg && typeof savedW.cg === 'object') wCache.cg = savedW.cg;   /* تاریخچهٔ جهانیِ ارزهای جوان — نسخهٔ ۸۱ */
       if (savedW.snaps && typeof savedW.snaps === 'object') wCache.snaps = savedW.snaps;   /* کندل‌های ضبط‌شدهٔ خودِ دستگاه — نسخهٔ ۶۳ */
+      if (savedW.deep && typeof savedW.deep === 'object') wCache.deep = savedW.deep;   /* لنگرهای ۵ سالِ صدرشکار — نسخهٔ ۸۵ */
     }
   } catch (e) {}
   try { store.set('watch_v1', ''); store.set('watch_v2', ''); store.set('ticker_cache_v4', ''); store.set('bp_mkt_v1', ''); store.set('mv_top_v1', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل — ۸۲: خوراکِ حذف‌شدهٔ کلِ بازار هم */
@@ -3662,7 +3687,7 @@ body {
     /* نسخهٔ ۸۱: تاریخچهٔ مجازیِ نمادهای صدرشکار و دادهٔ داخل‌روزیِ زنده ذخیره نمی‌شوند — حافظه سبک می‌ماند */
     var h2 = {};
     for (var k in wCache.hists) { if (wCache.hists[k] && wCache.hists[k].virt) continue; h2[k] = wCache.hists[k]; }
-    store.set('watch_v3', JSON.stringify({ quotes: wCache.quotes, hists: h2, adjs: wCache.adjs, snaps: wCache.snaps, cg: wCache.cg }));
+    store.set('watch_v3', JSON.stringify({ quotes: wCache.quotes, hists: h2, adjs: wCache.adjs, snaps: wCache.snaps, cg: wCache.cg, deep: wCache.deep }));   /* ۸۵: لنگرهای ۵ سال هم — چند کیلوبایت بیشتر نمی‌شوند */
   } catch (e) {}
   }
   /* ذخیرهٔ تدریجی (نسخهٔ ۶۳): به‌جای انتظار برای تمام‌شدنِ همهٔ درخواست‌ها، هر نتیجه‌ای که رسید تا
@@ -3911,8 +3936,8 @@ body {
       return { v: v, pct: p > 0 ? (v - p) / p * 100 : null };
     });
   }
-  function bpHist(w) {
-    return bpBars(w.mk, 366).then(function (rows) {
+  function bpHist(w, days) {
+    return bpBars(w.mk, days || 366).then(function (rows) {
       if (rows.length < 5) throw new Error('bad bp hist');
       return rows;
     });
@@ -3950,8 +3975,8 @@ body {
     }
     return rows;
   }
-  function tseHistAdj(ins) {
-    return getJSON(TSE + 'ClosingPrice/GetClosingPriceDailyList/' + ins + '/366').then(function (j) {
+  function tseHistAdj(ins, n) {
+    return getJSON(TSE + 'ClosingPrice/GetClosingPriceDailyList/' + ins + '/' + (n > 0 ? n : 366)).then(function (j) {
       var rows = (j && (j.closingPriceDaily || j.closingPriceDailyDts)) || [];
       var out = [];
       for (var i = 0; i < rows.length; i++) {
@@ -3987,9 +4012,10 @@ body {
 
   /* ── تاریخچهٔ روزانه با کندل کامل: tgju (باز/کم/بیش/پایان + تاریخ جلالی) — منبع مستقیم طلای داخلی، دلار تهران و مس؛ جانشینِ کارت‌های بیت‌پین هم همین است ──
      (تازه‌سنجِ نسخهٔ ۶۲ با حذف شاخص کل در نسخهٔ ۶۵ حذف شد؛ تنها مصرفش خوراکِ جانشینِ شاخص بود) */
-  function tgjuHist(key) {
-    /* میزبانِ تاریخچه از بعضی خط‌های ایران پاسخ نمی‌دهد: یک تلاش دوباره + آینهٔ دومِ api.tgju.com (نسخهٔ ۶۳) */
-    var u = 'v1/market/indicator/summary-table-data/' + key + '?lang=fa&order_dir=desc&length=366&draw=1';
+  function tgjuHist(key, n) {
+    /* میزبانِ تاریخچه از بعضی خط‌های ایران پاسخ نمی‌دهد: یک تلاش دوباره + آینهٔ دومِ api.tgju.com (نسخهٔ ۶۳)
+       نسخهٔ ۸۵: n = تعداد ردیف — لنگرِ ۵ سالِ صدرشکار با ۱۴۶۰ ردیف می‌آید (تستِ زنده: تا ۲۰۲۰) */
+    var u = 'v1/market/indicator/summary-table-data/' + key + '?lang=fa&order_dir=desc&length=' + (n > 0 ? n : 366) + '&draw=1';
     return getJSON('https://api.tgju.org/' + u).catch(function () {
       return pause(900).then(function () { return getJSON('https://api.tgju.org/' + u); });
     }).catch(function () {
@@ -4150,11 +4176,39 @@ body {
      شود ولی الان از کلِ بازارِ رمزارزها نمایش می‌دهد» — درست شد: صدرشکار فقط روی کارت‌های
      «بازار در یک نگاه» (لیستِ خودت: دلار، طلا، بورس، BTC و…) سنجیده می‌شود؛ خوراکِ سنگینِ
      کلِ بازارِ بیت‌پین (v1/mkt/markets، حدودِ ۳ مگابایت) که نسخهٔ ۸۱ فقط برای همین می‌گرفت
-     حذف شد — نرخِ کارت‌ها همان مسیرِ سبکِ همیشگی می‌آید و صدرشکار هم از همان کش ساخته می‌شود. */
+     حذف شد — نرخِ کارت‌ها همان مسیرِ سبکِ همیشگی می‌آید و صدرشکار هم از همان کش ساخته می‌شود.
+     نسخهٔ ۸۴ (خواستهٔ علی): «توی تعداد ردیف‌های صدرشکار می‌خوام تمام نمادهای من دیده بشن نه فقط ۵ تا» —
+     سقفِ ۵+۵ برداشته شد: همهٔ کارت‌های لیستِ خودت رتبه‌بندی و کامل نمایش داده می‌شوند.
+     نسخهٔ ۸۵ (خواستهٔ علی): «به صدرشکار ۶ ماه و ۵ سال گذشته اضافه کن» + «برسی کن برای تمام
+     نمادها محاسبات درست انجام میشه یا نه». دو کار: ۱) بازه‌های ۶ ماه و ۵ سال اضافه شد
+     (۶ ماه در تاریخچهٔ همین کارت‌ها هست؛ ۵ سال با لنگرِ دادهٔ عمیقِ مخصوص پایین‌تر).
+     ۲) عیبِ درستی پیدا و رفع شد: پایهٔ همهٔ بازه‌ها تا حالا با «شمارشِ ردیف» بود و چون
+     tgju جمعه‌ها و تعطیلی‌ها ردیف ندارد و بورس فقط روزهای کاری، «۱ سال» واقعاً
+     ۱۱ ماه (بورس) تا ۱٫۳ سال (tgju) می‌شد؛ حالا پایه با «تاریخِ تقویمی» گرفته می‌شود —
+     پایه = نرخِ پایانیِ آخرین ردیفی که تاریخش ≤ امروزِ منهایِ بازه است — برای همهٔ کارت‌ها دقیق. */
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
   var mvState = { i: 'd' };
-  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', y: '۱ سال' };
+  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', m6: '۶ ماه', y: '۱ سال', y5: '۵ سال' };   /* نسخهٔ ۸۵: ۶ ماه و ۵ سال */
+  /* ── نسخهٔ ۸۵: پنجرهٔ تقویمیِ هر بازه بر حسبِ روز — پایه با تاریخ می‌گیریده شود، نه شمارشِ ردیف ── */
+  var MV_DAYS = { w: 7, m: 30, m6: 183, y: 365, y5: 1825 };
+  function jdTime(s) {   /* '۱۴۰۴/۰۹/۲۷' → مُهرِ UTCِ همان روز؛ برای سنجشِ پنجرهٔ تقویمیِ بازه‌ها */
+    var p = String(s || '').match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+    if (!p) return NaN;
+    var g = j2g(+p[1], +p[2], +p[3]);
+    return Date.UTC(g[0], g[1] - 1, g[2]);
+  }
+  function baseAt(rows, days) {   /* پایهٔ بازه: پایانیِ آخرین ردیفی که تاریخش ≤ آخرین‌تاریخ − روزها؛
+     کارتِ جوان‌تر از بازه: اولین ردیف (آغازِ داده) — exact=false تا پیامش صادق بماند؛
+     جست‌وجوی دوبینی روی ردیف‌های مرتب — هر نقاشی فقط ~۱۱ تبدیلِ تاریخ */
+    var lastT = jdTime(rows[rows.length - 1][0]);
+    if (!isFinite(lastT)) return null;
+    var cutT = lastT - days * 86400000;
+    var lo = 0, hi = rows.length - 1, i = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (jdTime(rows[mid][0]) <= cutT) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+    if (i < 0) i = 0;
+    return { jd: rows[i][0], c: num(rows[i][4]), exact: jdTime(rows[i][0]) <= cutT };
+  }
   function appItemPct(w, iv) {
     var q = wCache.quotes[w.id];
     if (iv === 'd') return (q && isFinite(q.pct)) ? q.pct : null;
@@ -4162,38 +4216,52 @@ body {
     var rows = h && Array.isArray(h.rows) ? h.rows : null;
     if ((!rows || rows.length < 8) && wCache.snaps[w.id] && wCache.snaps[w.id].length > 1) rows = wCache.snaps[w.id];
     if (!rows || rows.length < 8) return null;
-    var back = iv === 'w' ? (w.kind === 'tse' ? 5 : 7) : iv === 'm' ? (w.kind === 'tse' ? 21 : 30) : (w.kind === 'tse' ? 235 : 365);
-    var i = rows.length - 1 - back; if (i < 0) i = 0;
-    var base = num(rows[i][4]); if (!isFinite(base) || base <= 0) return null;
     var cur = (q && isFinite(q.v) && q.v > 0) ? q.v : num(rows[rows.length - 1][4]);
     if (!isFinite(cur) || cur <= 0) return null;
-    return (cur / base - 1) * 100;
+    if (iv === 'y5') {   /* لنگرِ ۵ سال از دادهٔ عمیقِ مخصوص (کشِ ۲۴ ساعته)؛ اگر هنوز نرسیده، صادقانه از آغازِ دادهٔ کارت */
+      var dp = wCache.deep[w.id];
+      if (dp && isFinite(dp.c) && dp.c > 0) return (cur / dp.c - 1) * 100;
+    }
+    var b = baseAt(rows, MV_DAYS[iv] || 365);
+    if (!b || !(b.c > 0)) return null;
+    return (cur / b.c - 1) * 100;
   }
   function mvEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function mvRowHtml(r) {
     var p = (r.pct >= 0 ? '+' : '-') + Math.abs(r.pct).toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪';
-    return '<button type="button" class="mv-row" data-wid="' + mvEsc(r.wid || '') + '" data-mk="' + mvEsc(r.mk || '') + '" data-code="' + mvEsc(r.code) + '" data-fa="' + mvEsc(r.fa) + '" data-v="' + (isFinite(r.v) ? r.v : '') + '" data-pct="' + r.pct.toFixed(2) + '"><b class="mv-c">' + mvEsc(r.code) + '</b><span class="mv-fa">' + mvEsc(r.fa) + '</span><span class="mv-p ' + (r.pct >= 0 ? 'up' : 'down') + '">' + p + '</span></button>';
+    /* نسخهٔ ۸۴: رتبهٔ هر نماد سرِ ردیف — جدولِ کاملِ لیستِ خودت از رتبهٔ ۱ تا آخر خوانا می‌شود */
+    return '<button type="button" class="mv-row" data-wid="' + mvEsc(r.wid || '') + '" data-mk="' + mvEsc(r.mk || '') + '" data-code="' + mvEsc(r.code) + '" data-fa="' + mvEsc(r.fa) + '" data-v="' + (isFinite(r.v) ? r.v : '') + '" data-pct="' + r.pct.toFixed(2) + '"><i class="mv-r">' + faNum(String(r.rk || 0)) + '</i><b class="mv-c">' + mvEsc(r.code) + '</b><span class="mv-fa">' + mvEsc(r.fa) + '</span><span class="mv-p ' + (r.pct >= 0 ? 'up' : 'down') + '">' + p + '</span></button>';
   }
   function paintMovers() {
     var cols = $('#mvCols'), note = $('#mvNote'); if (!cols || !note) return;
     var iv = mvState.i, list = [];
+    if (iv === 'y5') mvDeepRefresh();   /* نسخهٔ ۸۵: لنگرهای ۵ سال کهنه/نرسیده — با فلگِ busy خودش یک‌بار می‌شود */
     WATCH.forEach(function (w) {   /* نسخهٔ ۸۲: فقط کارت‌های لیستِ خودت — نه کلِ بازار */
       var p = appItemPct(w, iv);
       if (p == null) return;
       list.push({ code: w.name, fa: w.kind === 'tse' ? 'بورس' : (w.kind === 'tgju' ? (w.unit === 'دلار' ? 'جهانی' : 'داخلی') : 'بیت‌پین'), pct: p, wid: w.id, v: (wCache.quotes[w.id] || {}).v });
     });
     list.sort(function (a, b) { return b.pct - a.pct; });
-    var ups = list.filter(function (r) { return r.pct > 0.05; }).slice(0, 5);
-    var dns = list.slice().reverse().filter(function (r) { return r.pct < -0.05; }).slice(0, 5);
+    /* نسخهٔ ۸۳ (خواستهٔ علی): «طلا در لیست صدرشکار قرار نمی‌گیره در بعضی بازه‌ها» — علتش آستانهٔ
+       ۰٫۰۵٪ بود که تغییرهای کوچکِ روز (مثلِ طلایِ ثابت) را کنار می‌گذاشت. حالا آستانه حذف شد:
+       همهٔ کارت‌های داده‌دار رتبه می‌گیرند.
+       نسخهٔ ۸۴ (خواستهٔ علی): «توی تعداد ردیف‌های صدرشکار می‌خوام تمام نمادهای من دیده بشن
+       نه فقط ۵ تا» — سقفِ ۵+۵ برداشته شد: جدولِ مرتب‌شده از وسط نصف می‌شود؛ نیمهٔ بالایی
+       (رشدِ بیشتر) در ستونِ «بیشترین رشد» و نیمهٔ پایینی در ستونِ «بیشترین افت» می‌نشیند —
+       هر نمادِ لیستِ خودت، دقیقاً یک‌بار و با رتبهٔ خودش دیده می‌شود؛ هیچ نمادی حذف نمی‌شود. */
+    list.forEach(function (r, i) { r.rk = i + 1; });   /* رتبهٔ سراسری: ستونِ رشد از ۱، ستونِ افت ادامه‌اش */
+    var half = Math.ceil(list.length / 2);
+    var ups = list.slice(0, half);
+    var dns = list.slice(half);
     var wait = !list.length;
     note.textContent = wait
       ? 'نرخِ کارت‌ها هنوز آماده نیست — چند ثانیه صبر کن یا «به‌روزرسانی» را بزن.'
       : (iv === 'd'
-          ? '۲۴ ساعت: تغییرِ همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — لمسِ هر ردیف: چارتِ همان کارت.'
-          : MV_IV[iv] + ': از کارت‌های لیستِ خودت؛ پایه، پایانیِ همان بازهٔ قبل است' + (iv === 'y' ? ' — کارت‌هایی که کمتر از یک سال قدمت دارند از آغازِ داده‌شان سنجیده می‌شوند.' : '.'));
+          ? '۲۴ ساعت: همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ لمسِ هر ردیف: چارتِ همان کارت.'
+          : MV_IV[iv] + ': همهٔ کارت‌های لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ پایه، نرخِ پایانیِ همان بازهٔ قبل است و کارت‌هایی که داده‌شان کوتاه‌تر از بازه است از آغازِ داده‌شان سنجیده می‌شود' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
     cols.innerHTML =
       '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه رشدِ چشمگیری نبود') + '</div>') + '</div>' +
-      '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه افتِ چشمگیری نبود') + '</div>') + '</div>';
+      '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'همهٔ کارت‌ها در ستونِ رشدند') + '</div>') + '</div>';
   }
   /* لمسِ ردیفِ صدرشکار → چارت: کارت‌های دیده‌بان مستقیم؛ ارزهای دیگر با «کارتِ مجازی» که
      تاریخچه‌اش هنگامِ باز شدن از بیت‌پین گرفته می‌شود (بدونِ ورود به دیده‌بان) */
@@ -4203,6 +4271,55 @@ body {
     if (isFinite(v) && v > 0) wCache.quotes[id] = { v: v, pct: isFinite(pct) ? pct : null, ts: Date.now(), src: 'BITPIN' };
     delete wErr[id];
     openChart(id, true);
+  }
+
+  /* ── نسخهٔ ۸۵: دادهٔ عمیقِ «۵ سال» صدرشکار — تاریخچهٔ معمولیِ کارت‌ها (حدود یک سال) برای
+     لنگرِ ۱۸۲۵ روز پیش کافی نیست؛ اینجا فقط «نرخِ پایانیِ همان روزِ ۵ سال پیش» گرفته و
+     کش می‌شود — حدود ۸۰ بایت به‌ازای هر کارت، نه کلِ ۱۸۰۰ کندل؛ حافظهٔ دستگاه سبک می‌ماند.
+     بیت‌پین: tv/get_bars از پنج سال پیش (تستِ زندهٔ ۱۴۰۵/۰۹/۲۷: ۱۸۳۵ کندلِ کامل)؛
+     TGJU: length=۱۴۶۰ (تستِ زنده: تا ۲۰۲۰ برمی‌گردد)؛ بورس: GetClosingPriceDailyList با
+     ۱۳۰۰ روزِ کاری + همان فاکتورهای تعدیلِ رسمی — رشدِ پنج‌ساله با افزایشِ سرمایه‌ها تعدیل می‌شود.
+     لنگرها ۲۴ ساعت اعتبارند و با هر رسیدن، جدول بی‌صدا دقیق‌تر می‌شود. */
+  var MV_DEEP_TTL = 24 * 3600 * 1000, deepBusy = false, deepFail = {};
+  function deepHist(w) {
+    if (w.kind === 'bp') return bpBars(w.mk, 1840);
+    if (w.kind === 'tgju') return tgjuHist(w.key, 1460);
+    return tseHistAdj(w.ins, 1300);   /* بازگشت: ردیف‌های تعدیل‌شدهٔ کامل */
+  }
+  function mvDeepPending() {   /* هنوز لنگرِ ۵ سالِ همهٔ کارت‌ها نرسیده؟ برای پیامِ صادقِ زیرِ جدول */
+    for (var i = 0; i < WATCH.length; i++) {
+      var id = WATCH[i].id, d = wCache.deep[id], f = deepFail[id];
+      if ((!d || Date.now() - (d.ts || 0) > MV_DEEP_TTL) && (!f || Date.now() - f > 30 * 60000)) return true;
+    }
+    return false;
+  }
+  function mvDeepRefresh() {
+    if (deepBusy) return;
+    var need = [];
+    WATCH.forEach(function (w) {
+      var id = w.id, d = wCache.deep[id], f = deepFail[id];
+      if ((!d || Date.now() - (d.ts || 0) > MV_DEEP_TTL) && (!f || Date.now() - f > 30 * 60000)) need.push(w);
+    });
+    if (!need.length) return;
+    deepBusy = true;
+    var chain = Promise.resolve();
+    need.forEach(function (w) {
+      chain = chain.then(function () {
+        if (w.kind === 'tse' && wCache.hists[w.id] && wCache.hists[w.id].adjusted === false) {
+          deepFail[w.id] = Date.now();   /* فاکتورهای تعدیلِ این نماد هنوز کامل نیست — بعداً که تعدیل‌شده رسید */
+          return null;
+        }
+        return deepHist(w).then(function (rows) {
+          var b = rows && rows.length > 5 ? baseAt(rows, 1825) : null;
+          if (b && b.c > 0) {
+            wCache.deep[w.id] = { ts: Date.now(), jd: b.jd, c: b.c, x: b.exact === true ? 1 : 0 };   /* x=1: لنگرِ واقعیِ ۵ سال؛ x=0: آغازِ دادهٔ کارت */
+            wDirty = true; scheduleSave(); paintMovers();   /* هر لنگر که رسید، جدول تازه می‌شود */
+          }
+        }, function () { deepFail[w.id] = Date.now(); });
+      }).then(function () { return pause(w.kind === 'tse' ? 400 : 120); });   /* مهربان با TSETMC — مثلِ به‌روزرسانیِ کارت‌ها */
+    });
+    var fin = function () { deepBusy = false; paintMovers(); };
+    chain.then(fin, fin);
   }
 
   /* ── تکمیلِ یک‌سالهٔ ارزهای جوان از CoinGecko (خواستهٔ سومِ علی: «قیمت بعضی از ارزه نمای یک ساله نیست») ── */
@@ -5066,7 +5183,7 @@ body {
   var wrBtn = $('#watchRefresh');
   if (wrBtn) wrBtn.addEventListener('click', function () { refreshWatch(true); });
   refreshWatch(false);
-  /* ── نسخهٔ ۸۱/۸۲: صدرشکارِ لیستِ خودت — بیشترین رشد و افت در چهار بازه؛ لمسِ هر ردیف = چارتِ همان کارت ── */
+  /* ── نسخهٔ ۸۱/۸۲: صدرشکارِ لیستِ خودت — بیشترین رشد و افت در شش بازه (۸۵: ۲۴ساعت/هفته/ماه/۶ماه/۱سال/۵سال)؛ لمسِ هر ردیف = چارتِ همان کارت ── */
   paintMovers();
   $$('#mvTabs button').forEach(function (b) {
     b.addEventListener('click', function () {
