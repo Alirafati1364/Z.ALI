@@ -1491,7 +1491,8 @@ body {
         <button class="wm-btn" id="watchRefresh" type="button" aria-label="به‌روزرسانی قیمت‌ها و چارت‌ها"><span>به‌روزرسانی</span><span class="rf">↻</span></button>
       </div>
       <!-- نسخهٔ ۸۱/۸۲ (خواستهٔ علی): صدرشکارِ بالای «بازار در یک نگاه» — از نسخهٔ ۸۲ فقط از لیستِ خودت سنجیده می‌شود؛
-           نسخهٔ ۸۴: همهٔ نمادها رتبه‌بندی و کامل؛ نسخهٔ ۸۵: بازه‌های ۶ ماه و ۵ سال -->
+           نسخهٔ ۸۴: همهٔ نمادها رتبه‌بندی و کامل؛ نسخهٔ ۸۵: بازه‌های ۶ ماه و ۵ سال؛
+           نسخهٔ ۸۶: تعدیلِ کاملِ افزایش سرمایه‌ها — رشدِ ۵ سالهٔ فملی از ~۴۸۰٪ به ~۱۸۹۵٪ رسید + چارتِ ۵ ساله -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -3652,6 +3653,12 @@ body {
     ['syrup', 'trac'].forEach(function (id) { delete wCache.quotes[id]; delete wCache.hists[id]; delete wCache.snaps[id]; });
     wDirty = true; store.set('watch_v77_clean', '1');
   } } catch (e) {}
+  try { if (!store.get('watch_v86_clean', '')) {   /* نسخهٔ ۸۶ (گزارشِ علی: «فملی در ۵ سال ۱۸۹۵٪ رشد داشته»):
+    ردیف‌های بورسِ تعدیل‌شده با فاکتورهای ناقصِ افزایش سرمایه و لنگرهای ۵ سالِ ساخته‌شده از آن‌ها
+    یک‌بار پاک می‌شوند تا با منطقِ تازهٔ تعدیل دوباره ساخته شوند */
+    WATCH.forEach(function (w) { if (w.kind === 'tse') { delete wCache.hists[w.id]; delete wCache.deep[w.id]; } });
+    wDirty = true; store.set('watch_v86_clean', '1');
+  } } catch (e) {}
   /* ── دیده‌بانِ رابین (نسخهٔ ۶۷): نمادهای شخصیِ علی — دقیقاً همان ماشینِ کارت‌های بورس
      (قیمتِ لحظه‌ای + تاریخچهٔ تعدیل‌شدهٔ نسخهٔ ۶۶). اتصالِ مستقیم به api.rabin.ir از مرورگر
      به‌دلیل CORS بسته است (تستِ زنده: سرورِ رابین هدرِ اجازه به دامنهٔ بیرونی نمی‌دهد)؛ پس
@@ -3942,30 +3949,67 @@ body {
       return rows;
     });
   }
-  /* ── تعدیل قیمت بورس: عیبی که علی گزارش کرد — چارت بعد از افزایش سرمایه/سود شکاف می‌خورد ──
-     فاکتور کسر سود: ردیف‌های رسمی GetPriceAdjustList (pClosing ÷ pClosingNotAdjusted) که روی
-       روزهای ≤ تاریخ رویداد می‌نشیند؛ فاکتور افزایش سرمایه: سهم قدیم ÷ سهم جدید از
-       GetInstrumentShareChange که فقط وقتی شکافش در دادهٔ واقعی دیده شود اعمال می‌شود
-       (افزایش ثبت‌شده اما اجرانشده چارت را خراب نمی‌کند). قیمتِ آخرین روز همیشه واقعی می‌ماند. */
+  /* ── تعدیل قیمت بورس — نسخهٔ ۸۶: عیبی که علی گزارش کرد — «فملی در ۵ سال گذشته ۱۸۹۵ درصد رشد
+     داشته؛ محاسباتِ فایل من اشتباه هستن». ریشه‌یابی با دادهٔ رسمیِ TSETMC: فملی در همین ۵ سال پنج
+     افزایش سرمایهٔ «رایگان» (از محل سود انباشته/تجدید ارزیابی) داشته — سهم ۲۰۰→۴۰۰، ۴۰۰→۶۰۰،
+     ۶۰۰→۷۸۰، ۷۸۰→۱۰۵۰ و ۱۰۵۰→۱۴۴۰ میلیون‌تنی (GetInstrumentShareChange) — که قیمت باید در روزِ
+     توزیعِ سهام جدید مکانیکی بینِ ×۰٫۵ تا ×۰٫۷۳ پایین بیاید؛ اما این فاکتورها در
+     GetPriceAdjustList نمی‌آیند و منطقِ قبلی فقط «همان روزِ ثبتِ تغییرِ سهم» را برای شکاف می‌گشت —
+     روزِ توزیع گاهی روزها بعد از ثبت است، شکاف پیدا نمی‌شد و هیچ فاکتوری اعمال نمی‌شد؛ نتیجه:
+     رشدِ ۵ ساله به‌جای حدود ۱۸۹۵٪ حدود ۴۸۰٪ نشان داده می‌شد. درست شد:
+       ۱) فاکتورهای رسمیِ GetPriceAdjustList (سود تقسیمی + افزایش‌های قدیمیِ ثبت‌شده) مثل قبل روی
+          روزهای ≤ تاریخِ رویداد می‌نشینند؛ کرانِ فاکتور هم ۰٫۰۵ تا ۱ شد؛
+       ۲) فاکتور افزایش سرمایه (سهم قدیم ÷ سهم جدید) با «جست‌وجوی شکافِ مکانیکی» در پنجرهٔ ۱۲ روز
+          قبل تا ۵۰ روز بعدِ تاریخِ ثبت اعمال می‌شود: روزی که open (یا پایانی) نسبت به پایانیِ روزِ
+          قبلش ≈ خودِ فاکتور باشد (±۸٪) روزِ واقعیِ توزیع است و ردیف‌های پیش از آن روز ضرب می‌شوند —
+          تطبیقِ فاکتور یعنی افتِ معمولیِ بازار اشتباه گرفته نمی‌شود و افزایشِ «آوردهٔ نقدی» (که
+          شکافِ مکانیکی ندارد) به‌درستی اعمال نمی‌شود؛
+       ۳) اگر در همان تاریخِ ثبت، فاکتورِ رسمی با فاکتورِ سهم یکی باشد (افزایش‌های قدیمیِ فملی مثل
+          ۱۳۹۷/۱۰/۰۳ و ۱۳۹۰/۰۴/۱۴) فقط همان رسمی اعمال می‌شود — دوبارشماری رخ نمی‌دهد؛ رویدادِ
+          ثبت‌شده اما بعد از آخرین ردیف (اجرانشده) هم کنار گذاشته می‌شود.
+     قیمتِ آخرین روز همیشه واقعی می‌ماند. */
   function jdnOf(s) {
     var m = String(s || '').match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
     return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0;
   }
   function g2jn(dEven) { return jdnOf(jalaliOfGreg(Math.floor(dEven / 10000), Math.floor(dEven / 100) % 100, dEven % 100)); }
+  function gapDayOf(rows, dJd, f) {   /* نسخهٔ ۸۶: روزِ واقعیِ توزیعِ سهام — شکافِ مکانیکی ≈ خودِ فاکتور */
+    if (!rows || rows.length < 2) return 0;
+    var dT = jdTime(String(dJd).slice(0, 4) + '/' + String(dJd).slice(4, 6) + '/' + String(dJd).slice(6, 8));
+    if (!isFinite(dT)) return 0;
+    var lo = 0, hi = rows.length - 1, a = rows.length;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; var t0 = jdTime(rows[mid][0]); if (isFinite(t0) && t0 >= dT - 12 * 86400000) { a = mid; hi = mid - 1; } else lo = mid + 1; }
+    var tol = Math.max(0.08 * f, 0.05);
+    for (var i = Math.max(1, a); i < rows.length; i++) {
+      var t = jdTime(rows[i][0]);
+      if (isFinite(t) && t > dT + 50 * 86400000) break;
+      var pc = num(rows[i - 1][4]);
+      if (!(pc > 0)) continue;
+      var r1 = num(rows[i][1]) / pc, r2 = num(rows[i][4]) / pc;
+      if ((isFinite(r1) && r1 <= 0.9 && Math.abs(r1 - f) <= tol) || (isFinite(r2) && r2 <= 0.9 && Math.abs(r2 - f) <= tol))
+        return jdnOf(rows[i][0]);
+    }
+    return 0;
+  }
   function applyAdjust(rows, adj, sc) {
-    var ev = [];
+    var ev = [], paAt = {};
     (adj || []).forEach(function (r) {
       var f = num(r && r.pClosing) / num(r && r.pClosingNotAdjusted);
-      if (isFinite(f) && f > 0.2 && f < 1.5 && r && r.dEven) ev.push({ d: g2jn(+r.dEven), f: f, incl: true });
+      if (!isFinite(f) || f <= 0.05 || f > 1 || !r || !r.dEven) return;
+      var d = g2jn(+r.dEven);
+      if (!d) return;
+      ev.push({ d: d, f: f, incl: true });
+      paAt[+r.dEven] = (paAt[+r.dEven] || 1) * f;
     });
     (sc || []).forEach(function (r) {
       var f = num(r && r.numberOfShareOld) / num(r && r.numberOfShareNew);
-      if (!isFinite(f) || f <= 0.2 || f >= 1.5 || !r || !r.dEven) return;
-      var d = g2jn(+r.dEven), ok = false;
-      for (var i = 1; i < rows.length; i++) {
-        if (jdnOf(rows[i][0]) >= d) { ok = rows[i][1] > 0 && rows[i - 1][4] > 0 && (rows[i][1] / rows[i - 1][4]) < 0.9; break; }
-      }
-      if (ok) ev.push({ d: d, f: f, incl: false });
+      if (!isFinite(f) || f <= 0.05 || f >= 1 || !r || !r.dEven) return;
+      if (paAt[+r.dEven] != null && Math.abs(paAt[+r.dEven] - f) <= 0.05 * f) return;   /* فاکتورِ رسمیِ همان روز پوشش می‌دهد — دوبارشماری ممنوع */
+      var dJd = g2jn(+r.dEven);
+      if (!dJd) return;
+      if (rows.length && jdnOf(rows[rows.length - 1][0]) < dJd) return;   /* ثبت‌شده اما هنوز اجرا نشده */
+      var g = gapDayOf(rows, dJd, f);
+      if (g) ev.push({ d: g, f: f, incl: false });
     });
     if (!ev.length) return rows;
     for (var i = 0; i < rows.length; i++) {
@@ -4081,6 +4125,15 @@ body {
   var wBusy = false, wLast = 0;
   var WATCH_HIST_TTL = 6 * 3600 * 1000;   /* تاریخچه روزانه است؛ هر ۶ ساعت تازه می‌شود */
   function pause(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }   /* مکث مهربانانه بین درخواست‌های TSETMC — سرعتِ بی‌روح نمی‌خواهد */
+  /* رسیدنِ تاریخچهٔ یک کارت — نسخهٔ ۸۶: به سطحِ بالای اسکریپت منتقل شد چون دادهٔ عمیقِ ۵ سال
+     (لنگرِ صدرشکار و بازهٔ «۵ سال» چارت) هم همین‌جا تاریخچهٔ کارت را کامل می‌کند؛
+     قبلاً تو در توی refreshWatch بود و فراخوانی از بیرون ReferenceError می‌داد — همان عیبِ
+     «چارت بعضی نمادها نمایش داده نمیشه» که علی گزارش کرد */
+  function gotHist(w, rows, adjusted) {
+    wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false };
+    delete wErr[w.id]; scheduleSave(); paintWatch(w); refreshChartIf(w.id);
+    paintMovers();   /* نسخهٔ ۸۲: ستون‌های هفته/ماه/سال هم با رسیدنِ هر تاریخچه کامل‌تر می‌شوند */
+  }
   function refreshWatch(force) {
     if (wBusy) return;
     if (!force && Date.now() - wLast < 60000) return;
@@ -4112,11 +4165,6 @@ body {
       snapQuote(w.id, r.v, r.jd);   /* کندلِ واقعیِ امروز ضبط می‌شود — نسخهٔ ۶۳؛ با تاریخِ خودش — نسخهٔ ۷۰ */
       scheduleSave(); paintWatch(w); refreshChartIf(w.id);
       paintMovers();   /* نسخهٔ ۸۲: صدرشکارِ لیست با رسیدنِ هر نرخ زنده رندر می‌شود — نه فقط در پایانِ کلِ به‌روزرسانی */
-    }
-    function gotHist(w, rows, adjusted) {
-      wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false };
-      delete wErr[w.id]; scheduleSave(); paintWatch(w); refreshChartIf(w.id);
-      paintMovers();   /* نسخهٔ ۸۲: ستون‌های هفته/ماه/سال هم با رسیدنِ هر تاریخچه کامل‌تر می‌شوند */
     }
     function fail(w, e) { wErr[w.id] = (e && e.message) || String(e); }
     var jobs = [];
@@ -4185,7 +4233,14 @@ body {
      ۲) عیبِ درستی پیدا و رفع شد: پایهٔ همهٔ بازه‌ها تا حالا با «شمارشِ ردیف» بود و چون
      tgju جمعه‌ها و تعطیلی‌ها ردیف ندارد و بورس فقط روزهای کاری، «۱ سال» واقعاً
      ۱۱ ماه (بورس) تا ۱٫۳ سال (tgju) می‌شد؛ حالا پایه با «تاریخِ تقویمی» گرفته می‌شود —
-     پایه = نرخِ پایانیِ آخرین ردیفی که تاریخش ≤ امروزِ منهایِ بازه است — برای همهٔ کارت‌ها دقیق. */
+     پایه = نرخِ پایانیِ آخرین ردیفی که تاریخش ≤ امروزِ منهایِ بازه است — برای همهٔ کارت‌ها دقیق.
+     نسخهٔ ۸۶ (گزارشِ علی): «برسی کن همه نمادها تعدیل شده باشن، چارت بعضی نمادها نمایش داده نمیشه،
+     فملی در ۵ سال گذشته ۱۸۹۵ درصد رشد داشته — محاسبات فایل من اشتباه هستن». ریشه‌یابی با دادهٔ رسمی
+     نشان داد فملی پنج افزایش سرمایهٔ رایگان در همین ۵ سال داشته که فاکتورهایشان اعمال نمی‌شد (شرحِ
+     کامل در تعدیلِ قیمت بورس، بالاتر). با فاکتورهای کامل، رشدِ ۵ سالهٔ فملی ≈ ۱۸۹۵٪ در می‌آید.
+     علاوه بر آن: تاریخچهٔ بورس ۱۴۰۰ ردیفی شد (۵ سالِ کاملِ تعدیل‌شده — هم صدرشکار هم چارت، بدونِ
+     درخواستِ جداگانه — فشارِ کمتر به TSETMC یعنی چارت‌ها کمتر به خطا می‌خورند)، دکمهٔ «۵ سال» به
+     بازه‌های چارت اضافه شد و کش‌های قدیمیِ تعدیل‌شده (watch_v86_clean) یک‌بار ابطال می‌شوند. */
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
   var mvState = { i: 'd' };
@@ -4273,18 +4328,24 @@ body {
     openChart(id, true);
   }
 
-  /* ── نسخهٔ ۸۵: دادهٔ عمیقِ «۵ سال» صدرشکار — تاریخچهٔ معمولیِ کارت‌ها (حدود یک سال) برای
-     لنگرِ ۱۸۲۵ روز پیش کافی نیست؛ اینجا فقط «نرخِ پایانیِ همان روزِ ۵ سال پیش» گرفته و
-     کش می‌شود — حدود ۸۰ بایت به‌ازای هر کارت، نه کلِ ۱۸۰۰ کندل؛ حافظهٔ دستگاه سبک می‌ماند.
+  /* ── دادهٔ عمیقِ «۵ سال» صدرشکار — نسخهٔ ۸۶: تاریخچهٔ معمولیِ کارت‌ها (حدود یک سال) برای
+     لنگرِ ۱۸۲۵ روز پیش کافی نیست. بورس: دیگر درخواستِ جداگانه ندارد — همان تاریخچهٔ ۱۴۰۰ ردیفی
+     (۵ سالِ کامل، تعدیل‌شده با فاکتورهای رسمی + شکافِ مکانیکیِ افزایش سرمایه) گرفته می‌شود و
+     «جایگزینِ تاریخچهٔ کارت» هم هست؛ پس چارت و همهٔ بازه‌ها هم ۵ سالِ کامل می‌بینند.
      بیت‌پین: tv/get_bars از پنج سال پیش (تستِ زندهٔ ۱۴۰۵/۰۹/۲۷: ۱۸۳۵ کندلِ کامل)؛
-     TGJU: length=۱۴۶۰ (تستِ زنده: تا ۲۰۲۰ برمی‌گردد)؛ بورس: GetClosingPriceDailyList با
-     ۱۳۰۰ روزِ کاری + همان فاکتورهای تعدیلِ رسمی — رشدِ پنج‌ساله با افزایشِ سرمایه‌ها تعدیل می‌شود.
-     لنگرها ۲۴ ساعت اعتبارند و با هر رسیدن، جدول بی‌صدا دقیق‌تر می‌شود. */
+     TGJU: length=۱۴۶۰ (تستِ زنده: تا ۲۰۲۰ برمی‌گردد) — ردیف‌های این دو هم بعد از رسیدن،
+     تاریخچهٔ کارت می‌شوند. لنگرها ۲۴ ساعت اعتبارند و با هر رسیدن، جدول بی‌صدا دقیق‌تر می‌شود. */
   var MV_DEEP_TTL = 24 * 3600 * 1000, deepBusy = false, deepFail = {};
-  function deepHist(w) {
+  function deepHist(w) {   /* نسخهٔ ۸۶: بورس با خودِ تاریخچهٔ کامل (۱۴۰۰ ردیف) لنگر می‌شود — اینجا فقط بیت‌پین و tgju */
     if (w.kind === 'bp') return bpBars(w.mk, 1840);
-    if (w.kind === 'tgju') return tgjuHist(w.key, 1460);
-    return tseHistAdj(w.ins, 1300);   /* بازگشت: ردیف‌های تعدیل‌شدهٔ کامل */
+    return tgjuHist(w.key, 1460);
+  }
+  function anchorFromRows(w, rows) {   /* نسخهٔ ۸۶: لنگرِ ۵ سالِ صدرشکار از خودِ ردیف‌ها — بدونِ درخواستِ جدا */
+    var b = rows && rows.length > 5 ? baseAt(rows, 1825) : null;
+    if (b && b.c > 0) {
+      wCache.deep[w.id] = { ts: Date.now(), jd: b.jd, c: b.c, x: b.exact === true ? 1 : 0 };   /* x=1: لنگرِ واقعیِ ۵ سال؛ x=0: آغازِ دادهٔ کارت */
+      wDirty = true; scheduleSave(); paintMovers();
+    }
   }
   function mvDeepPending() {   /* هنوز لنگرِ ۵ سالِ همهٔ کارت‌ها نرسیده؟ برای پیامِ صادقِ زیرِ جدول */
     for (var i = 0; i < WATCH.length; i++) {
@@ -4305,15 +4366,24 @@ body {
     var chain = Promise.resolve();
     need.forEach(function (w) {
       chain = chain.then(function () {
-        if (w.kind === 'tse' && wCache.hists[w.id] && wCache.hists[w.id].adjusted === false) {
-          deepFail[w.id] = Date.now();   /* فاکتورهای تعدیلِ این نماد هنوز کامل نیست — بعداً که تعدیل‌شده رسید */
-          return null;
+        var h = wCache.hists[w.id];
+        if (w.kind === 'tse') {   /* نسخهٔ ۸۶: تاریخچهٔ کاملِ ۱۴۰۰ ردیفی = لنگرِ ۵ سال؛ دیگر درخواستِ جداگانهٔ سنگین ندارد */
+          if (h && Array.isArray(h.rows) && h.rows.length >= 700 && h.adjusted !== false && Date.now() - (h.ts || 0) < WATCH_HIST_TTL) {
+            anchorFromRows(w, h.rows); return null;
+          }
+          if (h && h.adjusted === false) { deepFail[w.id] = Date.now(); return null; }   /* فاکتورهای تعدیلِ این نماد هنوز کامل نیست — بعداً که تعدیل‌شده رسید */
+          return tseHistAdj(w.ins, 1400).then(function (res) {
+            if (res && Array.isArray(res.rows) && res.rows.length > 5) {
+              gotHist(w, res.rows, res.adjusted);   /* تاریخچهٔ کارت کامل می‌شود — چارت و همهٔ بازه‌ها هم ۵ سال می‌بینند */
+              if (res.adjusted) anchorFromRows(w, res.rows); else deepFail[w.id] = Date.now();
+            }
+          }, function () { deepFail[w.id] = Date.now(); });
         }
         return deepHist(w).then(function (rows) {
-          var b = rows && rows.length > 5 ? baseAt(rows, 1825) : null;
-          if (b && b.c > 0) {
-            wCache.deep[w.id] = { ts: Date.now(), jd: b.jd, c: b.c, x: b.exact === true ? 1 : 0 };   /* x=1: لنگرِ واقعیِ ۵ سال؛ x=0: آغازِ دادهٔ کارت */
-            wDirty = true; scheduleSave(); paintMovers();   /* هر لنگر که رسید، جدول تازه می‌شود */
+          if (rows && rows.length > 5) {
+            var hh = wCache.hists[w.id];
+            if (!hh || !Array.isArray(hh.rows) || hh.rows.length < rows.length) gotHist(w, rows);   /* نسخهٔ ۸۶: همین ردیف‌های عمیق تاریخچهٔ کارت هم می‌شوند — چارت ۵ ساله */
+            anchorFromRows(w, rows);
           }
         }, function () { deepFail[w.id] = Date.now(); });
       }).then(function () { return pause(w.kind === 'tse' ? 400 : 120); });   /* مهربان با TSETMC — مثلِ به‌روزرسانیِ کارت‌ها */
@@ -4435,6 +4505,7 @@ body {
           '<button type="button" data-r="180">۶ ماه</button>' +
           '<button type="button" data-r="270">۹ ماهه</button>' +
           '<button type="button" data-r="365">۱ سال</button>' +
+          '<button type="button" data-r="1300">۵ سال</button>' +
         '</div>' +
         '<div class="cm-res" id="cmRes" hidden>' +
           '<button type="button" data-res="15">۱۵ دقیقه</button>' +
@@ -4457,7 +4528,7 @@ body {
         '</div>' +
         '<div class="cm-stats" id="cmStats"></div>' +
         '<div class="cm-legend" id="cmLegend"><span><i style="background:#C97B00"></i><b id="cmLgA" style="font-weight:inherit">موینگ ۶۳ اسپیشیال</b></span><span><i style="background:#000;box-shadow:0 0 0 1px #999"></i><b id="cmLgB" style="font-weight:inherit">موینگ ۱۲۶</b></span><span class="live"><i></i>زنده — تازه‌سازی خودکار</span><button class="cm-refr" id="cmRefr" type="button">تازه‌سازی</button></div>' +
-        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶). کندلِ روزِ امروز (نسخهٔ ۶۹) از خوراکِ لحظه‌ای زنده ساخته می‌شود چون تاریخچهٔ رسمی TSETMC فقط روزهای بسته‌شده را دارد؛ ساعاتِ معاملات: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰. کندلِ روزِ امروز سه منبع دارد (نسخهٔ ۷۰): نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ ضبط‌شدهٔ همین دستگاه — تا حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نباشد؛ حالتش در نوارِ آمارِ چارت صادقانه اعلام می‌شود. حالتِ خطی («دکمهٔ خطی») هم‌سبکِ نمودارِ مرجع است: خطِ آبیِ پررنگِ تمام‌پهنا با ناحیهٔ سایه‌دارِ واضح و نقطهٔ پایانیِ واضحِ سرِ خط، بدونِ موینگ؛ موینگ‌ها و خط‌چین مالِ حالتِ کندلی‌اند.</div>' +
+        '<div class="cm-note">کندل روزانه — نمادهای بورس با «قیمت تعدیل‌شده» رسمی TSETMC کشیده می‌شوند تا شکافِ افزایش سرمایه و سود تقسیمی هموار شود؛ آخرین کندل همیشه قیمت واقعی است. سبز: پایانی بالاتر از باز شدن، قرمز: پایین‌تر؛ خط‌چین: آخرین قیمت. خط نارنجی، «موینگ ۶۳ اسپیشیال» است: میانگین متحرک سادهٔ پایانیِ ۶۳ روز کاری (حدود یک فصل معاملاتی) و خط مشکی، «موینگ ۱۲۶» است: میانگین متحرک سادهٔ پایانیِ ۱۲۶ روز کاری (حدود نیم سال معاملاتی). لمسِ کوتاه روی نمودار جزئیاتِ همان روز را نشان می‌دهد؛ کشیدنِ انگشت چارت را جابه‌جا می‌کند و دو انگشت بزرگ/کوچک‌نمایی (در کامپیوتر چرخِ موس و دکمه‌های ＋/−/↺ سرِ چارت)؛ دکمهٔ «خطی» هم همان بازه را به‌شکل نمودارِ خطیِ هموار نشان می‌دهد تا کف‌ها و اصلاح‌ها در یک نما دیده شوند. اگر فاکتورهای تعدیل از میزبانش نرسد، نوارِ هشدارِ بالای چارت این را صادقانه اعلام می‌کند و برنامه تا رسیدنِ فاکتورها خودش دوباره تلاش می‌کند (نسخهٔ ۶۶). کندلِ روزِ امروز (نسخهٔ ۶۹) از خوراکِ لحظه‌ای زنده ساخته می‌شود چون تاریخچهٔ رسمی TSETMC فقط روزهای بسته‌شده را دارد؛ ساعاتِ معاملات: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ و صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰. کندلِ روزِ امروز سه منبع دارد (نسخهٔ ۷۰): نرخِ لحظه‌ایِ TSETMC، نرخِ تازهٔ درونِ جلسه، و کندلِ ضبط‌شدهٔ همین دستگاه — تا حتی وقتی میزبانِ لحظه‌ای از خطِ شما جواب نمی‌دهد هم کندلِ امروز غایب نباشد؛ حالتش در نوارِ آمارِ چارت صادقانه اعلام می‌شود. حالتِ خطی («دکمهٔ خطی») هم‌سبکِ نمودارِ مرجع است: خطِ آبیِ پررنگِ تمام‌پهنا با ناحیهٔ سایه‌دارِ واضح و نقطهٔ پایانیِ واضحِ سرِ خط، بدونِ موینگ؛ موینگ‌ها و خط‌چین مالِ حالتِ کندلی‌اند. دکمهٔ «۵ سال» هم کلِ پنج سال را می‌کشد: برای نمادهای بورس با همان تعدیلِ رسمیِ کامل — حتی افزایش سرمایه‌هایی که روزِ توزیعشان روزها بعد از ثبت است — و برای طلا/دلار/رمزارز تاریخچهٔ عمیقِ همان کارت یک‌بار گرفته می‌شود (نسخهٔ ۸۶).</div>' +
       '</div>';
     document.body.appendChild(bd);
     chartModal = bd;
@@ -4736,6 +4807,22 @@ body {
         wCache.hists[w.id] = { ts: Date.now(), rows: rs };
         if (chartModal && !chartModal.hidden && chartState && chartState.id === w.id) renderChart();
       }, function () { if (wCache.hists[w.id]) { try { delete wCache.hists[w.id]._f; } catch (e) {} } });
+    }
+    /* ── نسخهٔ ۸۶: بازهٔ «۵ سال» چارت — تاریخچهٔ عمیقِ همان کارت یک‌بار گرفته و جای تاریخچهٔ یک‌ساله می‌نشیند؛
+       بورس با تعدیلِ رسمیِ کامل، طلا/دلار/رمزارز با تاریخچهٔ عمیقِ میزبانِ خودش ── */
+    if (!intraKey && chartState.range >= 1000 && h && Array.isArray(h.rows) && h.rows.length < 1250 && !h._deepF) {
+      h._deepF = 1;
+      if (w.kind === 'tse') {
+        tseHistAdj(w.ins, 1400).then(function (res) {
+          if (res && Array.isArray(res.rows) && res.rows.length > 5) gotHist(w, res.rows, res.adjusted);
+        }, function () { if (wCache.hists[w.id]) try { delete wCache.hists[w.id]._deepF; } catch (e) {} });
+      } else {
+        (w.kind === 'bp' ? bpHist(w, 1840) : tgjuHist(w.key, 1460)).then(function (rs) {
+          var hh = wCache.hists[w.id];
+          if (rs && rs.length > 1 && (!hh || !Array.isArray(hh.rows) || hh.rows.length < rs.length)) gotHist(w, rs);
+          else if (hh) { try { delete hh._deepF; } catch (e) {} }
+        }, function () { if (wCache.hists[w.id]) try { delete wCache.hists[w.id]._deepF; } catch (e) {} });
+      }
     }
     /* ── نسخهٔ ۸۱: تکمیلِ یک‌سالهٔ ارزهای جوان (TAO/AKT…) از CoinGecko + هشدارِ صادقانهٔ آمیختن ── */
     if (w.kind === 'bp' && !intraKey && w.cg) {
