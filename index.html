@@ -1492,7 +1492,10 @@ body {
       </div>
       <!-- نسخهٔ ۸۱/۸۲ (خواستهٔ علی): صدرشکارِ بالای «بازار در یک نگاه» — از نسخهٔ ۸۲ فقط از لیستِ خودت سنجیده می‌شود؛
            نسخهٔ ۸۴: همهٔ نمادها رتبه‌بندی و کامل؛ نسخهٔ ۸۵: بازه‌های ۶ ماه و ۵ سال؛
-           نسخهٔ ۸۶: تعدیلِ کاملِ افزایش سرمایه‌ها — رشدِ ۵ سالهٔ فملی از ~۴۸۰٪ به ~۱۸۹۵٪ رسید + چارتِ ۵ ساله -->
+           نسخهٔ ۸۶: تعدیلِ کاملِ افزایش سرمایه‌ها — رشدِ ۵ سالهٔ فملی از ~۴۸۰٪ به ~۱۸۹۵٪ رسید + چارتِ ۵ ساله؛
+           نسخهٔ ۸۷ (گزارشِ علی: «از روی چارت تعدیل‌شدهٔ کارگزاری، درصدها باز هم مغایرت دارد»): موتورِ
+           تعدیلِ دقیق‌تر — روزهای توزیعی که بازارشان مثبت بوده هم شناسایی می‌شوند، پنجرهٔ توزیع تا ۱۲۰ روز،
+           رویدادهای هم‌روز ترکیب می‌شوند و شمارشِ دوبارهٔ فاکتورِ رسمی و سهمی حذف شد + ممیزیِ تعدیل در #diag -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -3949,74 +3952,119 @@ body {
       return rows;
     });
   }
-  /* ── تعدیل قیمت بورس — نسخهٔ ۸۶: عیبی که علی گزارش کرد — «فملی در ۵ سال گذشته ۱۸۹۵ درصد رشد
-     داشته؛ محاسباتِ فایل من اشتباه هستن». ریشه‌یابی با دادهٔ رسمیِ TSETMC: فملی در همین ۵ سال پنج
-     افزایش سرمایهٔ «رایگان» (از محل سود انباشته/تجدید ارزیابی) داشته — سهم ۲۰۰→۴۰۰، ۴۰۰→۶۰۰،
-     ۶۰۰→۷۸۰، ۷۸۰→۱۰۵۰ و ۱۰۵۰→۱۴۴۰ میلیون‌تنی (GetInstrumentShareChange) — که قیمت باید در روزِ
-     توزیعِ سهام جدید مکانیکی بینِ ×۰٫۵ تا ×۰٫۷۳ پایین بیاید؛ اما این فاکتورها در
-     GetPriceAdjustList نمی‌آیند و منطقِ قبلی فقط «همان روزِ ثبتِ تغییرِ سهم» را برای شکاف می‌گشت —
-     روزِ توزیع گاهی روزها بعد از ثبت است، شکاف پیدا نمی‌شد و هیچ فاکتوری اعمال نمی‌شد؛ نتیجه:
-     رشدِ ۵ ساله به‌جای حدود ۱۸۹۵٪ حدود ۴۸۰٪ نشان داده می‌شد. درست شد:
-       ۱) فاکتورهای رسمیِ GetPriceAdjustList (سود تقسیمی + افزایش‌های قدیمیِ ثبت‌شده) مثل قبل روی
-          روزهای ≤ تاریخِ رویداد می‌نشینند؛ کرانِ فاکتور هم ۰٫۰۵ تا ۱ شد؛
-       ۲) فاکتور افزایش سرمایه (سهم قدیم ÷ سهم جدید) با «جست‌وجوی شکافِ مکانیکی» در پنجرهٔ ۱۲ روز
-          قبل تا ۵۰ روز بعدِ تاریخِ ثبت اعمال می‌شود: روزی که open (یا پایانی) نسبت به پایانیِ روزِ
-          قبلش ≈ خودِ فاکتور باشد (±۸٪) روزِ واقعیِ توزیع است و ردیف‌های پیش از آن روز ضرب می‌شوند —
-          تطبیقِ فاکتور یعنی افتِ معمولیِ بازار اشتباه گرفته نمی‌شود و افزایشِ «آوردهٔ نقدی» (که
-          شکافِ مکانیکی ندارد) به‌درستی اعمال نمی‌شود؛
-       ۳) اگر در همان تاریخِ ثبت، فاکتورِ رسمی با فاکتورِ سهم یکی باشد (افزایش‌های قدیمیِ فملی مثل
-          ۱۳۹۷/۱۰/۰۳ و ۱۳۹۰/۰۴/۱۴) فقط همان رسمی اعمال می‌شود — دوبارشماری رخ نمی‌دهد؛ رویدادِ
-          ثبت‌شده اما بعد از آخرین ردیف (اجرانشده) هم کنار گذاشته می‌شود.
-     قیمتِ آخرین روز همیشه واقعی می‌ماند. */
+  /* ── تعدیل قیمت بورس — نسخهٔ ۸۷: ادامهٔ عیب‌یابیِ «از روی چارت تعدیل شده کارگزاری خودم از چند
+     نماد برسی کردم باز هم محاسبات درصد رشد و افت مغایرت دارد». ریشه‌ها با بررسیِ منطقِ نسخهٔ ۸۶:
+       ۱) جست‌وجوی شکافِ مکانیکی فقط روزی را می‌پذیرفت که باز/پایانی ≤ ۰٫۹ برابرِ پایانیِ روزِ قبل
+          باشد — روزِ توزیعی که بازارش مثبت بوده (مثلاً فاکتور ۰٫۹ × رشد ۲٪ = ۰٫۹۱۸) بی‌صدا رد
+          می‌شد و فاکتور آن افزایش سرمایه هرگز اعمال نمی‌شد → درصدِ رشدِ کوتاه‌تر از واقعیت.
+          حالا شرطِ «افتِ واقعی» فقط < ۰٫۹۹۵ است و در همان پنجره نزدیک‌ترینِ نسبتِ روزها به خودِ
+          فاکتور برمی‌گزینده می‌شود، نه اولین تطبیقِ تصادفی.
+       ۲) پنجرهٔ «روزِ توزیع» ۵۰ روز بعد از ثبت بود — تجدیدارزیابی‌ها گاهی دیرتر توزیع می‌شوند؛
+          حالا تا ۱۲۰ روز بعد از ثبت هم می‌گردد (و مثلِ قبل ۱۲ روز قبل).
+       ۳) دو افزایش سرمایه که یک روز ثبت شده‌اند هر دو با «اولین» شکاف تطبیق می‌یافتند — یکی دوبار
+          و دیگری هیچ‌بار! حالا رویدادهای هم‌روز با هم ترکیب می‌شوند و جست‌وجوی رویداد بعدی از
+          بعدِ روزِ رویدادِ قبلی ادامه می‌یابد.
+       ۴) اگر فاکتورِ رسمیِ GetPriceAdjustList همان رویداد را با تاریخِ متفاوت (فاصلهٔ ثبت تا توزیع)
+          پوشش می‌داد، هر دو اعمال می‌شدند → شمارشِ دوباره → رشدِ اغراق‌شده. حالا اگر فاکتورِ رسمیِ
+          هم‌مقدار (±۸٪) در فاصلهٔ ±۲ روزِ روزِ شکاف هست، فقط رسمی اعمال می‌شود.
+       ۵) رویدادِ رسمی‌ای که تاریخش بعد از آخرین ردیف بود هم (مثلِ نسخه‌های قبل از ۸۶ برای سهم)
+          حالا کنار گذاشته می‌شود — فاکتوری که هنوز در قیمت اجرا نشده نباید کلِ سری را جمع کند.
+       ۶) روزِ اعمالِ فاکتور با معنایِ تاریخِ هر منبع هماهنگ شد: فاکتورِ رسمیِ GetPriceAdjustList روی
+          روزهای ≤ dEven می‌نشیند (TSETMC در همان ردیف، پایانیِ تعدیل‌شدهٔ همان روز را می‌دهد — یعنی
+          dEven آخرین روزِ پیش از بازگشایی است) و فاکتورِ شکافِ سهمی روی روزهای < روزِ شکاف
+          (روزِ شکاف خودش اولین روزِ قیمتبا سهامِ جدید است) — هر دو قرارداد سریِ تعدیل‌شده را
+          پیوسته می‌کنند و ناگهانِ یک‌روزهٔ افزایش سرمایه از چارت حذف می‌شود؛ درصدِ سر‌به‌سرِ
+          بازه‌ها با هر دو قرارداد یکسان است.
+       ۷) هر نماد یک «ممیزیِ تعدیل» می‌گیرد (رویدادهای رسمی/شکاف/ردشده و شکاف‌های بی‌رویدادِ
+          باقی‌مانده در سری خام) که در صفحهٔ #diag دیده می‌شود تا اگر جایی مغایرت ماند، با یک نگاه
+          معلوم باشد کدام رویداد کدام نماد اعمال نشده است. قیمتِ آخرین روز همیشه واقعی می‌ماند. */
   function jdnOf(s) {
     var m = String(s || '').match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
     return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0;
   }
   function g2jn(dEven) { return jdnOf(jalaliOfGreg(Math.floor(dEven / 10000), Math.floor(dEven / 100) % 100, dEven % 100)); }
-  function gapDayOf(rows, dJd, f) {   /* نسخهٔ ۸۶: روزِ واقعیِ توزیعِ سهام — شکافِ مکانیکی ≈ خودِ فاکتور */
-    if (!rows || rows.length < 2) return 0;
+  var adjAudit = {};   /* نسخهٔ ۸۷: ممیزیِ تعدیلِ هر نماد — گزارشِ صادقانه در #diag */
+  function gapDayOf(rows, dJd, f, fromIdx) {   /* نسخهٔ ۸۷: روزِ واقعیِ توزیع — نزدیک‌ترینِ شکاف به خودِ فاکتور */
+    if (!rows || rows.length < 2) return null;
     var dT = jdTime(String(dJd).slice(0, 4) + '/' + String(dJd).slice(4, 6) + '/' + String(dJd).slice(6, 8));
-    if (!isFinite(dT)) return 0;
+    if (!isFinite(dT)) return null;
     var lo = 0, hi = rows.length - 1, a = rows.length;
     while (lo <= hi) { var mid = (lo + hi) >> 1; var t0 = jdTime(rows[mid][0]); if (isFinite(t0) && t0 >= dT - 12 * 86400000) { a = mid; hi = mid - 1; } else lo = mid + 1; }
     var tol = Math.max(0.08 * f, 0.05);
-    for (var i = Math.max(1, a); i < rows.length; i++) {
+    var best = null, bestErr = Infinity;
+    for (var i = Math.max(1, a, fromIdx || 1); i < rows.length; i++) {
       var t = jdTime(rows[i][0]);
-      if (isFinite(t) && t > dT + 50 * 86400000) break;
+      if (isFinite(t) && t > dT + 120 * 86400000) break;
       var pc = num(rows[i - 1][4]);
       if (!(pc > 0)) continue;
       var r1 = num(rows[i][1]) / pc, r2 = num(rows[i][4]) / pc;
-      if ((isFinite(r1) && r1 <= 0.9 && Math.abs(r1 - f) <= tol) || (isFinite(r2) && r2 <= 0.9 && Math.abs(r2 - f) <= tol))
-        return jdnOf(rows[i][0]);
+      var e1 = isFinite(r1) && r1 < 0.995 && Math.abs(r1 - f) <= tol ? Math.abs(r1 - f) : Infinity;
+      var e2 = isFinite(r2) && r2 < 0.995 && Math.abs(r2 - f) <= tol ? Math.abs(r2 - f) : Infinity;
+      if (e1 === Infinity && e2 === Infinity) continue;
+      var err = e1 < e2 ? e1 : e2;
+      if (err < bestErr) { bestErr = err; best = { i: i, d: jdnOf(rows[i][0]) }; }
     }
-    return 0;
+    return best;
   }
-  function applyAdjust(rows, adj, sc) {
-    var ev = [], paAt = {};
+  function applyAdjust(rows, adj, sc, ins) {
+    var ev = [], aud = { official: 0, gap: 0, skipped: 0, missed: [], anomalies: [] };
+    var offAt = {};   /* jdnِ روزِ رویدادِ رسمی → فاکتورِ همان روز */
     (adj || []).forEach(function (r) {
       var f = num(r && r.pClosing) / num(r && r.pClosingNotAdjusted);
       if (!isFinite(f) || f <= 0.05 || f > 1 || !r || !r.dEven) return;
       var d = g2jn(+r.dEven);
       if (!d) return;
-      ev.push({ d: d, f: f, incl: true });
-      paAt[+r.dEven] = (paAt[+r.dEven] || 1) * f;
+      if (rows.length && jdnOf(rows[rows.length - 1][0]) < d) return;   /* نسخهٔ ۸۷: ثبت‌شده اما هنوز در قیمت اجرا نشده */
+      offAt[d] = (offAt[d] || 1) * f;
+      ev.push({ d: d, f: f, incl: true });   /* رسمی: dEven آخرین روزِ پیش از بازگشایی — خودِ روز هم ضرب می‌شود */
     });
+    aud.official = ev.length;
+    /* افزایش‌های سرمایه از GetInstrumentShareChange — هم‌روزها یکی می‌شوند، جست‌وجو پیاپی است */
+    var groups = {};
     (sc || []).forEach(function (r) {
       var f = num(r && r.numberOfShareOld) / num(r && r.numberOfShareNew);
       if (!isFinite(f) || f <= 0.05 || f >= 1 || !r || !r.dEven) return;
-      if (paAt[+r.dEven] != null && Math.abs(paAt[+r.dEven] - f) <= 0.05 * f) return;   /* فاکتورِ رسمیِ همان روز پوشش می‌دهد — دوبارشماری ممنوع */
       var dJd = g2jn(+r.dEven);
       if (!dJd) return;
-      if (rows.length && jdnOf(rows[rows.length - 1][0]) < dJd) return;   /* ثبت‌شده اما هنوز اجرا نشده */
-      var g = gapDayOf(rows, dJd, f);
-      if (g) ev.push({ d: g, f: f, incl: false });
+      if (rows.length && jdnOf(rows[rows.length - 1][0]) < dJd) { aud.skipped++; return; }   /* ثبت‌شده اما هنوز اجرا نشده */
+      groups[dJd] = (groups[dJd] || 1) * f;
     });
-    if (!ev.length) return rows;
-    for (var i = 0; i < rows.length; i++) {
-      var d = jdnOf(rows[i][0]), k = 1;
-      for (var j = 0; j < ev.length; j++) if (ev[j].incl ? d <= ev[j].d : d < ev[j].d) k *= ev[j].f;
-      if (k !== 1) for (var t = 1; t < 5; t++) rows[i][t] *= k;
+    var cursor = 1;
+    Object.keys(groups).map(Number).sort(function (a, b) { return a - b; }).forEach(function (dJd) {
+      var f = groups[dJd];
+      var g = gapDayOf(rows, dJd, f, cursor);
+      if (!g) { aud.missed.push({ d: dJd, f: f }); return; }
+      cursor = g.i + 1;
+      var covered = false;   /* فاکتورِ رسمیِ هم‌مقدار در ±۲ روزِ همان روزِ توزیع؟ — دوبارشماریِ ممنوع */
+      for (var od in offAt) {
+        if (Math.abs(+od - g.d) <= 2 && Math.abs(offAt[od] - f) <= 0.08 * f) { covered = true; break; }
+      }
+      if (covered) { aud.skipped++; return; }
+      ev.push({ d: g.d, f: f, incl: false });   /* شکاف: روزِ شکاف اولین روزِ قیمتِ جدید است — فقط روزهای قبلش ضرب می‌شود */
+      aud.gap++;
+    });
+    if (ev.length) {
+      for (var i = 0; i < rows.length; i++) {
+        var d = jdnOf(rows[i][0]);
+        if (!d) continue;   /* تاریخِ ناخوانا دست‌نخورده می‌ماند — نسخهٔ ۸۷ */
+        var k = 1;
+        for (var j = 0; j < ev.length; j++) if (ev[j].incl ? d <= ev[j].d : d < ev[j].d) k *= ev[j].f;
+        if (k !== 1) for (var t = 1; t < 5; t++) rows[i][t] *= k;
+      }
     }
+    /* ممیزیِ باقی‌مانده: شکافِ مکانیکیِ بی‌رویداد در سری خام — نشانهٔ افزایشِ سرمایه‌ای که فاکتورش نیامده */
+    for (var i2 = 1; i2 < rows.length; i2++) {
+      var pc2 = num(rows[i2 - 1][4]);
+      if (!(pc2 > 0)) continue;
+      var rr = num(rows[i2][4]) / pc2;
+      if (!isFinite(rr)) continue;
+      var dd = jdnOf(rows[i2][0]);
+      var hasEv = false;
+      for (var j2 = 0; j2 < ev.length; j2++) if (dd && Math.abs(dd - ev[j2].d) <= 2) { hasEv = true; break; }
+      if (!hasEv && (rr < 0.9 || rr > 1.9) && (num(rows[i2][4]) > 0))
+        aud.anomalies.push({ d: dd, r: Math.round(rr * 1000) / 1000 });
+    }
+    if (ins) adjAudit[ins] = aud;
     return rows;
   }
   function tseHistAdj(ins, n) {
@@ -4039,7 +4087,7 @@ body {
          خرابیِ موقت دیگر به‌شکل لیستِ خالی کش نمی‌شود تا یک قطعیِ لحظه‌ای، یک روزِ چارتِ تعدیل‌نشده بسازد */
       var cached = wCache.adjs[ins];
       if (cached && cached.ok === 1 && Array.isArray(cached.adj) && Date.now() - (cached.ts || 0) < 86400000) {
-        return { rows: applyAdjust(out, cached.adj, cached.sc), adjusted: true };
+        return { rows: applyAdjust(out, cached.adj, cached.sc, ins), adjusted: true };
       }
       return getJSON(TSE + 'ClosingPrice/GetPriceAdjustList/' + ins).catch(function () {
         return pause(600).then(function () { return getJSON(TSE + 'ClosingPrice/GetPriceAdjustList/' + ins); });   /* تلاشِ دوباره — نسخهٔ ۶۶ */
@@ -4048,7 +4096,7 @@ body {
           var adj = a && a.priceAdjust, sc = s && s.instrumentShareChange;
           var ok = !!(adj && sc);   /* هر دو منبع لازم است — نبودِ هرکدام یعنی احتمالِ شکافِ افزایش سرمایه در چارت */
           if (ok) { wCache.adjs[ins] = { ts: Date.now(), adj: adj, sc: sc, ok: 1 }; wDirty = true; }
-          return { rows: applyAdjust(out, adj, sc), adjusted: ok };
+          return { rows: applyAdjust(out, adj, sc, ins), adjusted: ok };
         });
       });
     });
@@ -4130,6 +4178,13 @@ body {
      قبلاً تو در توی refreshWatch بود و فراخوانی از بیرون ReferenceError می‌داد — همان عیبِ
      «چارت بعضی نمادها نمایش داده نمیشه» که علی گزارش کرد */
   function gotHist(w, rows, adjusted) {
+    /* نسخهٔ ۸۷: تاریخچهٔ بلندِ تازه (۱۴۰۰ ردیفِ دادهٔ عمیق) با تاریخچهٔ کوتاهِ هم‌زمان (۳۶۶ ردیفِ
+       به‌روزرسانیِ روزانه) عوض نشود — مسابقهٔ دو مسیرِ واکشی نباید چارتِ ۵ ساله و لنگرِ صدرشکار
+       را به یک سال برگرداند؛ ولی تاریخچهٔ تعدیل‌نشده یا کهنه با نسخهٔ تازه جایگزین می‌شود */
+    var prev = wCache.hists[w.id];
+    if (prev && Array.isArray(prev.rows) && Array.isArray(rows) &&
+        prev.adjusted !== false && rows.length < prev.rows.length &&
+        Date.now() - (prev.ts || 0) < WATCH_HIST_TTL) return;
     wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false };
     delete wErr[w.id]; scheduleSave(); paintWatch(w); refreshChartIf(w.id);
     paintMovers();   /* نسخهٔ ۸۲: ستون‌های هفته/ماه/سال هم با رسیدنِ هر تاریخچه کامل‌تر می‌شوند */
@@ -4240,7 +4295,13 @@ body {
      کامل در تعدیلِ قیمت بورس، بالاتر). با فاکتورهای کامل، رشدِ ۵ سالهٔ فملی ≈ ۱۸۹۵٪ در می‌آید.
      علاوه بر آن: تاریخچهٔ بورس ۱۴۰۰ ردیفی شد (۵ سالِ کاملِ تعدیل‌شده — هم صدرشکار هم چارت، بدونِ
      درخواستِ جداگانه — فشارِ کمتر به TSETMC یعنی چارت‌ها کمتر به خطا می‌خورند)، دکمهٔ «۵ سال» به
-     بازه‌های چارت اضافه شد و کش‌های قدیمیِ تعدیل‌شده (watch_v86_clean) یک‌بار ابطال می‌شوند. */
+     بازه‌های چارت اضافه شد و کش‌های قدیمیِ تعدیل‌شده (watch_v86_clean) یک‌بار ابطال می‌شوند.
+     نسخهٔ ۸۷ (گزارشِ علی): «از روی چارت تعدیل شده کارگزاری خودم از چند نماد برسی کردم باز هم
+     محاسبات درصد رشد و افت مغایرت دارد» — موتورِ تعدیل بازنویسی شد: شناساییِ روزِ توزیع حتی وقتی
+     بازارِ آن روز مثبت بوده (شرطِ سختِ ۰٫۹ حذف شد)، پنجرهٔ توزیع تا ۱۲۰ روز بعد از ثبت، ترکیبِ
+     رویدادهای هم‌روز، حذفِ شمارشِ دوبارهٔ فاکتورِ رسمی و سهمی با تطبیقِ نزدیکِ تاریخ، ابطالِ
+     فاکتورِ رسمیِ اجرانشده، اعمالِ هم‌نقلی برای ناگهانِ مکانیکی، گاردِ تاریخچهٔ بلند در برابرِ
+     کوتاه، و ممیزیِ تعدیلِ هر نماد در #diag — شرحِ کامل بالای applyAdjust. */
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
   var mvState = { i: 'd' };
@@ -4470,13 +4531,27 @@ body {
       document.body.appendChild(box);
     }
     var lines = ['tgju feed: ' + (wFeedKeys ? wFeedKeys.length + ' keys' : 'NOT REACHABLE')];
+    var auditCount = 0;
     WATCH.forEach(function (w) {
       var q = wCache.quotes[w.id], h = wCache.hists[w.id];
       lines.push(w.name + ': ' + (q ? 'quote ok ' + Math.round(q.v / w.div) : 'no quote') +
         ' | chart: ' + (h && Array.isArray(h.rows) ? h.rows.length + ' candles' : 'none') +
         (w.kind === 'tse' && h && h.adjusted === false ? ' | UNADJUSTED-retrying' : '') +
         (wErr[w.id] ? ' | error: ' + wErr[w.id] : ''));
+      /* نسخهٔ ۸۷: ممیزیِ تعدیلِ بورس — رویدادهای اعمال‌شده/ردشده و شکاف‌های بی‌رویداد */
+      if (w.kind === 'tse') {
+        var a = adjAudit[w.ins];
+        if (a && (a.official || a.gap || a.missed.length || a.anomalies.length)) {
+          auditCount++;
+          var m = a.missed.map(function (x) { return faNum(x.d) + '(x' + Math.round(x.f * 100) / 100 + ')'; }).join(' ');
+          var an = a.anomalies.slice(0, 6).map(function (x) { return faNum(x.d) + '(x' + Math.round(x.r * 1000) / 1000 + ')'; }).join(' ');
+          lines.push('   adj-audit: official=' + a.official + ' gap=' + a.gap + ' skipped=' + a.skipped +
+            (a.missed.length ? ' | MISSED: ' + m : '') +
+            (a.anomalies.length ? ' | NO-EVENT-GAP: ' + an : ''));
+        }
+      }
     });
+    if (auditCount) lines.push('hint: MISSED = افزایش سرمایه‌ای که شکافش پیدا نشد؛ NO-EVENT-GAP = افتِ مکانیکیِ بی‌رویداد (احتمالِ فاکتورِ جامانده)');
     installDiag(box, lines.slice());
   }
 
