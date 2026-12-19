@@ -1507,7 +1507,20 @@ body {
            نه از آخرین ردیفِ تاریخچه (وسطِ جلسه یک روز عقب می‌ماند) — دقیقاً همان نقطه‌ای که چارتِ
            تعدیل‌شدهٔ کارگزاری از آن می‌خواند؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از بازه است (مثلِ
            فزرِ تازه‌عرضه) دیگر در آن بازه رتبه نمی‌گیرند و درصدِ ۱۰۷ هزار درصدیِ «از آغازِ داده» ساخته
-           نمی‌شود؛ تاریخِ پایهٔ هر بازه هم زیرِ جدول نوشته می‌شود تا سنجشِ درصد‌ها با کارگزاری مِلِ دقیق شود -->
+           نمی‌شود؛ تاریخِ پایهٔ هر بازه هم زیرِ جدول نوشته می‌شود تا سنجشِ درصد‌ها با کارگزاری مِلِ دقیق شود
+           نسخهٔ ۹۰ (گزارشِ علی: «توی محاسبهٔ یک ساله نوری زده ۳۲ درصد سود ولی من که چارت تعدیل شده
+           نگاه میکنم ۱۴۵ درصد سود هست چطوریه؟») — ریشه پیدا شد: موتورِ تعدیلِ نسخه‌های ۸۶-۸۹ فقط
+           رویدادهایِ ساختاری (افزایشِ سرمایه و تجزیه از GetPriceAdjustList و GetInstrumentShareChange)
+           را بازسازی می‌کرد و «سودِ نقدی» — که نه تعدادِ سهام را می‌سازد نه ردیفِ مطمئنی در آن دو
+           فهرست دارد — هرگز اعمال نمی‌شد؛ نتیجه: برای نمادهایی مثلِ نوری با سودِ نقدیِ سنگینِ سالانه،
+           درصدِ «تعدیل‌شده» عملاً درصدِ خام بود (۳۲٪ به‌جای ~۱۴۵٪). حالا تعدیل از خودِ زنجیرهٔ رسمیِ
+           TSETMC خوانده می‌شود: هر ردیفِ GetClosingPriceDailyList فیلدِ priceYesterday دارد و TSETMC
+           بعد از هر رویداد (سودِ نقدی، افزایشِ سرمایه، تجزیه) آن را به قیمتِ تعدیل‌شدهٔ روزِ قبل تنظیم
+           می‌کند؛ نسبتِ priceYesterday هر روز به پایانیِ روزِ قبل همان فاکتورِ رسمیِ رویداد است —
+           همان سریِ تعدیل‌شده‌ای که چارتِ خودِ TSETMC و کارگزاری‌ها می‌کشند. علاوه بر آن: رویدادی که
+           «امروزِ امروز» اجرا شده با پیوندِ priceYesterdayِ نرخِ زنده به تاریخچه (تا دیروز) وصل می‌شود
+           تا درصدِ صدرشکار و کندلِ زندهٔ چارت هم‌مقیاس بمانند؛ کشِ تاریخچه‌های ساخته‌شده با موتورِ
+           سودِ ناقص یک‌بار ابطال می‌شود (watch_v90_clean) -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -3686,6 +3699,14 @@ body {
     Object.keys(wCache.hists).forEach(function (k) { if (k.charAt(0) === 'r') { delete wCache.hists[k]; delete wCache.deep[k]; } });
     wDirty = true; store.set('watch_v88_clean', '1');
   } } catch (e) {}
+  try { if (!store.get('watch_v90_clean', '')) {   /* نسخهٔ ۹۰ (گزارشِ علی: «نوری ۱ ساله ۳۲٪ سود ولی
+    چارتِ تعدیل‌شدهٔ کارگزاری ۱۴۵٪»): تاریخچه‌های تعدیل‌شدهٔ قدیمی با موتورِ سودِ ناقصِ ۸۶-۸۹ ساخته
+    شده‌اند — سودِ نقدی داخلشان نیست؛ یک‌بار پاک می‌شوند تا با زنجیرهٔ رسمیِ priceYesterday دوباره
+    ساخته شوند؛ لنگرهای ۵ سالِ صدرشکار هم از همان تاریخچه‌ها ساخته می‌شدند و با آن‌ها ابطال می‌شوند */
+    WATCH.forEach(function (w) { if (w.kind === 'tse') { delete wCache.hists[w.id]; delete wCache.deep[w.id]; } });
+    Object.keys(wCache.hists).forEach(function (k) { if (k.charAt(0) === 'r') { delete wCache.hists[k]; delete wCache.deep[k]; } });
+    wDirty = true; store.set('watch_v90_clean', '1');
+  } } catch (e) {}
   /* ── دیده‌بانِ رابین (نسخهٔ ۶۷): نمادهای شخصیِ علی — دقیقاً همان ماشینِ کارت‌های بورس
      (قیمتِ لحظه‌ای + تاریخچهٔ تعدیل‌شدهٔ نسخهٔ ۶۶). اتصالِ مستقیم به api.rabin.ir از مرورگر
      به‌دلیل CORS بسته است (تستِ زنده: سرورِ رابین هدرِ اجازه به دامنهٔ بیرونی نمی‌دهد)؛ پس
@@ -4017,7 +4038,19 @@ body {
           بازه‌ها با هر دو قرارداد یکسان است.
        ۷) هر نماد یک «ممیزیِ تعدیل» می‌گیرد (رویدادهای رسمی/شکاف/ردشده و شکاف‌های بی‌رویدادِ
           باقی‌مانده در سری خام) که در صفحهٔ #diag دیده می‌شود تا اگر جایی مغایرت ماند، با یک نگاه
-          معلوم باشد کدام رویداد کدام نماد اعمال نشده است. قیمتِ آخرین روز همیشه واقعی می‌ماند. */
+          معلوم باشد کدام رویداد کدام نماد اعمال نشده است. قیمتِ آخرین روز همیشه واقعی می‌ماند.
+
+       ── نسخهٔ ۹۰ (گزارشِ علی: «نوری ۱ ساله ۳۲٪ ولی چارتِ تعدیل‌شدهٔ کارگزاری ۱۴۵٪») — علتِ
+          بنیادینِ تمامِ مغایرت‌های باقی‌مانده با کارگزاری پیدا شد: بازسازی از GetPriceAdjustList و
+          GetInstrumentShareChange فقط رویدادهایِ ساختاری را می‌گیرد و «سودِ نقدی» جامانده بود.
+          حالا مسیرِ اصلیِ تعدیل خودِ زنجیرهٔ رسمیِ TSETMC است: priceYesterdayِ هر ردیفِ
+          GetClosingPriceDailyList بعد از هر رویداد به قیمتِ تعدیل‌شدهٔ روزِ قبل تنظیم می‌شود؛
+          فاکتورِ هر رویداد = priceYesterday(روز) ÷ پایانی(روزِ قبل) — شاملِ سودِ نقدی، افزایشِ
+          سرمایه و تجزیه، بی‌نیاز از فهرست‌های کمکی؛ همان سریِ چارتِ تعدیل‌شدهٔ کارگزاری.
+          مسیرِ رویدادمحورِ ۸۶-۸۹ فقط پشتیبانِ ردیف‌های بی‌priceYesterday شد. پیوندِ
+          «رویدادِ مؤثرِ امروز» (tseLinkF2) هم اضافه شد: بینِ آخرین ردیفِ تاریخچه (دیروز) و
+          کندلِ زندهٔ امروز، اگر priceYesterdayِ نرخِ زنده با پایانیِ دیروز نخواند، همهٔ
+          تاریخچه با همان نسبت هم‌مقیاس می‌شود — هم درصدِ صدرشکار هم چارت. */
   function jdnOf(s) {
     var m = String(s || '').match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
     return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0;
@@ -4125,10 +4158,35 @@ body {
         if (!isFinite(l) || l <= 0) l = c;
         if (!isFinite(h) || h <= 0) h = c;
         /* تاریخ روز: dJ/dET در پاسخ این API نیست؛ از dEven (میلادی yyyymmdd) جلالی ساخته می‌شود */
-        out.push([tseJdate(r) || (r && r.dEven ? jalaliOfGreg(Math.floor(r.dEven / 10000), Math.floor(r.dEven / 100) % 100, r.dEven % 100) : ''), o, l, h, c]);
+        out.push([tseJdate(r) || (r && r.dEven ? jalaliOfGreg(Math.floor(r.dEven / 10000), Math.floor(r.dEven / 100) % 100, r.dEven % 100) : ''), o, l, h, c, num(r.priceYesterday)]);
       }
       out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
       if (out.length < 5) throw new Error('bad hist');
+      /* ── نسخهٔ ۹۰: تعدیلِ اصلی = خودِ زنجیرهٔ رسمیِ TSETMC («قیمتِ دیروز») ──
+         هر ردیفِ GetClosingPriceDailyList فیلدِ priceYesterday دارد و TSETMC بعد از هر رویدادِ
+         شرکت — سودِ نقدی، افزایشِ سرمایه، تجزیه — آن را به قیمتِ تعدیل‌شدهٔ روزِ قبل تنظیم می‌کند؛
+         نسبتِ priceYesterday(روز) بر پایانی(روزِ قبل) دقیقاً فاکتورِ رسمیِ همان رویداد است و سریِ
+         حاصل همان چیزی است که چارتِ تعدیل‌شدهٔ خودِ TSETMC و کارگزاری‌ها می‌کشند. نسخه‌های ۸۶-۸۹
+         فقط رویدادهایِ ساختاری را از دو فهرستِ دیگر بازسازی می‌کردند و «سودِ نقدی» — که نه سهمی
+         می‌سازد نه ردیفِ قابلِ اعتمادی در آن فهرست‌ها دارد — هرگز اعمال نمی‌شد؛ نتیجه‌اش گزارشِ
+         علی در ۱۴۰۵/۰۹/۲۸ بود: نوری با سودِ نقدیِ سنگینِ سالانه، ۱ ساله‌اش ۳۲٪ (خام) به‌جای ~۱۴۵٪
+         (تعدیل‌شده) نشان می‌داد. اگر همهٔ ردیف‌ها priceYesterday سالم داشتند همین‌جا تمام می‌شود؛
+         وگرنه مسیرِ پشتیبانِ رویدادمحورِ ۸۶-۸۹ زیرش می‌رود */
+      var okChain = true;
+      for (var i6 = 0; i6 < out.length; i6++) if (!(out[i6][5] > 0)) { okChain = false; break; }
+      if (okChain) {
+        var kC = 1, gaps = 0, odd = [];
+        for (var i7 = out.length - 1; i7 >= 1; i7--) {
+          var cP = out[i7 - 1][4];
+          var fC = cP > 0 ? out[i7][5] / cP : 1;
+          if (isFinite(fC) && Math.abs(fC - 1) > 0.0005 && fC > 0.001 && fC < 2.5) { kC *= fC; gaps++; }   /* رویدادِ رسمیِ TSETMC */
+          else if (isFinite(fC) && Math.abs(fC - 1) > 0.0005) odd.push({ d: jdnOf(out[i7][0]), r: Math.round(fC * 1000) / 1000 });   /* نسبتِ بی‌قاعده — دست‌نخورده */
+          if (kC !== 1) for (var t7 = 1; t7 < 5; t7++) out[i7 - 1][t7] *= kC;
+        }
+        adjAudit[ins] = { chain: true, chainGaps: gaps, official: 0, gap: 0, skipped: 0, missed: [], anomalies: odd };
+        for (var i8 = 0; i8 < out.length; i8++) out[i8] = out[i8].slice(0, 5);
+        return { rows: out, adjusted: true };
+      }
       /* فاکتورهای تعدیل ۲۴ ساعت کش می‌شوند — اما فقط وقتی هر دو منبعِ رسمی رسیده‌اند (نسخهٔ ۶۶)؛
          خرابیِ موقت دیگر به‌شکل لیستِ خالی کش نمی‌شود تا یک قطعیِ لحظه‌ای، یک روزِ چارتِ تعدیل‌نشده بسازد */
       var cached = wCache.adjs[ins];
@@ -4180,7 +4238,8 @@ body {
       var c = j && j.closingPriceInfo;
       var v = num(c && c.pClosing), py = num(c && c.priceYesterday);
       if (!isFinite(v) || v <= 0) throw new Error('bad quote');
-      var q = { v: v, pct: isFinite(py) && py > 0 ? (v - py) / py * 100 : null };
+      /* نسخهٔ ۹۰: priceYesterdayِ نرخِ زنده ذخیره می‌شود — پیوندِ «رویدادِ مؤثرِ امروز» (tseLinkF2) از همین می‌سازد */
+      var q = { v: v, pct: isFinite(py) && py > 0 ? (v - py) / py * 100 : null, py: isFinite(py) && py > 0 ? py : null };
       /* نسخهٔ ۶۹ — دیتای زندهٔ امروز: میزبانِ تاریخچه (GetClosingPriceDailyList) فقط روزهای بسته‌شدهٔ
          معاملاتی را می‌دهد و کندلِ امروز هیچ‌وقت داخلش نیست (تستِ زنده: آخرین ردیفِ فملی = دیروز)؛
          اما همین پاسخِ لحظه‌ای dEven + باز/کمترین/بیشترین/پایانیِ امروز را دارد. پس کنارِ نرخ ذخیره
@@ -4260,6 +4319,7 @@ body {
     }
     function gotQuote(w, r, src) {
       var q = { v: r.v, pct: r.pct, ts: Date.now(), src: src };
+      if (r.py) q.py = r.py;   /* نسخهٔ ۹۰: قیمتِ دیروزِ تعدیل‌شده — پیوندِ رویدادِ مؤثرِ امروز */
       if (r.jd) { q.jd = r.jd; q.o = r.o; q.l = r.l; q.h = r.h; }   /* دیتای زندهٔ امروزِ بورس — نسخهٔ ۶۹ */
       wCache.quotes[w.id] = q;
       delete wErr[w.id];
@@ -4405,6 +4465,17 @@ body {
     if (i < 0) return { jd: rows[0][0], c: num(rows[0][4]), exact: false };
     return { jd: rows[i][0], c: num(rows[i][4]), exact: true };
   }
+  function tseLinkF2(w, rows) {   /* نسخهٔ ۹۰: پیوندِ «رویدادِ مؤثرِ امروز» — تاریخچه تا دیروز است و
+     کندلِ زندهٔ امروز مقیاسِ تازه؛ اگر priceYesterdayِ نرخِ زنده با پایانیِ دیروز نخواند، نسبتِ
+     همان دو فاکتورِ پیوندِ تاریخچه به مقیاسِ امروز است (سودِ نقدی/افزایشِ سرمایه/تجزیهٔ امروزِ
+     امروز). نرخِ کهنه (dEvenِ دیروز یا قبل) و تاریخچه‌ای که امروز را دارد فاکتور نمی‌گیرند */
+    var q = wCache.quotes[w.id];
+    if (!q || !q.py || !isFinite(q.py) || q.py <= 0 || !q.jd || !rows || !rows.length) return 1;
+    var lr = jdnOf(rows[rows.length - 1][0]);
+    if (!lr || lr >= jdnOf(q.jd)) return 1;   /* تاریخچه امروز (یا جلوتر) را دارد — پیوند بی‌معناست */
+    var f = q.py / num(rows[rows.length - 1][4]);
+    return (isFinite(f) && f > 0.001 && f < 2.5 && Math.abs(f - 1) > 0.0005) ? f : 1;
+  }
   function appItemPct(w, iv, meta) {   /* نسخهٔ ۸۹: meta.bd = تاریخِ پایهٔ این درصد — برای نوشتنِ زیرِ جدول */
     var q = wCache.quotes[w.id];
     if (iv === 'd') return (q && isFinite(q.pct)) ? q.pct : null;
@@ -4414,20 +4485,23 @@ body {
     if (!rows || rows.length < 8) return null;
     var cur = (q && isFinite(q.v) && q.v > 0) ? q.v : num(rows[rows.length - 1][4]);
     if (!isFinite(cur) || cur <= 0) return null;
+    /* نسخهٔ ۹۰: اگر رویدادی امروزِ امروز اجرا شده، پایهٔ تاریخچه (مقیاسِ دیروز) با فاکتورِ پیوند
+       هم‌مقیاسِ نرخِ زندهٔ امروز می‌شود — تا درصدِ بازه‌ها با چارتِ تعدیل‌شدهٔ کارگزاری یکی بماند */
+    var F2 = w.kind === 'tse' ? tseLinkF2(w, rows) : 1;
     if (iv === 'y5') {   /* لنگرِ ۵ سال از دادهٔ عمیقِ مخصوص (کشِ ۲۴ ساعته) */
       var dp = wCache.deep[w.id];
       /* نسخهٔ ۸۹: فقط لنگرِ واقعیِ ۵ سال (x=1)؛ لنگرِ «آغازِ داده» (x=0 — مثلِ فزرِ تازه‌عرضه)
          دیگر درصدِ ۵ ساله نمی‌سازد — همان ۱۰۷ هزار درصدی که علی گزارش کرد */
       if (dp && dp.x === 1 && isFinite(dp.c) && dp.c > 0) {
         if (meta) meta.bd = dp.jd;
-        return (cur / dp.c - 1) * 100;
+        return (cur / (dp.c * F2) - 1) * 100;
       }
     }
     var b = baseAt(rows, MV_DAYS[iv] || 365, nowT());
     /* نسخهٔ ۸۹: کارتِ جوان‌تر از بازه در آن بازه رتبه نمی‌گیرد — «از آغازِ داده» درصدِ دروغین می‌ساخت */
     if (!b || !b.exact || !(b.c > 0)) return null;
     if (meta) meta.bd = b.jd;
-    return (cur / b.c - 1) * 100;
+    return (cur / (b.c * F2) - 1) * 100;
   }
   function mvEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function mvRowHtml(r) {
@@ -4464,7 +4538,7 @@ body {
       ? 'نرخِ کارت‌ها هنوز آماده نیست — چند ثانیه صبر کن یا «به‌روزرسانی» را بزن.'
       : (iv === 'd'
           ? '۲۴ ساعت: همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ لمسِ هر ردیف: چارتِ همان کارت.'
-          : MV_IV[iv] + ': پایه = پایانیِ تعدیل‌شدهٔ ' + (bd ? faNum(bd) : 'آخرین روزِ معاملاتیِ ' + faNum(String(MV_DAYS[iv] || 365)) + ' روزِ پیش') + '؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از این بازه است در آن رتبه نمی‌گیرند؛ لمسِ هر ردیف: چارتِ همان کارت' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
+          : MV_IV[iv] + ': پایه = پایانیِ تعدیل‌شدهٔ ' + (bd ? faNum(bd) : 'آخرین روزِ معاملاتیِ ' + faNum(String(MV_DAYS[iv] || 365)) + ' روزِ پیش') + ' — تعدیلِ کامل با زنجیرهٔ رسمیِ TSETMC (سودِ نقدی + افزایشِ سرمایه + تجزیه)؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از این بازه است در آن رتبه نمی‌گیرند؛ لمسِ هر ردیف: چارتِ همان کارت' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
     cols.innerHTML =
       '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه رشدِ چشمگیری نبود') + '</div>') + '</div>' +
       '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'همهٔ کارت‌ها در ستونِ رشدند') + '</div>') + '</div>';
@@ -4631,17 +4705,17 @@ body {
       /* نسخهٔ ۸۷: ممیزیِ تعدیلِ بورس — رویدادهای اعمال‌شده/ردشده و شکاف‌های بی‌رویداد */
       if (w.kind === 'tse') {
         var a = adjAudit[w.ins];
-        if (a && (a.official || a.gap || a.missed.length || a.anomalies.length)) {
+        if (a && ((a.chain && a.chainGaps) || a.official || a.gap || a.missed.length || a.anomalies.length)) {
           auditCount++;
           var m = a.missed.map(function (x) { return faNum(x.d) + '(x' + Math.round(x.f * 100) / 100 + ')'; }).join(' ');
           var an = a.anomalies.slice(0, 6).map(function (x) { return faNum(x.d) + '(x' + Math.round(x.r * 1000) / 1000 + ')'; }).join(' ');
-          lines.push('   adj-audit: official=' + a.official + ' gap=' + a.gap + ' skipped=' + a.skipped +
+          lines.push('   adj-audit: ' + (a.chain ? 'chain=' + a.chainGaps + ' (زنجیرهٔ رسمیِ TSETMC — شاملِ سودِ نقدی)' : 'official=' + a.official + ' gap=' + a.gap) + ' skipped=' + a.skipped +
             (a.missed.length ? ' | MISSED: ' + m : '') +
-            (a.anomalies.length ? ' | NO-EVENT-GAP: ' + an : ''));
+            (a.anomalies.length ? ' | ODD-RATIO: ' + an : ''));
         }
       }
     });
-    if (auditCount) lines.push('hint: MISSED = افزایش سرمایه‌ای که شکافش پیدا نشد؛ NO-EVENT-GAP = افتِ مکانیکیِ بی‌رویداد (احتمالِ فاکتورِ جامانده)');
+    if (auditCount) lines.push('hint: chain = تعدادِ رویدادهایِ رسمیِ اعمال‌شده از priceYesterday (شاملِ سودِ نقدی)؛ MISSED = افزایشِ سرمایه‌ای که شکافش پیدا نشد؛ ODD-RATIO = نسبتِ بی‌قاعدهٔ بی‌رویداد (احتمالِ دادهٔ خراب — دست‌نخورده مانده)');
     installDiag(box, lines.slice());
   }
 
@@ -4915,7 +4989,7 @@ body {
         w._qBusy = true;
         tseQuote(w.ins).then(function (r) {
           w._qBusy = false;
-          wCache.quotes[id] = { v: r.v, pct: r.pct, ts: Date.now(), src: 'TSETMC', jd: r.jd, o: r.o, l: r.l, h: r.h };
+          wCache.quotes[id] = { v: r.v, pct: r.pct, ts: Date.now(), src: 'TSETMC', jd: r.jd, o: r.o, l: r.l, h: r.h, py: r.py || null };
           snapQuote(id, r.v, r.jd);
           delete wErr[id];
           scheduleSave(); paintWatch(w); refreshChartIf(id);
@@ -5015,6 +5089,8 @@ body {
        ساعاتِ معاملات به گفتهٔ علی: سهام شنبه تا چهارشنبه ۹:۰۰ تا ۱۲:۳۰ — صندوق‌های طلا ۱۲:۰۰ تا ۱۸:۰۰ */
     chartState.live = false; chartState.liveSnap = false;
     if (w.kind === 'tse' && rows.length) {
+      var F2 = tseLinkF2(w, rows);   /* نسخهٔ ۹۰: رویدادِ مؤثرِ امروز — تاریخچه (تا دیروز) به مقیاسِ کندلِ زندهٔ امروز؛ کپیِ سطحی، کش دست‌نخورده */
+      if (F2 !== 1) rows = rows.map(function (r) { return [r[0], r[1] * F2, r[2] * F2, r[3] * F2, r[4] * F2]; });
       var tq = wCache.quotes[w.id], tdd = new Date(Date.now() + 12600000);   /* تاریخِ تهران UTC+۳:۳۰ */
       var todayJd = jalaliOfGreg(tdd.getUTCFullYear(), tdd.getUTCMonth() + 1, tdd.getUTCDate());
       var tk = null, freshQ = tq && isFinite(tq.v) && tq.v > 0 && Date.now() - (tq.ts || 0) < 20 * 60000;
