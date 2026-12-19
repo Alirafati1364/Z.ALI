@@ -443,8 +443,8 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 .movers { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 8px 9px 7px; background: color-mix(in srgb, hsl(168 70% 45%) 5%, transparent); }
 .mv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .mv-title { font-weight: 800; font-size: 11.5px; }
-.mv-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.mv-tabs button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.mv-tabs { display: flex; gap: 3px; flex-wrap: wrap; }
+.mv-tabs button { padding: 4px 7px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
 .mv-tabs button.on { background: hsl(168 70% 45% / .16); border-color: hsl(168 60% 45%); color: hsl(168 75% 30%); font-weight: 800; }
 [data-theme="dark"] .mv-tabs button.on { color: hsl(168 70% 62%); }
 .mv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
@@ -1499,7 +1499,15 @@ body {
            نسخهٔ ۸۸ (گزارشِ علی: «مقایسهٔ سه‌ماهه کجاست؟» + «شپدیس چرا ناقصه یا تعدیل‌شده نیست؟»):
            بازهٔ «۳ ماه» به صدرشکار رسید و علتِ خرابیِ شپدیس درآمد: تجزیهٔ ۳۸٫۹ برابریِ سهامش
            (فروردین ۱۴۰۵) فاکتورش ۰٫۰۲۵۷ بود و زیرِ سقفِ ۰٫۰۵ِ موتورِ تعدیل بی‌صدا دور انداخته می‌شد —
-           شرحِ کامل پایینِ applyAdjust -->
+           شرحِ کامل پایینِ applyAdjust
+           نسخهٔ ۸۹ (گزارشِ علی: «فزر عرضه اولیه بوده و سابقهٔ ۵ ساله نداره چطور در صدر بازدهی‌ها و ۱۰۷
+           هزار درصد نشان داده میشه؟» + «باز هم اختلاف بازدهی با چارت کارگزاری…» + «چطوره ۲و۳و۴ساله را
+           اضافه کنیم؟»): بازه‌های ۲ سال و ۳ سال و ۴ سال به صدرشکار رسید (مجموعاً ۱۰ بازه) و همان‌ها به
+           ردیفِ بازه‌های چارتِ تمام‌صفحه هم؛ پایهٔ همهٔ بازه‌ها حالا از خودِ «امروزِ تهران» سنجیده می‌شود
+           نه از آخرین ردیفِ تاریخچه (وسطِ جلسه یک روز عقب می‌ماند) — دقیقاً همان نقطه‌ای که چارتِ
+           تعدیل‌شدهٔ کارگزاری از آن می‌خواند؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از بازه است (مثلِ
+           فزرِ تازه‌عرضه) دیگر در آن بازه رتبه نمی‌گیرند و درصدِ ۱۰۷ هزار درصدیِ «از آغازِ داده» ساخته
+           نمی‌شود؛ تاریخِ پایهٔ هر بازه هم زیرِ جدول نوشته می‌شود تا سنجشِ درصد‌ها با کارگزاری مِلِ دقیق شود -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -1510,6 +1518,9 @@ body {
             <button type="button" data-i="m3">۳ ماه</button>
             <button type="button" data-i="m6">۶ ماه</button>
             <button type="button" data-i="y">۱ سال</button>
+            <button type="button" data-i="y2">۲ سال</button>
+            <button type="button" data-i="y3">۳ سال</button>
+            <button type="button" data-i="y4">۴ سال</button>
             <button type="button" data-i="y5">۵ سال</button>
           </div>
         </div>
@@ -4347,33 +4358,54 @@ body {
      نتیجه‌اش درّهٔ قلابیِ ~۹۷٪ در چارتِ «تعدیل‌شده» و درصد‌های غلطِ صدرشکارِ آن نماد بود (همان
      «ناقصه/تعدیل‌شده نیست/خرابه»). سقف به ۰٫۰۰۱ رفت (هم فاکتورِ رسمی هم فاکتورِ سهمی)، کشِ
      ردیف‌های بورسِ تعدیل‌شدهٔ قدیمی یک‌بار ابطال می‌شود (watch_v88_clean) و ذخیرهٔ حافظه در
-     برابرِ پرشدنِ حافظهٔ دستگاه پله‌پله عقب می‌نشیند تا دیتای کارت‌ها دیگر بی‌صدا گم نشود. */
+     برابرِ پرشدنِ حافظهٔ دستگاه پله‌پله عقب می‌نشیند تا دیتای کارت‌ها دیگر بی‌صدا گم نشود.
+
+     نسخهٔ ۸۹ (گزارشِ علی): «فزر عرضه اولیه بوده و سابقهٔ ۵ ساله نداره چطور در صدر بازدهی‌ها و ۱۰۷
+     هزار درصد نشان داده میشه؟» + «چطوره ۲و۳و۴ساله را اضافه کنیم؟» — سه کار:
+     ۱) بازه‌های «۲ سال» و «۳ سال» و «۴ سال» (پنجرهٔ ۷۳۰/۱۰۹۵/۱۴۶۰ روز) به صدرشکار اضافه شد —
+        مجموعاً ۱۰ بازه — و همین‌ها به ردیفِ بازه‌های چارتِ تمام‌صفحه هم رسید (۵۰۰/۷۵۰/۱۰۰۰ کندلِ
+        معاملاتی؛ بورس ~۲۵۰ روزِ معاملاتی در سال — مثلِ ۱۳۰۰ِ «۵ سالِ» قبلی).
+     ۲) ریشهٔ ۱۰۷ هزار درصدِ فزر: کارتِ جوان‌تر از بازه از «آغازِ داده» سنجیده می‌شد — قیمتِ عرضهٔ
+        اولیه پایه می‌شد و درصدِ غیرواقعیِ برنده می‌ساخت. حالا کارتی که سابقهٔ داده‌اش کوتاه‌تر از
+        بازه است در آن بازه اصلاً رتبه نمی‌گیرد (baseAt فلگِ exact را صادقانه می‌دهد) و لنگرِ
+        «آغازِ داده» (x=0) برای ۵ سال هم دیگر درصد نمی‌سازد.
+     ۳) پایهٔ همهٔ بازه‌ها از خودِ «امروزِ تهران» سنجیده می‌شود نه از آخرین ردیفِ تاریخچه (وسطِ
+        جلسه، آخرین ردیف دیروز است و همهٔ بازه‌ها یک روز عقب می‌افتادند) — پایه = پایانیِ آخرین
+        روزِ معاملاتیِ ≤ امروز − پنجره؛ دقیقاً همان نقطه‌ای که چارتِ تعدیل‌شدهٔ کارگزاری از آن
+        می‌خواند. تاریخِ پایهٔ هر بازه هم زیرِ جدول نوشته می‌شود تا سنجشِ درصد‌ها با کارگزاری
+        مِلِ دقیق شود (شکِ باقی‌مانده با کارگزاری معمولاً از این است که چارتِ بعضی کارگزاری‌ها
+        آخرینِ معامله را می‌کشد نه پایانی را — پایه و سنجشِ ما پایانیِ تعدیل‌شدهٔ TSETMC است). */
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
   var mvState = { i: 'd' };
-  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', m3: '۳ ماه', m6: '۶ ماه', y: '۱ سال', y5: '۵ سال' };   /* نسخهٔ ۸۵: ۶ ماه و ۵ سال — نسخهٔ ۸۸ (خواستهٔ علی: «مقایسهٔ سه‌ماهه کجاست؟»): ۳ ماه */
+  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', m3: '۳ ماه', m6: '۶ ماه', y: '۱ سال', y2: '۲ سال', y3: '۳ سال', y4: '۴ سال', y5: '۵ سال' };   /* نسخهٔ ۸۵: ۶ ماه و ۵ سال — نسخهٔ ۸۸: ۳ ماه — نسخهٔ ۸۹ (خواستهٔ علی: «چطوره ۲و۳و۴ساله را اضافه کنیم؟»): ۲ سال و ۳ سال و ۴ سال */
   /* ── نسخهٔ ۸۵: پنجرهٔ تقویمیِ هر بازه بر حسبِ روز — پایه با تاریخ می‌گیریده شود، نه شمارشِ ردیف ──
-     نسخهٔ ۸۸: ۳ ماه = ۹۱ روز (میانگینِ سه ماهِ تقویمیِ ۹۱٫۳ روز؛ مثلِ ۶ ماهِ ۱۸۳ روزی، پایه = پایانیِ
-     آخرین روزِ معاملاتیِ ≤ آخرین‌تاریخ − پنجره — دقیقاً همان قراردادی که چارتِ تعدیل‌شدهٔ کارگزاری می‌بیند) */
-  var MV_DAYS = { w: 7, m: 30, m3: 91, m6: 183, y: 365, y5: 1825 };
+     نسخهٔ ۸۸: ۳ ماه = ۹۱ روز (میانگینِ سه ماهِ تقویمیِ ۹۱٫۳ روز؛ مثلِ ۶ ماهِ ۱۸۳ روزی).
+     نسخهٔ ۸۹: ۲/۳/۴ سال = ۷۳۰/۱۰۹۵/۱۴۶۰ روز — و پایه از خودِ «امروزِ تهران» سنجیده می‌شود نه از
+     آخرین ردیفِ تاریخچه؛ پایه = پایانیِ تعدیل‌شدهٔ آخرین روزِ معاملاتیِ ≤ امروز − پنجره؛
+     همان نقطه‌ای که چارتِ تعدیل‌شدهٔ کارگزاری از آن می‌خواند و همهٔ کارت‌ها پایهٔ یکسانی می‌گیرند */
+  var MV_DAYS = { w: 7, m: 30, m3: 91, m6: 183, y: 365, y2: 730, y3: 1095, y4: 1460, y5: 1825 };
+  function nowT() {   /* مُهرِ UTCِ «امروزِ تهران» (UTC+3:30) — لنگرِ پنجرهٔ همهٔ بازه‌ها — نسخهٔ ۸۹ */
+    var d = new Date(Date.now() + 12600000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
   function jdTime(s) {   /* '۱۴۰۴/۰۹/۲۷' → مُهرِ UTCِ همان روز؛ برای سنجشِ پنجرهٔ تقویمیِ بازه‌ها */
     var p = String(s || '').match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
     if (!p) return NaN;
     var g = j2g(+p[1], +p[2], +p[3]);
     return Date.UTC(g[0], g[1] - 1, g[2]);
   }
-  function baseAt(rows, days) {   /* پایهٔ بازه: پایانیِ آخرین ردیفی که تاریخش ≤ آخرین‌تاریخ − روزها؛
-     کارتِ جوان‌تر از بازه: اولین ردیف (آغازِ داده) — exact=false تا پیامش صادق بماند؛
+  function baseAt(rows, days, anchorT) {   /* پایهٔ بازه: پایانیِ آخرین روزِ معاملاتیِ ≤ لنگر − روزها؛
+     کارتِ جوان‌تر از بازه: exact=false — نسخهٔ ۸۹: دیگر «از آغازِ داده» سنجیده نمی‌شود (همان عیبِ
+     ۱۰۷ هزار درصدِ فزرِ تازه‌عرضه) و appItemPct آن کارت را از آن بازه کنار می‌گذارد؛
      جست‌وجوی دوبینی روی ردیف‌های مرتب — هر نقاشی فقط ~۱۱ تبدیلِ تاریخ */
-    var lastT = jdTime(rows[rows.length - 1][0]);
-    if (!isFinite(lastT)) return null;
-    var cutT = lastT - days * 86400000;
+    var cutT = (isFinite(anchorT) ? anchorT : nowT()) - days * 86400000;
     var lo = 0, hi = rows.length - 1, i = -1;
-    while (lo <= hi) { var mid = (lo + hi) >> 1; if (jdTime(rows[mid][0]) <= cutT) { i = mid; lo = mid + 1; } else hi = mid - 1; }
-    if (i < 0) i = 0;
-    return { jd: rows[i][0], c: num(rows[i][4]), exact: jdTime(rows[i][0]) <= cutT };
+    while (lo <= hi) { var mid = (lo + hi) >> 1; var t = jdTime(rows[mid][0]); if (isFinite(t) && t <= cutT) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+    if (i < 0) return { jd: rows[0][0], c: num(rows[0][4]), exact: false };
+    return { jd: rows[i][0], c: num(rows[i][4]), exact: true };
   }
-  function appItemPct(w, iv) {
+  function appItemPct(w, iv, meta) {   /* نسخهٔ ۸۹: meta.bd = تاریخِ پایهٔ این درصد — برای نوشتنِ زیرِ جدول */
     var q = wCache.quotes[w.id];
     if (iv === 'd') return (q && isFinite(q.pct)) ? q.pct : null;
     var h = wCache.hists[w.id];
@@ -4382,12 +4414,19 @@ body {
     if (!rows || rows.length < 8) return null;
     var cur = (q && isFinite(q.v) && q.v > 0) ? q.v : num(rows[rows.length - 1][4]);
     if (!isFinite(cur) || cur <= 0) return null;
-    if (iv === 'y5') {   /* لنگرِ ۵ سال از دادهٔ عمیقِ مخصوص (کشِ ۲۴ ساعته)؛ اگر هنوز نرسیده، صادقانه از آغازِ دادهٔ کارت */
+    if (iv === 'y5') {   /* لنگرِ ۵ سال از دادهٔ عمیقِ مخصوص (کشِ ۲۴ ساعته) */
       var dp = wCache.deep[w.id];
-      if (dp && isFinite(dp.c) && dp.c > 0) return (cur / dp.c - 1) * 100;
+      /* نسخهٔ ۸۹: فقط لنگرِ واقعیِ ۵ سال (x=1)؛ لنگرِ «آغازِ داده» (x=0 — مثلِ فزرِ تازه‌عرضه)
+         دیگر درصدِ ۵ ساله نمی‌سازد — همان ۱۰۷ هزار درصدی که علی گزارش کرد */
+      if (dp && dp.x === 1 && isFinite(dp.c) && dp.c > 0) {
+        if (meta) meta.bd = dp.jd;
+        return (cur / dp.c - 1) * 100;
+      }
     }
-    var b = baseAt(rows, MV_DAYS[iv] || 365);
-    if (!b || !(b.c > 0)) return null;
+    var b = baseAt(rows, MV_DAYS[iv] || 365, nowT());
+    /* نسخهٔ ۸۹: کارتِ جوان‌تر از بازه در آن بازه رتبه نمی‌گیرد — «از آغازِ داده» درصدِ دروغین می‌ساخت */
+    if (!b || !b.exact || !(b.c > 0)) return null;
+    if (meta) meta.bd = b.jd;
     return (cur / b.c - 1) * 100;
   }
   function mvEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -4398,11 +4437,12 @@ body {
   }
   function paintMovers() {
     var cols = $('#mvCols'), note = $('#mvNote'); if (!cols || !note) return;
-    var iv = mvState.i, list = [];
-    if (iv === 'y5') mvDeepRefresh();   /* نسخهٔ ۸۵: لنگرهای ۵ سال کهنه/نرسیده — با فلگِ busy خودش یک‌بار می‌شود */
+    var iv = mvState.i, list = [], bdTally = {};
+    if ((MV_DAYS[iv] || 0) >= 730) mvDeepRefresh();   /* نسخهٔ ۸۹: از «۲ سال» به بالا تاریخچهٔ عمیق لازم است — نسخهٔ ۸۵ فقط برای ۵ سال بود */
     WATCH.forEach(function (w) {   /* نسخهٔ ۸۲: فقط کارت‌های لیستِ خودت — نه کلِ بازار */
-      var p = appItemPct(w, iv);
+      var meta = {}, p = appItemPct(w, iv, meta);
       if (p == null) return;
+      if (w.kind === 'tse' && meta.bd) bdTally[meta.bd] = (bdTally[meta.bd] || 0) + 1;   /* نسخهٔ ۸۹: تاریخِ پایهٔ بورس — تقویمِ همهٔ نمادها یکسان است */
       list.push({ code: w.name, fa: w.kind === 'tse' ? 'بورس' : (w.kind === 'tgju' ? (w.unit === 'دلار' ? 'جهانی' : 'داخلی') : 'بیت‌پین'), pct: p, wid: w.id, v: (wCache.quotes[w.id] || {}).v });
     });
     list.sort(function (a, b) { return b.pct - a.pct; });
@@ -4417,12 +4457,14 @@ body {
     var half = Math.ceil(list.length / 2);
     var ups = list.slice(0, half);
     var dns = list.slice(half);
+    var bd = '';
+    Object.keys(bdTally).forEach(function (k) { if (!bd || bdTally[k] > bdTally[bd]) bd = k; });   /* نسخهٔ ۸۹: پایهٔ پرتکرارِ نمادهای بورس — زیرِ جدول نوشته می‌شود */
     var wait = !list.length;
     note.textContent = wait
       ? 'نرخِ کارت‌ها هنوز آماده نیست — چند ثانیه صبر کن یا «به‌روزرسانی» را بزن.'
       : (iv === 'd'
           ? '۲۴ ساعت: همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ لمسِ هر ردیف: چارتِ همان کارت.'
-          : MV_IV[iv] + ': همهٔ کارت‌های لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ پایه، نرخِ پایانیِ همان بازهٔ قبل است و کارت‌هایی که داده‌شان کوتاه‌تر از بازه است از آغازِ داده‌شان سنجیده می‌شود' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
+          : MV_IV[iv] + ': پایه = پایانیِ تعدیل‌شدهٔ ' + (bd ? faNum(bd) : 'آخرین روزِ معاملاتیِ ' + faNum(String(MV_DAYS[iv] || 365)) + ' روزِ پیش') + '؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از این بازه است در آن رتبه نمی‌گیرند؛ لمسِ هر ردیف: چارتِ همان کارت' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
     cols.innerHTML =
       '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه رشدِ چشمگیری نبود') + '</div>') + '</div>' +
       '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'همهٔ کارت‌ها در ستونِ رشدند') + '</div>') + '</div>';
@@ -4450,7 +4492,7 @@ body {
     return tgjuHist(w.key, 1460);
   }
   function anchorFromRows(w, rows) {   /* نسخهٔ ۸۶: لنگرِ ۵ سالِ صدرشکار از خودِ ردیف‌ها — بدونِ درخواستِ جدا */
-    var b = rows && rows.length > 5 ? baseAt(rows, 1825) : null;
+    var b = rows && rows.length > 5 ? baseAt(rows, 1825, nowT()) : null;
     if (b && b.c > 0) {
       wCache.deep[w.id] = { ts: Date.now(), jd: b.jd, c: b.c, x: b.exact === true ? 1 : 0 };   /* x=1: لنگرِ واقعیِ ۵ سال؛ x=0: آغازِ دادهٔ کارت */
       wDirty = true; scheduleSave(); paintMovers();
@@ -4628,6 +4670,9 @@ body {
           '<button type="button" data-r="180">۶ ماه</button>' +
           '<button type="button" data-r="270">۹ ماهه</button>' +
           '<button type="button" data-r="365">۱ سال</button>' +
+          '<button type="button" data-r="500">۲ سال</button>' +   /* نسخهٔ ۸۹: خواستهٔ علی — بورس ~۲۵۰ روزِ معاملاتی در سال؛ مثلِ ۱۳۰۰ِ ۵ سال */
+          '<button type="button" data-r="750">۳ سال</button>' +
+          '<button type="button" data-r="1000">۴ سال</button>' +
           '<button type="button" data-r="1300">۵ سال</button>' +
         '</div>' +
         '<div class="cm-res" id="cmRes" hidden>' +
@@ -4931,9 +4976,10 @@ body {
         if (chartModal && !chartModal.hidden && chartState && chartState.id === w.id) renderChart();
       }, function () { if (wCache.hists[w.id]) { try { delete wCache.hists[w.id]._f; } catch (e) {} } });
     }
-    /* ── نسخهٔ ۸۶: بازهٔ «۵ سال» چارت — تاریخچهٔ عمیقِ همان کارت یک‌بار گرفته و جای تاریخچهٔ یک‌ساله می‌نشیند؛
+    /* ── نسخهٔ ۸۶: بازه‌های بلندِ چارت (از «۲ سال» به بالا) — تاریخچهٔ عمیقِ همان کارت یک‌بار گرفته و
+       جای تاریخچهٔ یک‌ساله می‌نشیند؛
        بورس با تعدیلِ رسمیِ کامل، طلا/دلار/رمزارز با تاریخچهٔ عمیقِ میزبانِ خودش ── */
-    if (!intraKey && chartState.range >= 1000 && h && Array.isArray(h.rows) && h.rows.length < 1250 && !h._deepF) {
+    if (!intraKey && chartState.range >= 500 && h && Array.isArray(h.rows) && h.rows.length < 1250 && !h._deepF) {
       h._deepF = 1;
       if (w.kind === 'tse') {
         tseHistAdj(w.ins, 1400).then(function (res) {
