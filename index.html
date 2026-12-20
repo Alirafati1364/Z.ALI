@@ -166,22 +166,9 @@ body::before {
   -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
   box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-/* پنل خوش‌آمد تاشو است: سلامِ زمان‌محور («علی جان، صبح/ظهر/عصر/شب بخیر») همان نوار همیشه‌نمایان است —
-   درشت و طلایی؛ لمسِ خودِ ردیف بدنه را باز و بسته می‌کند (تاریخ، ساعت، تقویم و آب‌وهوا داخل بدنه‌اند) */
-.hdr-toggle {
-  appearance: none; -webkit-appearance: none;
-  width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 4px 2px; border: 0; background: none;
-  color: #fff; font: inherit; text-align: start; cursor: pointer;
-}
-.hdr.collapsed { padding-bottom: 8px; }
-/* سلام و خوش‌آمد: یک خط، یک اندازه و طلایی — بالاترین قسمت */
-.g2 {
-  display: inline; font-size: clamp(18px, 5.4vw, 23px); font-weight: 800; letter-spacing: 0; white-space: nowrap;
-  background: linear-gradient(185deg, #FFF8D9 8%, #FFD97A 48%, #F2B94B 95%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35));
-}
+/* نسخهٔ ۹۳ (خواستهٔ علی: «برای اینکه کادر بالا کوچکتر بشه نوشته ی علی جان صبح بخیر کلا برای همیشه حذف کن») —
+   سلامِ خوش‌آمد و نوارِ تاشوی آن برای همیشه حذف شد؛ کادرِ بالا فقط تقویم و شیفت/آب‌وهواست و همیشه باز است.
+   رنگِ آسمان و تمِ زمان‌محور (صبح/ظهر/عصر/شب) از قبل از همان متن می‌آمد و سرِ جایش ماند — فقط نوشته رفت */
 .hero-cal {
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; margin-top: 12px; padding: 8px 16px; overflow: hidden;
@@ -384,6 +371,11 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
 /* ───────── پنل «بازار در یک نگاه»: چارت‌های کوچک همیشه‌باز ─────────
    کارت‌ها مثل کاشی‌های دسته‌ها با همان هویِ پنل رنگ می‌شوند (--h:168)؛
    چارتِ داخل هر کارت SVG است و با vector-effect خطش در مقیاس نرم می‌ماند */
+/* نسخهٔ ۹۳ (خواستهٔ علی: «سهام های مربوط به هر صنعت و گروه کنار هم قرار بده»): سرِ گروهِ صنعت —
+   ردیفِ کاملِ باریکِ تیتر با شمارنده؛ کارت‌های همان صنعت زیرش کنار هم می‌نشینند */
+.wg-h { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 0 2px; font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.wg-h::after { content: ''; flex: 1; height: 1px; background: hsl(var(--h) 35% 82%); }
+[data-theme="dark"] .wg-h::after { background: hsl(var(--h) 25% 22%); }
 .watch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 @media (min-width: 620px) { .watch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 860px) { .watch-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -1388,9 +1380,7 @@ body {
 <header class="hero hdr" id="hdr">
   <span class="orb o1" aria-hidden="true"></span>
   <span class="orb o2" aria-hidden="true"></span>
-  <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="true" aria-controls="hdrBody" aria-label="بازکردن یا بستن پنل خوش‌آمد">
-    <span class="g2" id="g2">علی جان، خوش آمدید</span>
-  </button>
+  <!-- نسخهٔ ۹۳ (خواستهٔ علی): نوارِ سلامِ «علی جان، صبح/ظهر/عصر/شب بخیر» برای همیشه حذف شد — کادرِ بالا کوچک‌تر شد؛ بدنه همیشه باز است -->
   <div class="body" id="hdrBody"><div class="inner">
   <button class="install-btn" id="installBtn" type="button" hidden>📲 نصب برنامه</button>
   <a class="hero-cal" href="https://badesaba.ir/" aria-label="تقویم، ساعت و آب‌وهوا در باد صبا">
@@ -1555,7 +1545,23 @@ body {
            رتبه می‌گیرند. ابطالِ رویدادی: رویدادِ شرکتیِ تازه در تاریخچه → لنگرِ همان نماد دوباره؛
            وگرنه لنگر ۱۴ روز معتبر است. کالیبرهٔ فملی: عددِ مرجعِ علی (۵ سال ≈ ۱۸۹۵٪) در سنجشِ
            همان روزِ گزارش بازتولید می‌شود (موتورِ فعلی در سنجشِ ۲۸ آبان: ۱۹۱۱٪)؛ عددِ امروزِ
-           همان بازه ۲۱۷۵٪ است چون بازار در همین یک ماه بالا رفته — قراردادِ پایه تغییری نکرده -->
+           همان بازه ۲۱۷۵٪ است چون بازار در همین یک ماه بالا رفته — قراردادِ پایه تغییری نکرده
+           نسخهٔ ۹۳ (خواستهٔ علی: «سباقر(سباکر).سمتاز.سصوفی.دالبر.وغدیر.وصندوق.غصینو.فولاژ.شرانل.شبهرن.
+           فولاد به لیست اضافه کن قیمت هر سهم بدون کلمه ریال یا تومان جلوش نمایش داده بشه عالیه چون درصد رشد
+           و قیمت که باشن توی همدیگه نروند» + «سهام های مربوط به هر صنعت و گروه کنار هم قرار بده» + «برای
+           اینکه کادر بالا کوچکتر بشه نوشته ی علی جان صبح بخیر کلا برای همیشه حذف کن») — ۱۱ نمادِ تازه دقیقاً
+           به ترتیبِ پیامِ علی با همهٔ امکاناتِ نمادهای قبلی (کارتِ تعدیل‌شده، چارت، صدرشکار در هر ۱۱ بازه،
+           لنگرِ ۱۰ سالِ زروان‌فاند، ممیزیِ #diag)؛ لیست حالا ۶۷ کارت است (۵۵ بورس + ۱۲ طلا و ارز و رمزارز).
+           «سبا کِر» پیامِ علی سباقر است: سیمان باقران (فرابورس) — کدش از دو منبعِ مستقل یکی شد (/api/instrument
+           زروان + GetInstrumentInfo زندهٔ TSETMC؛ ISINِ فعلی IRO3CBBP0003 — رکوردِ IRO7CBBP0009ِ صفحه‌های
+           قدیمی حق‌تقدمِ «ح‌سباقر» است نه خودِ سهام)؛ پوششِ روزانهٔ هر ۱۱ نماد در زروان هم مستقیم تست شد و
+           نمادهای جوان‌تر از عمرِ بازه همان قراردادِ صادقانه از بازه‌های بلند کنار می‌روند. شبکهٔ بازار حالا
+           صنعت‌به‌صنعت چیده می‌شود: فلزات و معدن، پتروشیمی و پالایش، سیمان، دارو، خوراکی و شوینده، بانک و
+           سرمایه‌گذاری، فناوری، صندوق اهرمی، رمزارزها، ارز/طلا — هر گروه با سرِ تیترِ خودش؛ صنعتِ هر کارت از
+           نامِ رسمیِ شرکتش جدا شد (عیار = صندوق طلایِ عیارِ مفید → کنارِ طلا؛ کاما = شرکتِ معدنیِ باما و فزر =
+           زرکان آق‌درهٔ سرب و روی → فلزات و معدن). قیمتِ کارت‌ها بدونِ کلمهٔ ریال/تومان از نسخهٔ ۷۵ همین‌طور
+           بود و ماند. سلامِ «علی جان صبح بخیر» حذفِ همیشگی شد — کادرِ بالا کوچک‌تر؛ رنگِ آسمان و تمِ
+           زمان‌محور سرِ جایشان ماندند -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -2040,7 +2046,7 @@ body {
 
 <script>
 (function () {
-  var NAME = 'علی';   // نامی که در سلام بالای صفحه نشان داده می‌شود
+  /* نسخهٔ ۹۳: سلامِ بالای صفحه به خواستِ علی برای همیشه حذف شد — متغیرِ نامِ آن هم کنارش رفت */
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -2058,8 +2064,8 @@ body {
     var g0 = JSON.parse(store.get('geo_pos', 'null'));
     if (g0 && isFinite(g0.lat) && isFinite(g0.lng)) geo = { lat: g0.lat, lng: g0.lng, src: g0.src === 'ip' ? 'ip' : 'gps' };
   } catch (e) {}
-
-  /* ── سلامِ زمان‌محور، تاریخ شمسی و ساعت (اعداد انگلیسی، با ثانیه‌شمار) ── */
+  /* ── تاریخ شمسی و ساعت (اعداد انگلیسی، با ثانیه‌شمار) — از نسخهٔ ۹۳ بدونِ سلام؛
+     رنگِ آسمان و تمِ صفحه همچنان با ساعتِ روز عوض می‌شوند ── */
   var dateFmt, timeFmt, gFmt;
   try {
     gFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2077,11 +2083,10 @@ body {
   var lastDay = '';
   function tick() {
     var d = new Date();
-    var g = greeting(d.getHours());   /* رنگ آسمان، تم و متنِ سلام هر سه با ساعت عوض می‌شوند */
+    var g = greeting(d.getHours());   /* رنگ آسمان و تم با ساعت عوض می‌شوند — نوشتهٔ سلام از نسخهٔ ۹۳ حذف است */
     var sky = skyFor(g);
     $('.hero').style.setProperty('--sky', sky);
     if (themeMeta) themeMeta.setAttribute('content', sky);
-    $('#g2').textContent = NAME + ' جان، ' + g;
     if (dateFmt) {
       var dk = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
       if (dk !== lastDay) {   /* تاریخ فقط روزی یک‌بار تازه می‌شود تا ثانیه‌شمار سبک بماند */
@@ -2622,7 +2627,7 @@ body {
      • انتخاب دسته از نوار بالا، گروه مقصد را خودکار باز می‌کند و بعد از فرود چشمک می‌زند */
   function setFold(sec, open) {
     sec.classList.toggle('collapsed', !open);
-    var h = $('.cat-head', sec) || $('.fav-head', sec) || $('.hdr-toggle', sec);
+    var h = $('.cat-head', sec) || $('.fav-head', sec);   /* تاگلِ پنلِ خوش‌آمد با حذفِ سلام (۹۳) دیگر نیست */
     if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   /* گروه‌های بازشدهٔ خودکار با چیپ‌ها را جمع می‌کند؛ گروه‌های دستی کاربر دست‌نخورده می‌مانند */
@@ -2651,7 +2656,8 @@ body {
   $$('#cats .panel.cat').forEach(function (sec) { var h = $('.cat-head', sec); if (h) makeFold(h, sec); });
   /* نسخهٔ ۷۷: «#c-watch» از فهرستِ جمع‌شدنی‌ها حذف شد؛ از نسخهٔ ۷۹ پنلِ بازار کارتِ میزکار دارد
      و جمع‌شدنش با همان سیستمِ کارت‌هاست — نه با آکاردئونِ سرصفحه */
-  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head'], ['#hdr', '.hdr-toggle']].forEach(function (p) {
+  /* #hdr از نسخهٔ ۹۳ در آکاردئون نیست: سلام حذف شد و پنلِ خوش‌آمد همیشه باز است */
+  [['#mcal', '.cat-head'], ['#owq', '.cat-head'], ['#favPanel', '.fav-head']].forEach(function (p) {
     var sec = $(p[0]); if (!sec) return;
     var h = $(p[1], sec); if (!h) return;
     makeFold(h, sec);
@@ -3175,7 +3181,7 @@ body {
      پرکاربرد بالاتر می‌نشینند؛ دکمهٔ ✨ بینِ «هوشمند» و «پیش‌فرض» سوئیچ می‌کند و انتخاب می‌ماند.
      پنل خوش‌آمد هم پیش‌فرض باز است (خواستهٔ نسخهٔ ۷۹) و جمع‌کردنِ دستیِ علی به یادش می‌ماند. */
   (function () {
-    var USE_KEY = 'dash_use', SMART_KEY = 'dash_smart', HDR_KEY = 'hdr_open';
+    var USE_KEY = 'dash_use', SMART_KEY = 'dash_smart';   /* HDR_KEY — کلیدِ پنلِ تاشویِ خوش‌آمد با حذفِ سلام (۹۳) بلااستفاده شد */
     var grid = $('#dashGrid'), sortBtn = $('#dashSortBtn'), sortLb = $('#dashSortLb'), hint = $('#dashHint');
     var cards = {}, ids = [], openId = null;
     var use = {};
@@ -3352,20 +3358,8 @@ body {
       if (typeof showToast === 'function') showToast(toSmart ? '✨ چیدمانِ هوشمند: پرکاربردی‌ها بالا' : 'چیدمانِ پیش‌فرض');
     });
     applyOrder();
+    /* ── پنلِ خوش‌آمد از نسخهٔ ۹۳ تاشو نیست: سلام حذف شد و بدنه همیشه باز است ── */
 
-    /* ── کارتِ پنل خوش‌آمد: پیش‌فرض باز؛ جمع‌کردنِ دستیِ علی یادش می‌ماند ── */
-    try {
-      if (store.get(HDR_KEY, '1') === '0') {
-        var hdrEl = $('#hdr');
-        if (hdrEl) hdrEl.classList.add('collapsed');
-        var hdrA = $('#hdrToggle');
-        if (hdrA) hdrA.setAttribute('aria-expanded', 'false');
-      }
-    } catch (e) {}
-    var hdrT = $('#hdrToggle');
-    if (hdrT) hdrT.addEventListener('click', function () {
-      try { store.set(HDR_KEY, $('#hdr').classList.contains('collapsed') ? '0' : '1'); } catch (e) {}
-    });
 
     /* خلاصهٔ زندهٔ کارتِ بازار — از paintWatch صدا زده می‌شود (تترِ تومانی + بیت‌کوین) */
     function watchSub() {
@@ -3708,6 +3702,25 @@ body {
     { id: 'sarom',   name: 'ساروم',  kind: 'tse', ins: '15949743338644220', div: 10, unit: 'تومان' },  /* سیمان ارومیه (بورس) */
     { id: 'shbriz',  name: 'شبریز',  kind: 'tse', ins: '48753732042176709', div: 10, unit: 'تومان' },  /* پالایش نفت تبریز (بورس) */
     { id: 'midko',   name: 'میدکو',  kind: 'tse', ins: '33441514568901717', div: 10, unit: 'تومان' },  /* توسعه معادن و صنایع معدنی خاورمیانه (بورس) */
+    /* ── ۱۱ نمادِ تازهٔ نسخهٔ ۹۳ (خواستهٔ علی): «سباقر(سباکر).سمتاز.سصوفی.دالبر.وغدیر.وصندوق.غصینو.فولاژ.
+       شرانل.شبهرن.فولاد به لیست اضافه کن قیمت هر سهم بدون کلمه ریال یا تومان جلوش نمایش داده بشه عالیه
+       چون درصد رشد و قیمت که باشن توی همدیگه نروند» — دقیقاً به ترتیبِ پیامِ علی؛ قیمتِ کارت‌ها بدونِ
+       کلمهٔ ریال/تومان از نسخهٔ ۷۵ همین‌طور است. «سبا کِر» پیامِ علی سباقر است: سیمان باقران (فرابورس) —
+       کدش از دو منبعِ مستقل یکی شد (/api/instrument زروان + GetInstrumentInfo زندهٔ TSETMC؛ ISINِ فعلی
+       IRO3CBBP0003 — رکوردِ IRO7CBBP0009ِ صفحه‌های قدیمی حق‌تقدمِ «ح‌سباقر» است، نه خودِ سهام). کدهای
+       بقیه از /api/instrument زروان و پوششِ روزانهٔ هر ۱۱ نماد در زروان مستقیم تست شد؛ نمادهای جوان‌تر
+       از بازه در صدرشکار همان قراردادِ صادقانه کنار می‌روند */
+    { id: 'sbaghr',  name: 'سباقر',  kind: 'tse', ins: '61310599391543522', div: 10, unit: 'تومان' },  /* سیمان باقران (فرابورس) */
+    { id: 'smtaz',   name: 'سمتاز',  kind: 'tse', ins: '14258394084745667', div: 10, unit: 'تومان' },  /* سیمان ممتازان کرمان (فرابورس) */
+    { id: 'ssufi',   name: 'سصوفی',  kind: 'tse', ins: '13227300125161435', div: 10, unit: 'تومان' },  /* سیمان صوفیان (بورس) */
+    { id: 'dalbr',   name: 'دالبر',  kind: 'tse', ins: '60451823714332895', div: 10, unit: 'تومان' },  /* داروسازی البرز (بورس) */
+    { id: 'vghdir',  name: 'وغدیر',  kind: 'tse', ins: '26014913469567886', div: 10, unit: 'تومان' },  /* سرمایه‌گذاری غدیر (هلدینگ) (بورس) */
+    { id: 'vsando',  name: 'وصندوق', kind: 'tse', ins: '37204371816016200', div: 10, unit: 'تومان' },  /* سرمایه‌گذاری صندوق بازنشستگی (بورس) */
+    { id: 'ghsinu',  name: 'غصینو',  kind: 'tse', ins: '71758511001096824', div: 10, unit: 'تومان' },  /* صنعتی مینو (فرابورس) */
+    { id: 'folaj',   name: 'فولاژ',  kind: 'tse', ins: '40808043719554948', div: 10, unit: 'تومان' },  /* فولاد آلیاژی ایران (بورس) */
+    { id: 'shranl',  name: 'شرانل',  kind: 'tse', ins: '44013656953678055', div: 10, unit: 'تومان' },  /* نفت ایرانول (فرابورس) */
+    { id: 'shbehrn', name: 'شبهرن',  kind: 'tse', ins: '22667016906590506', div: 10, unit: 'تومان' },  /* نفت بهران (بورس) */
+    { id: 'folad',   name: 'فولاد',  kind: 'tse', ins: '46348559193224090', div: 10, unit: 'تومان' },  /* فولاد مبارکه اصفهان (بورس) */
     { id: 'btc',    name: 'BTC',        kind: 'bp', mk: 'BTC_USDT',  key: 'crypto-bitcoin', div: 1,  unit: 'دلار', cg: 'bitcoin' },
     /* ── رمزارزهای تازهٔ نسخهٔ ۷۶ — نام‌ها از نسخهٔ ۷۷ تیکرِ لاتین است ── */
     /* نسخهٔ ۸۱: cg = شناسهٔ CoinGecko برای تکمیلِ تاریخچهٔ یک‌سالهٔ ارزهای جوان — بیت‌پین برای
@@ -3724,6 +3737,31 @@ body {
   ];
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
+  /* ── نسخهٔ ۹۳ (خواستهٔ علی: «سهام های مربوط به هر صنعت و گروه کنار هم قرار بده») — صنعتِ هر کارت
+     از نامِ رسمیِ شرکتش جدا شد (zarvanfund /api/instrument + TSETMC): عیار = صندوقِ طلایِ عیارِ مفید
+     → کنارِ طلا و ارز؛ کاما = شرکتِ معدنیِ باما و فزر = زرکان آق‌دره (سرب و روی) → فلزات و معدن؛
+     شرانل = نفت ایرانول و شبهرن = نفت بهران → پتروشیمی و پالایش. نمادهای شخصیِ علی همیشه تهِ شبکه
+     در گروهِ خودشان می‌نشینند ── */
+  var IND = {
+    usdt: 'cur', usdtw: 'cur', g18w: 'cur', ayar: 'cur', ons: 'cur', cu: 'cur',
+    famli: 'met', fzar: 'met', fsabz: 'met', folaj: 'met', faira: 'met', vtoka: 'met',
+    vmaadan: 'met', kchad: 'met', midko: 'met', fravr: 'met', kama: 'met', folad: 'met',
+    shpna: 'pet', shbriz: 'pet', shbehrn: 'pet', shranl: 'pet', shaspa: 'pet', nouri: 'pet',
+    shpdis: 'pet', bouali: 'pet', zagros: 'pet', aria: 'pet', shdous: 'pet',
+    sfars: 'cem', skhuz: 'cem', sarom: 'cem', smtaz: 'cem', ssufi: 'cem', sbaghr: 'cem',
+    tipico: 'pha', dabid: 'pha', dsina: 'pha', dpars: 'pha', dkapsol: 'pha', dzagros: 'pha',
+    dalbr: 'pha', defra: 'pha', caspi: 'pha', vpakhsh: 'pha',
+    gzar: 'food', gkorsh: 'food', ghsinu: 'food', bepak: 'food',
+    bmellat: 'fin', bbank: 'fin', bsepah: 'fin', vpasar: 'fin', vsando: 'fin', vghdir: 'fin',
+    system: 'tech', towsn: 'tech',
+    narenj: 'lev', ahrm: 'lev', jahesh: 'lev',
+    btc: 'cyr', eth: 'cyr', sol: 'cyr', sui: 'cyr', tao: 'cyr', render: 'cyr', akt: 'cyr'
+  };
+  var IND_T = { cur: 'ارز، طلا و فلزات جهانی', met: 'فلزات و معدن', pet: 'پتروشیمی و پالایش',
+    cem: 'سیمان، آهک و گچ', pha: 'دارو و سلامت', food: 'خوراکی و شوینده', fin: 'بانک و سرمایه‌گذاری',
+    tech: 'فناوری و خدمات', lev: 'صندوق‌های اهرمی', cyr: 'رمزارزها', my: 'نمادهای شخصی', oth: 'سایر' };
+  var IND_O = ['cur', 'met', 'pet', 'cem', 'pha', 'food', 'fin', 'tech', 'lev', 'cyr', 'my', 'oth'];
+  function indOf(w) { return w.custom ? 'my' : (IND[w.id] || 'oth'); }
   var SVGNS = 'http://www.w3.org/2000/svg';
   var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {}, deep: {}, deep10: {} }, wErr = {}, wDirty = false;
   try {
@@ -3905,10 +3943,7 @@ body {
 
   /* ساخت کارت‌های پنل بازار؛ هر کارت یک دکمه است: لمسش چارت کندلی همان نماد را در برنامه باز می‌کند.
      نسخهٔ ۶۷: تابعی شد تا با افزودن/حذفِ نمادهای دیده‌بانِ رابین دوباره ساخته شود؛ کارت‌های شخصی × دارند */
-  function buildWatchGrid() {
-    var grid = $('#watchGrid'); if (!grid) return;
-    grid.innerHTML = '';
-    WATCH.forEach(function (w) {
+  function mkWatchCard(w) {
       var b = el('button', 'wcard');
       b.type = 'button';
       b.setAttribute('data-wid', w.id);
@@ -3941,9 +3976,23 @@ body {
         del.addEventListener('click', function (ev) { ev.stopPropagation(); removeCustom(w.id); });
         b.appendChild(del);
       }
-      b.addEventListener('click', function () { openChart(w.id, true); });   /* نسخهٔ ۶۸: لمسِ کارت → تمام‌صفحه */
-      grid.appendChild(b);
+      b.addEventListener('click', function () { openChart(w.id, true); });   /* نسخهٔ ۶۸: لمسِ کارت → چارتِ تمام‌صفحه */
+      return b;
+  }
+  /* نسخهٔ ۹۳ (خواستهٔ علی: «سهام های مربوط به هر صنعت و گروه کنار هم قرار بده») — شبکه به گروهِ صنعت
+     رندر می‌شود: هر گروه با سرِ تیترِ خودش و کارت‌های همان صنعت کنار هم؛ ترتیبِ درونِ گروه همان
+     ترتیبِ لیستِ علی است و همهٔ شاخص‌ها (کش، واکشی، صدرشکار) به WATCH سرِ جایشان می‌مانند.
+     پس از هر بازسازی، کارت‌ها از کشِ همان دستگاه نقاشی می‌شوند تا نرخ‌ها لحظه‌ای باشند */
+  function buildWatchGrid() {
+    var grid = $('#watchGrid'); if (!grid) return;
+    grid.innerHTML = '';
+    IND_O.forEach(function (g) {
+      var items = WATCH.filter(function (w) { return indOf(w) === g; });
+      if (!items.length) return;
+      grid.appendChild(el('div', 'wg-h', IND_T[g] + ' (' + faNum(String(items.length)) + ')'));
+      items.forEach(function (w) { grid.appendChild(mkWatchCard(w)); });
     });
+    WATCH.forEach(paintWatch);   /* نقاشیِ فوری از کش — بدونِ انتظارِ واکشی */
   }
   buildWatchGrid();
 
