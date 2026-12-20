@@ -1541,7 +1541,21 @@ body {
            نه سری‌های ۲/۳)؛ ۵ نماد فرابورسِ میان‌شان (زاگرس، توسن، دکپسول، دزاگرس، بهپاک) با همان
            ماشینِ فزر و آریا کار می‌کنند. نکتهٔ دعبید: این نماد «لابراتوار داروسازی دکتر عبیدی» است.
            لیستِ علی حالا ۵۶ کارت است (۴۴ بورس +
-           ۱۲ طلا و ارز و رمزارز) و صدرشکارِ همهٔ بازه‌ها خودش همه را می‌سنجد -->
+           ۱۲ طلا و ارز و رمزارز) و صدرشکارِ همهٔ بازه‌ها خودش همه را می‌سنجد
+           نسخهٔ ۹۲ (خواستهٔ علی: «بازه ۱۰ ساله را بهش اضافه کن. اگر برای محاسبه این بازدهی ها فرمول ها
+           و کد پیچیده و از سایتهای ثالث نوشتی میخوام بگم سایت زروان فاند دیتای کامل سهام میده») —
+           صدرشکار حالا ۱۱ بازه دارد (تا «۱۰ سال»). لنگرِ ۱۰ سال از میزبانِ عمیقِ پیشنهادِ علی می‌آید:
+           زروان‌فاند (zarvanfund.ir/api — مستنداتِ رسمیِ خودشان؛ CORS باز؛ منبعشان TSETMC است):
+           /api/daily?symbol={نماد}&limit=2600&adj=1 — کلِ سریِ روزانهٔ تعدیل‌شده تا ~۱۸ سال؛
+           فقط خودِ لنگر ذخیره می‌شود نه ردیف‌ها. هم‌ارزی‌اش با موتورِ زنجیرهٔ رسمیِ نسخهٔ ۹۰
+           رقم‌به‌رقم راستی‌آزمایی شد (فملی و نوری: زنجیره روی خامِ زروان = adj زروان = سریِ برنامه)
+           و هر ۴۳ InsCode با /api/instrument یکی شد (نارنج در زروان نیست → جانشینِ رسمیِ خودِ TSETMC).
+           لنگرهای ۵ سال هم از همین سری تازه می‌شوند. کارت‌های کم‌سابقه‌تر از ۱۰ سال (فزر، رمزارزهای
+           بیت‌پین و...) صادقانه از این بازه کنار می‌روند؛ دلار/طلا/مسِ TGJU با تاریخچهٔ ۲۰۱۳ به بعد
+           رتبه می‌گیرند. ابطالِ رویدادی: رویدادِ شرکتیِ تازه در تاریخچه → لنگرِ همان نماد دوباره؛
+           وگرنه لنگر ۱۴ روز معتبر است. کالیبرهٔ فملی: عددِ مرجعِ علی (۵ سال ≈ ۱۸۹۵٪) در سنجشِ
+           همان روزِ گزارش بازتولید می‌شود (موتورِ فعلی در سنجشِ ۲۸ آبان: ۱۹۱۱٪)؛ عددِ امروزِ
+           همان بازه ۲۱۷۵٪ است چون بازار در همین یک ماه بالا رفته — قراردادِ پایه تغییری نکرده -->
       <div class="movers" id="movers">
         <div class="mv-top">
           <span class="mv-title">🏆 صدرشکارِ لیستِ من</span>
@@ -1556,6 +1570,7 @@ body {
             <button type="button" data-i="y3">۳ سال</button>
             <button type="button" data-i="y4">۴ سال</button>
             <button type="button" data-i="y5">۵ سال</button>
+            <button type="button" data-i="y10">۱۰ سال</button>
           </div>
         </div>
         <div class="mv-cols" id="mvCols"></div>
@@ -3710,7 +3725,7 @@ body {
   var WATCH_BY_ID = {};
   WATCH.forEach(function (w) { WATCH_BY_ID[w.id] = w; });
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {}, deep: {} }, wErr = {}, wDirty = false;
+  var wCache = { quotes: {}, hists: {}, adjs: {}, snaps: {}, cg: {}, cgFail: {}, intra: {}, deep: {}, deep10: {} }, wErr = {}, wDirty = false;
   try {
     var savedW = JSON.parse(store.get('watch_v3', '{}'));
     if (savedW && typeof savedW === 'object' && !Array.isArray(savedW)) {
@@ -3725,6 +3740,7 @@ body {
       if (savedW.cg && typeof savedW.cg === 'object') wCache.cg = savedW.cg;   /* تاریخچهٔ جهانیِ ارزهای جوان — نسخهٔ ۸۱ */
       if (savedW.snaps && typeof savedW.snaps === 'object') wCache.snaps = savedW.snaps;   /* کندل‌های ضبط‌شدهٔ خودِ دستگاه — نسخهٔ ۶۳ */
       if (savedW.deep && typeof savedW.deep === 'object') wCache.deep = savedW.deep;   /* لنگرهای ۵ سالِ صدرشکار — نسخهٔ ۸۵ */
+      if (savedW.deep10 && typeof savedW.deep10 === 'object') wCache.deep10 = savedW.deep10;   /* لنگرهای ۱۰ سالِ صدرشکار از زروان‌فاند — نسخهٔ ۹۲ */
     }
   } catch (e) {}
   try { store.set('watch_v1', ''); store.set('watch_v2', ''); store.set('ticker_cache_v4', ''); store.set('bp_mkt_v1', ''); store.set('mv_top_v1', ''); } catch (e) {}   /* پاک‌سازی کش نسخه‌های قبل — ۸۲: خوراکِ حذف‌شدهٔ کلِ بازار هم */
@@ -3801,7 +3817,7 @@ body {
        سبک می‌شود: اول کندل‌های ضبط‌شدهٔ خودِ دستگاه، بعد کوتاه‌کردنِ تاریخچه‌ها به ۸۰۰ ردیفِ آخر،
        و در بدترین حالت فقط نرخ‌ها — تاریخچه‌ها خودشان چند ثانیه بعد دوباره می‌آیند */
     var pack = function (hist, snaps, cg) {
-      return JSON.stringify({ quotes: wCache.quotes, hists: hist, adjs: wCache.adjs, snaps: snaps, cg: cg, deep: wCache.deep });
+      return JSON.stringify({ quotes: wCache.quotes, hists: hist, adjs: wCache.adjs, snaps: snaps, cg: cg, deep: wCache.deep, deep10: wCache.deep10 });
     };
     try { store.set('watch_v3', pack(h2, wCache.snaps, wCache.cg)); return; } catch (e) {}   /* ۸۵: لنگرهای ۵ سال هم */
     try { store.set('watch_v3', pack(h2, {}, wCache.cg)); return; } catch (e) {}
@@ -4198,7 +4214,9 @@ body {
         aud.anomalies.push({ d: dd, r: Math.round(rr * 1000) / 1000 });
     }
     if (ins) adjAudit[ins] = aud;
-    return rows;
+    var lastEvJ = 0;   /* نسخهٔ ۹۲: روزِ آخرین رویدادِ اعمال‌شده — ابطالِ لنگرهای ۱۰ سال */
+    for (var j3 = 0; j3 < ev.length; j3++) if (ev[j3].d > lastEvJ) lastEvJ = ev[j3].d;
+    return { rows: rows, lastEv: lastEvJ };
   }
   function tseHistAdj(ins, n) {
     return getJSON(TSE + 'ClosingPrice/GetClosingPriceDailyList/' + ins + '/' + (n > 0 ? n : 366)).then(function (j) {
@@ -4236,23 +4254,24 @@ body {
          تاریخ‌ها شکسته بود (پاسخِ ناقص/ناسازگار)، زنجیره جفتِ اشتباه می‌بست؛ مسیرِ پشتیبانِ رویدادمحور */
       if (okChain) for (var i9 = 1; i9 < out.length; i9++) if (jdnOf(out[i9][0]) <= jdnOf(out[i9 - 1][0])) { okChain = false; break; }
       if (okChain) {
-        var kC = 1, gaps = 0, odd = [];
+        var kC = 1, gaps = 0, odd = [], lastEvJ = 0;
         for (var i7 = out.length - 1; i7 >= 1; i7--) {
           var cP = out[i7 - 1][4];
           var fC = cP > 0 ? out[i7][5] / cP : 1;
-          if (isFinite(fC) && Math.abs(fC - 1) > 0.0005 && fC > 0.001 && fC < 2.5) { kC *= fC; gaps++; }   /* رویدادِ رسمیِ TSETMC */
+          if (isFinite(fC) && Math.abs(fC - 1) > 0.0005 && fC > 0.001 && fC < 2.5) { kC *= fC; gaps++; if (!lastEvJ) lastEvJ = jdnOf(out[i7][0]); }   /* رویدادِ رسمیِ TSETMC — پیمایش از جدید به قدیم: اولین گپ = آخرین رویداد */
           else if (isFinite(fC) && Math.abs(fC - 1) > 0.0005) odd.push({ d: jdnOf(out[i7][0]), r: Math.round(fC * 1000) / 1000 });   /* نسبتِ بی‌قاعده — دست‌نخورده */
           if (kC !== 1) for (var t7 = 1; t7 < 5; t7++) out[i7 - 1][t7] *= kC;
         }
         adjAudit[ins] = { chain: true, chainGaps: gaps, official: 0, gap: 0, skipped: 0, missed: [], anomalies: odd };
         for (var i8 = 0; i8 < out.length; i8++) out[i8] = out[i8].slice(0, 5);
-        return { rows: out, adjusted: true };
+        return { rows: out, adjusted: true, lastEv: lastEvJ };   /* lastEv — نسخهٔ ۹۲: ساعتِ ابطالِ لنگرهای عمیق */
       }
       /* فاکتورهای تعدیل ۲۴ ساعت کش می‌شوند — اما فقط وقتی هر دو منبعِ رسمی رسیده‌اند (نسخهٔ ۶۶)؛
          خرابیِ موقت دیگر به‌شکل لیستِ خالی کش نمی‌شود تا یک قطعیِ لحظه‌ای، یک روزِ چارتِ تعدیل‌نشده بسازد */
       var cached = wCache.adjs[ins];
       if (cached && cached.ok === 1 && Array.isArray(cached.adj) && Date.now() - (cached.ts || 0) < 86400000) {
-        return { rows: applyAdjust(out, cached.adj, cached.sc, ins), adjusted: true };
+        var aa0 = applyAdjust(out, cached.adj, cached.sc, ins);
+        return { rows: aa0.rows, adjusted: true, lastEv: aa0.lastEv };
       }
       return getJSON(TSE + 'ClosingPrice/GetPriceAdjustList/' + ins).catch(function () {
         return pause(600).then(function () { return getJSON(TSE + 'ClosingPrice/GetPriceAdjustList/' + ins); });   /* تلاشِ دوباره — نسخهٔ ۶۶ */
@@ -4261,7 +4280,8 @@ body {
           var adj = a && a.priceAdjust, sc = s && s.instrumentShareChange;
           var ok = !!(adj && sc);   /* هر دو منبع لازم است — نبودِ هرکدام یعنی احتمالِ شکافِ افزایش سرمایه در چارت */
           if (ok) { wCache.adjs[ins] = { ts: Date.now(), adj: adj, sc: sc, ok: 1 }; wDirty = true; }
-          return { rows: applyAdjust(out, adj, sc, ins), adjusted: ok };
+          var aa = applyAdjust(out, adj, sc, ins);
+          return { rows: aa.rows, adjusted: ok, lastEv: aa.lastEv };
         });
       });
     });
@@ -4343,7 +4363,7 @@ body {
      (لنگرِ صدرشکار و بازهٔ «۵ سال» چارت) هم همین‌جا تاریخچهٔ کارت را کامل می‌کند؛
      قبلاً تو در توی refreshWatch بود و فراخوانی از بیرون ReferenceError می‌داد — همان عیبِ
      «چارت بعضی نمادها نمایش داده نمیشه» که علی گزارش کرد */
-  function gotHist(w, rows, adjusted) {
+  function gotHist(w, rows, adjusted, lastEv) {
     /* نسخهٔ ۸۷: تاریخچهٔ بلندِ تازه (۱۴۰۰ ردیفِ دادهٔ عمیق) با تاریخچهٔ کوتاهِ هم‌زمان (۳۶۶ ردیفِ
        به‌روزرسانیِ روزانه) عوض نشود — مسابقهٔ دو مسیرِ واکشی نباید چارتِ ۵ ساله و لنگرِ صدرشکار
        را به یک سال برگرداند؛ ولی تاریخچهٔ تعدیل‌نشده یا کهنه با نسخهٔ تازه جایگزین می‌شود */
@@ -4351,7 +4371,7 @@ body {
     if (prev && Array.isArray(prev.rows) && Array.isArray(rows) &&
         prev.adjusted !== false && rows.length < prev.rows.length &&
         Date.now() - (prev.ts || 0) < WATCH_HIST_TTL) return;
-    wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false };
+    wCache.hists[w.id] = { ts: Date.now(), rows: rows, adjusted: adjusted !== false, lastEv: lastEv || 0 };   /* lastEv — نسخهٔ ۹۲: روزِ آخرین رویدادِ شرکتی برای ابطالِ لنگرهای ۱۰ سال */
     delete wErr[w.id]; scheduleSave(); paintWatch(w); refreshChartIf(w.id);
     paintMovers();   /* نسخهٔ ۸۲: ستون‌های هفته/ماه/سال هم با رسیدنِ هر تاریخچه کامل‌تر می‌شوند */
   }
@@ -4425,7 +4445,7 @@ body {
       });
       if (stale[w.id]) chain = chain.then(function () {
         return pause(250).then(function () {
-          return tseHistAdj(w.ins).then(function (res) { gotHist(w, res.rows, res.adjusted); }, function (e) { fail(w, e); });
+          return tseHistAdj(w.ins).then(function (res) { gotHist(w, res.rows, res.adjusted, res.lastEv); }, function (e) { fail(w, e); });
         });
       });
       chain = chain.then(function () { return pause(350); });
@@ -4499,13 +4519,13 @@ body {
 
   /* ── صدرشکار: بازه‌ها و ستون‌ها ── */
   var mvState = { i: 'd' };
-  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', m3: '۳ ماه', m6: '۶ ماه', y: '۱ سال', y2: '۲ سال', y3: '۳ سال', y4: '۴ سال', y5: '۵ سال' };   /* نسخهٔ ۸۵: ۶ ماه و ۵ سال — نسخهٔ ۸۸: ۳ ماه — نسخهٔ ۸۹ (خواستهٔ علی: «چطوره ۲و۳و۴ساله را اضافه کنیم؟»): ۲ سال و ۳ سال و ۴ سال */
+  var MV_IV = { d: '۲۴ ساعت', w: 'هفته', m: 'ماه', m3: '۳ ماه', m6: '۶ ماه', y: '۱ سال', y2: '۲ سال', y3: '۳ سال', y4: '۴ سال', y5: '۵ سال', y10: '۱۰ سال' };   /* نسخهٔ ۹۲ (خواستهٔ علی: «بازه ۱۰ ساله را بهش اضافه کن»): ۱۰ سال — نسخهٔ ۸۹: ۲/۳/۴ سال، ۸۸: ۳ ماه، ۸۵: ۶ ماه و ۵ سال */
   /* ── نسخهٔ ۸۵: پنجرهٔ تقویمیِ هر بازه بر حسبِ روز — پایه با تاریخ می‌گیریده شود، نه شمارشِ ردیف ──
      نسخهٔ ۸۸: ۳ ماه = ۹۱ روز (میانگینِ سه ماهِ تقویمیِ ۹۱٫۳ روز؛ مثلِ ۶ ماهِ ۱۸۳ روزی).
      نسخهٔ ۸۹: ۲/۳/۴ سال = ۷۳۰/۱۰۹۵/۱۴۶۰ روز — و پایه از خودِ «امروزِ تهران» سنجیده می‌شود نه از
      آخرین ردیفِ تاریخچه؛ پایه = پایانیِ تعدیل‌شدهٔ آخرین روزِ معاملاتیِ ≤ امروز − پنجره؛
      همان نقطه‌ای که چارتِ تعدیل‌شدهٔ کارگزاری از آن می‌خواند و همهٔ کارت‌ها پایهٔ یکسانی می‌گیرند */
-  var MV_DAYS = { w: 7, m: 30, m3: 91, m6: 183, y: 365, y2: 730, y3: 1095, y4: 1460, y5: 1825 };
+  var MV_DAYS = { w: 7, m: 30, m3: 91, m6: 183, y: 365, y2: 730, y3: 1095, y4: 1460, y5: 1825, y10: 3650 };   /* نسخهٔ ۹۲: ۱۰ سال = ۳۶۵۰ روز — همان قراردادِ N×۳۶۵ بازه‌های سالانه */
   function nowT() {   /* مُهرِ UTCِ «امروزِ تهران» (UTC+3:30) — لنگرِ پنجرهٔ همهٔ بازه‌ها — نسخهٔ ۸۹ */
     var d = new Date(Date.now() + 12600000);
     return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
@@ -4549,6 +4569,14 @@ body {
     /* نسخهٔ ۹۰: اگر رویدادی امروزِ امروز اجرا شده، پایهٔ تاریخچه (مقیاسِ دیروز) با فاکتورِ پیوند
        هم‌مقیاسِ نرخِ زندهٔ امروز می‌شود — تا درصدِ بازه‌ها با چارتِ تعدیل‌شدهٔ کارگزاری یکی بماند */
     var F2 = w.kind === 'tse' ? tseLinkF2(w, rows) : 1;
+    if (iv === 'y10') {   /* لنگرِ ۱۰ سال از سریِ عمیقِ زروان‌فاند (کشِ ۱۴ روزه + ابطالِ رویدادی) — نسخهٔ ۹۲ */
+      var d10 = wCache.deep10[w.id];
+      if (d10 && d10.x === 1 && isFinite(d10.c) && d10.c > 0) {
+        if (meta) meta.bd = d10.jd;
+        return (cur / (d10.c * F2) - 1) * 100;
+      }
+      return null;
+    }
     if (iv === 'y5') {   /* لنگرِ ۵ سال از دادهٔ عمیقِ مخصوص (کشِ ۲۴ ساعته) */
       var dp = wCache.deep[w.id];
       /* نسخهٔ ۸۹: فقط لنگرِ واقعیِ ۵ سال (x=1)؛ لنگرِ «آغازِ داده» (x=0 — مثلِ فزرِ تازه‌عرضه)
@@ -4573,7 +4601,8 @@ body {
   function paintMovers() {
     var cols = $('#mvCols'), note = $('#mvNote'); if (!cols || !note) return;
     var iv = mvState.i, list = [], bdTally = {};
-    if ((MV_DAYS[iv] || 0) >= 730) mvDeepRefresh();   /* نسخهٔ ۸۹: از «۲ سال» به بالا تاریخچهٔ عمیق لازم است — نسخهٔ ۸۵ فقط برای ۵ سال بود */
+    if (iv === 'y10') mvDeep10Refresh();   /* نسخهٔ ۹۲: لنگرهای ۱۰ سال از میزبانِ عمیقِ زروان‌فاند */
+    else if ((MV_DAYS[iv] || 0) >= 730) mvDeepRefresh();   /* نسخهٔ ۸۹: از «۲ سال» به بالا تاریخچهٔ عمیق لازم است — نسخهٔ ۸۵ فقط برای ۵ سال بود */
     WATCH.forEach(function (w) {   /* نسخهٔ ۸۲: فقط کارت‌های لیستِ خودت — نه کلِ بازار */
       var meta = {}, p = appItemPct(w, iv, meta);
       if (p == null) return;
@@ -4599,7 +4628,7 @@ body {
       ? 'نرخِ کارت‌ها هنوز آماده نیست — چند ثانیه صبر کن یا «به‌روزرسانی» را بزن.'
       : (iv === 'd'
           ? '۲۴ ساعت: همهٔ ' + faNum(String(WATCH.length)) + ' کارتِ لیستِ خودت — از رتبهٔ ۱ تا آخر — نمایش داده می‌شوند؛ لمسِ هر ردیف: چارتِ همان کارت.'
-          : MV_IV[iv] + ': پایه = پایانیِ تعدیل‌شدهٔ ' + (bd ? faNum(bd) : 'آخرین روزِ معاملاتیِ ' + faNum(String(MV_DAYS[iv] || 365)) + ' روزِ پیش') + ' — تعدیلِ کامل با زنجیرهٔ رسمیِ TSETMC (سودِ نقدی + افزایشِ سرمایه + تجزیه)؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از این بازه است در آن رتبه نمی‌گیرند؛ لمسِ هر ردیف: چارتِ همان کارت' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
+          : MV_IV[iv] + ': پایه = پایانیِ تعدیل‌شدهٔ ' + (bd ? faNum(bd) : 'آخرین روزِ معاملاتیِ ' + faNum(String(MV_DAYS[iv] || 365)) + ' روزِ پیش') + ' — ' + (iv === 'y10' ? 'سریِ عمیقِ ۱۰ سال از زروان‌فاند (هم‌ارزِ زنجیرهٔ رسمیِ TSETMC؛ سودِ نقدی + افزایشِ سرمایه + تجزیه)' : 'تعدیلِ کامل با زنجیرهٔ رسمیِ TSETMC (سودِ نقدی + افزایشِ سرمایه + تجزیه)') + '؛ کارت‌هایی که سابقهٔ داده‌شان کوتاه‌تر از این بازه است در آن رتبه نمی‌گیرند؛ لمسِ هر ردیف: چارتِ همان کارت' + (iv === 'y5' && mvDeepPending() ? ' — «۵ سال» با رسیدنِ دادهٔ عمیقِ هر کارت دقیق می‌شود…' : '') + (iv === 'y10' && mvDeep10Pending() ? ' — «۱۰ سال» با رسیدنِ لنگرهای عمیقِ هر کارت دقیق می‌شود…' : '') + '.');
     cols.innerHTML =
       '<div class="mv-col up"><div class="mv-colh">↑ بیشترین رشد</div>' + (ups.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'در این بازه رشدِ چشمگیری نبود') + '</div>') + '</div>' +
       '<div class="mv-col dn"><div class="mv-colh">↓ بیشترین افت</div>' + (dns.map(mvRowHtml).join('') || '<div class="mv-empty">' + (wait ? 'در انتظارِ نرخِ کارت‌ها…' : 'همهٔ کارت‌ها در ستونِ رشدند') + '</div>') + '</div>';
@@ -4660,7 +4689,7 @@ body {
           if (h && h.adjusted === false) { deepFail[w.id] = Date.now(); return null; }   /* فاکتورهای تعدیلِ این نماد هنوز کامل نیست — بعداً که تعدیل‌شده رسید */
           return tseHistAdj(w.ins, 1400).then(function (res) {
             if (res && Array.isArray(res.rows) && res.rows.length > 5) {
-              gotHist(w, res.rows, res.adjusted);   /* تاریخچهٔ کارت کامل می‌شود — چارت و همهٔ بازه‌ها هم ۵ سال می‌بینند */
+              gotHist(w, res.rows, res.adjusted, res.lastEv);   /* تاریخچهٔ کارت کامل می‌شود — چارت و همهٔ بازه‌ها هم ۵ سال می‌بینند */
               if (res.adjusted) anchorFromRows(w, res.rows); else deepFail[w.id] = Date.now();
             }
           }, function () { deepFail[w.id] = Date.now(); });
@@ -4675,6 +4704,95 @@ body {
       }).then(function () { return pause(w.kind === 'tse' ? 400 : 120); });   /* مهربان با TSETMC — مثلِ به‌روزرسانیِ کارت‌ها */
     });
     var fin = function () { deepBusy = false; paintMovers(); };
+    chain.then(fin, fin);
+  }
+
+  /* ── دادهٔ عمیقِ «۱۰ سال» صدرشکار — نسخهٔ ۹۲ (خواستهٔ علی: «بازه ۱۰ ساله را بهش اضافه کن...
+     سایت زروان فاند دیتای کامل سهام میده») — تاریخچهٔ معمولیِ کارت‌ها (۱۴۰۰ ردیف ≈ ۵٫۵ سال)
+     به لنگرِ ۳۶۵۰ روز نمی‌رسد. میزبانِ عمیق: زروان‌فاند (zarvanfund.ir/api — مستنداتِ رسمیِ
+     خودشان؛ CORS باز؛ منبعِ خودشان TSETMC): /api/daily?symbol={نماد}&limit=2600&adj=1 —
+     کلِ سریِ روزانهٔ تعدیل‌شده (تا ~۱۸ سال). هم‌ارزی‌اش با زنجیرهٔ رسمیِ priceYesterday
+     (موتورِ نسخهٔ ۹۰) رقم‌به‌رقم راستی‌آزمایی شد و هر ۴۳ InsCode با /api/instrument یکی شد؛
+     نارنج (ETF جوانِ بی‌سابقهٔ ۱۰ ساله) با جانشینِ رسمیِ خودِ TSETMC می‌آید. فقط خودِ لنگر
+     (تاریخ + قیمتِ تعدیل‌شدهٔ روزِ پایه) ذخیره می‌شود نه ردیف‌ها — حافظهٔ دستگاه سبک می‌ماند؛
+     لنگرِ ۵ سال هم از همین سری تازه می‌شود. ابطالِ هوشمند: رویدادِ شرکتیِ تازه‌تر از واکشیِ لنگر
+     (lastEv ≥ روزِ آخرین ردیفِ میزبانِ عمیق) → لنگرِ همان نماد دوباره؛ وگرنه ۱۴ روز معتبر است.
+     کارت‌هایی که سری‌شان کوتاه‌تر از ۱۰ سال است لنگرِ x=0 می‌گیرند و صادقانه از این بازه کنار می‌روند */
+  var ZAR = 'https://zarvanfund.ir/api/';
+  var MV10_TTL = 14 * 24 * 3600 * 1000, deep10Busy = false, deep10Fail = {};
+  function zarDaily(sym, n) {
+    return getJSON(ZAR + 'daily?symbol=' + encodeURIComponent(sym) + '&limit=' + (n > 0 ? n : 2600) + '&adj=1').then(function (j) {
+      var arr = Array.isArray(j) ? j : [], out = [];
+      for (var i = arr.length - 1; i >= 0; i--) {   /* زروان نزولی می‌دهد — قدیم→جدید می‌چینیم مثلِ تاریخچهٔ خودمان */
+        var r = arr[i] || {};
+        var c = num(r.close); if (!isFinite(c) || c <= 0) continue;
+        var de = num(r.d_even);
+        var jd = de >= 20000101 ? jalaliOfGreg(Math.floor(de / 10000), Math.floor(de / 100) % 100, de % 100) : '';
+        if (!isFinite(jdTime(jd))) continue;
+        var o = num(r.open), l = num(r.low), h = num(r.high);
+        if (!isFinite(o) || o <= 0) o = c;
+        if (!isFinite(l) || l <= 0) l = c;
+        if (!isFinite(h) || h <= 0) h = c;
+        out.push([jd, o, l, h, c]);
+      }
+      if (out.length < 5) throw new Error('bad zar');
+      return out;
+    });
+  }
+  function anchor10FromRows(w, rows) {
+    var b = rows && rows.length > 5 ? baseAt(rows, 3650, nowT()) : null;
+    if (b && b.c > 0) {
+      wCache.deep10[w.id] = { ts: Date.now(), jd: b.jd, c: b.c, x: b.exact === true ? 1 : 0, mk: jdnOf(rows[rows.length - 1][0]) };   /* mk = روزِ آخرین ردیفِ میزبانِ عمیق — ساعتِ ابطالِ رویدادی */
+      wDirty = true; scheduleSave(); paintMovers();
+      var b5 = baseAt(rows, 1825, nowT());   /* لنگرِ ۵ سال هم از همین سری تازه می‌شود — حتی برای کارت‌هایی که تاریخچه‌شان تعدیل کامل ندارد */
+      if (b5 && b5.exact && b5.c > 0) { wCache.deep[w.id] = { ts: Date.now(), jd: b5.jd, c: b5.c, x: 1 }; wDirty = true; }
+    }
+  }
+  function deep10Stale(w) {
+    var d = wCache.deep10[w.id], f = deep10Fail[w.id];
+    if ((!d || Date.now() - (d.ts || 0) > MV10_TTL) && (!f || Date.now() - f > 30 * 60000)) return true;
+    if (d && w.kind === 'tse') {   /* رویدادِ شرکتی بعد از واکشیِ لنگر؟ لنگر از مقیاسِ پیش از رویداد مانده */
+      var h = wCache.hists[w.id];
+      if (h && h.lastEv && d.mk && h.lastEv >= d.mk) return true;
+    }
+    return false;
+  }
+  function mvDeep10Pending() {
+    for (var i = 0; i < WATCH.length; i++) if (deep10Stale(WATCH[i])) return true;
+    return false;
+  }
+  function mvDeep10Refresh() {
+    if (deep10Busy) return;
+    var need = [];
+    WATCH.forEach(function (w) { if (deep10Stale(w)) need.push(w); });
+    if (!need.length) return;
+    deep10Busy = true;
+    var chain = Promise.resolve();
+    need.forEach(function (w) {
+      chain = chain.then(function () {
+        if (w.kind === 'tse') {
+          return zarDaily(w.name, 2600).then(function (rows) {
+            anchor10FromRows(w, rows);
+            /* سریِ زروان برای بعضی نمادهای قدیمی کوتاه است (جدولِ daily_historyِ آنها دیرتر شروع شده —
+               میدکو از ۱۴۰۰/۰۴، بوعلی از ۱۳۹۹/۰۹، غزر/آریا از ۱۳۹۹، دکپسول از ۱۳۹۸)؛ اگر لنگرِ
+               ۱۰ سالِ واقعی ساخته نشد، آرشیوِ کاملِ خودِ TSETMC با همان زنجیره امتحان می‌شود */
+            if (!(wCache.deep10[w.id] && wCache.deep10[w.id].x === 1)) {
+              return tseHistAdj(w.ins, 2600).then(function (res) {
+                if (res && Array.isArray(res.rows) && res.rows.length > 5) anchor10FromRows(w, res.rows);
+              }, function () {});
+            }
+          }, function () {
+            /* جانشینِ رسمی: خودِ TSETMC با ۲۶۰۰ ردیف + همان زنجیره — مثلِ نارنج که در زروان نیست */
+            return tseHistAdj(w.ins, 2600).then(function (res) {
+              if (res && Array.isArray(res.rows) && res.rows.length > 5) anchor10FromRows(w, res.rows); else deep10Fail[w.id] = Date.now();
+            }, function () { deep10Fail[w.id] = Date.now(); });
+          });
+        }
+        if (w.kind === 'bp') return bpBars(w.mk, 3700).then(function (rows) { anchor10FromRows(w, rows); }, function () { deep10Fail[w.id] = Date.now(); });   /* بیت‌پین جوان‌تر از ۱۰ سال است — لنگرِ x=0 صادقانه کنار می‌رود */
+        return tgjuHist(w.key, 3650).then(function (rows) { anchor10FromRows(w, rows); }, function () { deep10Fail[w.id] = Date.now(); });   /* tgju تا ۲۰۱۳ عمق دارد — دلار/طلا/مس رتبه می‌گیرند */
+      }).then(function () { return pause(w.kind === 'tse' ? 350 : 120); });
+    });
+    var fin = function () { deep10Busy = false; paintMovers(); };
     chain.then(fin, fin);
   }
 
@@ -4783,7 +4901,7 @@ body {
        بی‌نیاز از نام‌بردنِ تک‌تکِ نمادها باشد. «—» یعنی سابقهٔ دادهٔ کارت کوتاه‌تر از آن بازه است
        و کارت صادقانه از آن رتبه کنار می‌رود (نه اینکه درصدِ غیرواقعی بسازد). ── */
     lines.push('');
-    lines.push('صدرشکار — بازدهیِ همهٔ کارت‌ها در همهٔ بازه‌ها (٪) — ستون‌ها: ۲۴س | هفته | ماه | ۳ماه | ۶ماه | ۱سال | ۲سال | ۳سال | ۴سال | ۵سال');
+    lines.push('صدرشکار — بازدهیِ همهٔ کارت‌ها در همهٔ بازه‌ها (٪) — ستون‌ها: ۲۴س | هفته | ماه | ۳ماه | ۶ماه | ۱سال | ۲سال | ۳سال | ۴سال | ۵سال | ۱۰سال');
     WATCH.forEach(function (w) {
       var h = wCache.hists[w.id];
       var cells = [];
@@ -4794,6 +4912,8 @@ body {
       lines.push(w.name + ' [' + (h && Array.isArray(h.rows) ? h.rows.length + 'r' + (h.adjusted === false ? ' خام!' : '') : 'بدون تاریخچه') + '] ' + cells.join('  '));
     });
     if (mvDeepPending()) lines.push('یادداشت: لنگرِ ۵ سالِ بعضی کارت‌ها هنوز نرسیده — یک بار تبِ «۵ سال» صدرشکار را باز کن و دوباره اینجا بیا؛ ستونِ ۵ سال با رسیدنش دقیق می‌شود.');
+    if (mvDeep10Pending()) lines.push('یادداشت: لنگرهای ۱۰ سالِ بعضی کارت‌ها هنوز از زروان‌فاند نرسیده — یک بار تبِ «۱۰ سال» صدرشکار را باز کن و دوباره اینجا بیا؛ ستونِ ۱۰ سال با رسیدنش دقیق می‌شود.');
+    lines.push('یادداشتِ ۱۰ سال: لنگر از سریِ روزانهٔ تعدیل‌شدهٔ زروان‌فاند (منبعشان TSETMC) می‌آید که با زنجیرهٔ رسمیِ همین برنامه رقم‌به‌رقم هم‌ارزی شده؛ ابطالش هم رویدادی است: رویدادِ شرکتیِ تازه → لنگرِ همان نماد دوباره.');
     lines.push('یادداشت: درصدِ هر بازه = (نرخِ زندهٔ امروز ÷ پایانیِ تعدیل‌شدهٔ آخرین روزِ معاملاتیِ قبل از «امروز − پنجرهٔ بازه») − ۱؛ تعدیل = زنجیرهٔ رسمیِ TSETMC (سودِ نقدی + افزایشِ سرمایه + تجزیه).');
     installDiag(box, lines.slice());
   }
@@ -5136,7 +5256,7 @@ body {
       h._deepF = 1;
       if (w.kind === 'tse') {
         tseHistAdj(w.ins, 1400).then(function (res) {
-          if (res && Array.isArray(res.rows) && res.rows.length > 5) gotHist(w, res.rows, res.adjusted);
+          if (res && Array.isArray(res.rows) && res.rows.length > 5) gotHist(w, res.rows, res.adjusted, res.lastEv);
         }, function () { if (wCache.hists[w.id]) try { delete wCache.hists[w.id]._deepF; } catch (e) {} });
       } else {
         (w.kind === 'bp' ? bpHist(w, 1840) : tgjuHist(w.key, 1460)).then(function (rs) {
