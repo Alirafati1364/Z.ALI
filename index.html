@@ -1369,8 +1369,6 @@ body {
 #bnrSec .bnr-btn:hover{color:hsl(168 72% 30%);background:hsl(168 60% 55% / .10)}
 #bnrSec .bnr-btn:disabled{opacity:.5;cursor:wait}
 [data-theme="dark"] #bnrSec .bnr-btn{border-color:hsl(168 28% 26%)}
-#bnrSec .bnr-cards{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
-#bnrSec .bnr-chip{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #bnrSec .bnr-chip b{color:var(--ink);font-weight:800}
 #bnrSec .up{color:#0e8a4d}[data-theme="dark"] #bnrSec .up{color:#4ade80}
 #bnrSec .dn{color:#d23b3b}[data-theme="dark"] #bnrSec .dn{color:#f87171}
@@ -1423,6 +1421,9 @@ body {
 #bnrSec td.lnk a{display:inline-block;font-size:9px;line-height:1.6;padding:1px 6px;margin:0 1px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
 #bnrSec td.lnk a:hover{color:hsl(168 72% 28%);border-color:hsl(168 60% 55%);background:hsl(168 60% 55% / .12)}
 [data-theme="dark"] #bnrSec td.lnk a:hover{color:hsl(168 65% 65%)}
+/* نسخهٔ ۱۰۵ — دو دکمهٔ قهرمان در دو ستونِ مساوی (دسکتاپ هم همین شکل) */
+#bnrSec .bnr-ctl .champ-duo{width:100%;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0}
+#bnrSec .bnr-ctl .champ-duo .bnr-btn{width:100%;min-width:0;justify-content:center;font-size:10px;padding:6px 4px}
 #bnrSec .bnr-anchor,#bnrSec .bnr-note{color:var(--muted);font-size:10.5px;line-height:1.9;margin:8px 2px 2px}
 #bnrSec .bnr-note b{color:var(--ink)}
 #bnrSec details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px;margin-top:8px}
@@ -1600,13 +1601,11 @@ body {
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{background:#14214D;color:#fff;border-color:transparent}
 [data-theme="dark"] .tabs button.on{background:#E9EDFF;color:#0A1022}
-#bnrSec .champ-tag,#fndSec .champ-tag{font-size:8.5px;background:hsl(150 55% 88%);color:#0b6f3d;border-radius:4px;padding:1px 4px;margin-right:3px;white-space:nowrap}
+#bnrSec .champ-tag,#fndSec .champ-tag{display:inline-block;font-size:8.5px;background:hsl(150 55% 88%);color:#0b6f3d;border-radius:4px;padding:1px 4px;margin:1px 3px 0 0;white-space:nowrap}
 [data-theme="dark"] #bnrSec .champ-tag,[data-theme="dark"] #fndSec .champ-tag{background:hsl(150 45% 18%);color:hsl(150 60% 65%)}
-#bnrSec .bnr-chip.champ-chip{border-color:hsl(150 45% 55%)}
 /* نسخهٔ ۱۰۴ — نشانِ قهرمانِ سهام (آبیِ ثبات) */
 #bnrSec .champ-tag.stk,#fndSec .champ-tag.stk{background:hsl(210 70% 88%);color:#14538f}
 [data-theme="dark"] #bnrSec .champ-tag.stk,[data-theme="dark"] #fndSec .champ-tag.stk{background:hsl(210 55% 18%);color:hsl(210 75% 68%)}
-#bnrSec .bnr-chip.stk-chip{border-color:hsl(210 60% 55%)}
 #bnrSec .bnr-btn.on.stk{color:#14538f;border-color:hsl(210 60% 50%);background:hsl(210 65% 55% / .12)}
 [data-theme="dark"] #bnrSec .bnr-btn.on.stk{color:#7cb7f5;border-color:hsl(210 45% 38%);background:hsl(210 50% 32% / .22)}
 #bnrSec .bnr-btn.on{color:#0b6f3d;border-color:hsl(150 50% 45%);background:hsl(150 55% 55% / .12)}
@@ -1697,23 +1696,21 @@ body {
 
 /* ═══ نسخهٔ ۱۰۲ — کادرهای بالای صفحه: مرتب و فشرده، روی گوشی سه‌ستونه؛
    جدولِ «۲۰ شرکتِ برتر» همیشه داخلِ کادرِ گوشی (بدون بیرون‌زدگی) ═══ */
-#bnrSec .bnr-cards,#fndSec .fnd-top,#portSec .fnd-top{min-width:0;max-width:100%}
+#fndSec .fnd-top,#portSec .fnd-top{min-width:0;max-width:100%}
 #fndSec .fnd-top,#portSec .fnd-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:4px 0 10px}
 #fndSec .fnd-card,#portSec .fnd-card{min-width:0;max-width:100%;flex-wrap:wrap}
 #fndSec .fnd-card .gp,#portSec .fnd-card .gp{max-width:100%;min-width:0}
 #fndSec .fnd-card .why,#portSec .fnd-card .why{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
-#bnrSec .bnr-chip{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 details.fnd-note{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px;margin:8px 0;color:var(--muted);font-size:11px;line-height:1.9}
 details.fnd-note summary{color:var(--ink);font-weight:800;cursor:pointer;list-style:none}
 details.fnd-note summary::-webkit-details-marker{display:none}
 details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(--line);margin-bottom:6px}
 @media (max-width:700px){
-  #bnrSec .bnr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  #bnrSec .bnr-cards .bnr-chip{text-align:center}
   #bnrSec .bnr-ctl,#fndSec .bnr-ctl,#portSec .bnr-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   #bnrSec .bnr-ctl input[type=text],#fndSec .bnr-ctl input[type=text],#portSec .bnr-ctl input[type=text]{grid-column:1/-1;min-width:0}
   #bnrSec .bnr-ctl select,#fndSec .bnr-ctl select,#portSec .bnr-ctl select{min-width:0;width:100%}
-  #bnrSec .bnr-ctl #bnrChamp{grid-column:1/-1;justify-content:center}
+  #bnrSec .bnr-ctl .champ-duo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #bnrSec .bnr-ctl .champ-duo .bnr-btn{width:100%;min-width:0;justify-content:center;font-size:10px;padding:6px 4px}
   #fndSec .bnr-ctl .ex-wrap,#portSec .bnr-ctl .bnr-btn{grid-column:span 1}
   /* نسخهٔ ۱۰۳: لیستِ ۲۰ شرکتِ برتر روی گوشی سه‌ستونه — کارتِ دومنظوره: رتبه/نماد/امتیاز در
      خطِ اول، دکمهٔ سبد در خطِ دوم؛ توضیح و پوشش روی صفحهٔ باریک جمع می‌شود */
@@ -2059,14 +2056,15 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <span class="bnr-sub">مبنای ستونِ بازدهی و مرتب‌سازی = بازهٔ انتخابی (روزِ معاملاتی)</span>
       <button class="bnr-btn" id="bnrRefresh" type="button">به‌روزرسانی ↻</button>
     </div>
-    <div class="bnr-cards" id="bnrCards"></div>
     <div class="bnr-ctl">
       <input type="text" id="bnrQ" placeholder="جستجوی نماد یا نام شرکت…">
       <select id="bnrSecSel"><option value="-1">همهٔ گروه‌ها</option></select>
       <select id="bnrPerSel" title="فیلترِ بازه — همهٔ بازه‌ها در یک ستون"></select>
       <select id="bnrSortSel"></select>
-      <button class="bnr-btn" id="bnrChamp" type="button" title="فقط نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۱۲ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده‌اند">فقط قهرمانِ طلا و دلار</button>
-      <button class="bnr-btn stk" id="bnrChampStk" type="button" title="نسخهٔ ۱۰۴ — فقط قهرمان‌های سهام: نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۲۰ ساله)، بازدهی‌شان در ربعِ برترِ همان بازه در کلِ بازار بوده؛ دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر — برای پیدا کردنِ بهترین‌ها برای بازدهیِ بلندمدت">فقط قهرمانِ سهام</button>
+      <div class="champ-duo" title="دو فیلترِ قهرمان — نسخهٔ ۱۰۵: در دو ستونِ کنارِ هم">
+        <button class="bnr-btn" id="bnrChamp" type="button" title="فقط نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۱۲ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده‌اند">فقط قهرمانِ طلا و دلار</button>
+        <button class="bnr-btn stk" id="bnrChampStk" type="button" title="نسخهٔ ۱۰۴ — فقط قهرمان‌های سهام: نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۲۰ ساله)، بازدهی‌شان در ربعِ برترِ همان بازه در کلِ بازار بوده؛ دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر — برای پیدا کردنِ بهترین‌ها برای بازدهیِ بلندمدت">فقط قهرمانِ سهام</button>
+      </div>
     </div>
     <div class="bnr-box"><div class="bnr-scroll">
       <table><thead><tr id="bnrThr"></tr></thead><tbody id="bnrTb"></tbody></table>
@@ -2076,7 +2074,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <div class="bnr-note">
       <p><b>منبع داده:</b> zarvanfund.ir (API عمومی زروان‌فاند) — سریِ روزانهٔ <b>تعدیل‌شدهٔ رسمی</b> (<b>adj=1</b>؛ همان زنجیرهٔ priceYesterday خودِ TSETMC که چارت تعدیل‌شدهٔ کارگزاری از آن می‌خواند) برای نمادهای فایلِ MarketWatch. چون سودهای نقدی هم داخل همین زنجیره اعمال می‌شوند، اعداد جدول <b>هم‌مقیاس با چارت تعدیل‌شدهٔ کارگزاری/TSETMC</b> است.</p>
       <p><b>طلا و دلار برای مقایسه:</b> دو ردیفِ ثابتِ بالای جدول همان کارت‌های «طلا» و «دلار»اند (طلای ۱۸ عیار و دلارِ بازارِ آزاد از TGJU؛ عدد به ریال مثلِ نمادها). پایهٔ هر بازه آخرین قیمتِ ثبت‌شدهٔ TGJU در همان تاریخ است و با «به‌روزرسانی» قیمتِ لحظه‌ای‌شان هم از TGJU تازه می‌شود — پس مقایسه با سهام همیشه سرِ همین لنگرها عادلانه است.</p>
-      <p><b>قهرمانِ سهام (نشانِ آبی — نسخهٔ ۱۰۴):</b> برای هدفِ «بهترین سهام برای بازدهیِ بلندمدت» معیارِ <b>ثبات</b> به‌کار رفته است: نمادی که در <b>همهٔ بازه‌های سالانه‌ای که سابقه دارد</b> (۱ تا ۲۰ ساله) بازدهی‌اش در <b>ربعِ برترِ همان بازه در کلِ بازار</b> بوده — دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر. این نشان مستقل از طلا و دلار است و فقط رقابتِ نماد با خودِ بازار را می‌سنجد؛ نمادهایی که فقط یک سالِ خوب داشته‌اند واجدِ آن نمی‌شوند. با دکمهٔ «فقط قهرمانِ سهام» همین نمادها فیلتر می‌شوند و شمارش‌شان در کادرهای آماری است.</p>
+      <p><b>قهرمانِ سهام (نشانِ آبی — نسخهٔ ۱۰۴):</b> برای هدفِ «بهترین سهام برای بازدهیِ بلندمدت» معیارِ <b>ثبات</b> به‌کار رفته است: نمادی که در <b>همهٔ بازه‌های سالانه‌ای که سابقه دارد</b> (۱ تا ۲۰ ساله) بازدهی‌اش در <b>ربعِ برترِ همان بازه در کلِ بازار</b> بوده — دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر. این نشان مستقل از طلا و دلار است و فقط رقابتِ نماد با خودِ بازار را می‌سنجد؛ نمادهایی که فقط یک سالِ خوب داشته‌اند واجدِ آن نمی‌شوند. با دکمهٔ «فقط قهرمانِ سهام» همین نمادها فیلتر می‌شوند؛ نشانِ آبی در ستونِ نماد، زیرِ نامِ کامل می‌نشیند.</p>
       <p><b>قهرمانِ طلا و دلار (نشانِ سبز):</b> نمادی که در <b>همهٔ بازه‌های سالانه‌ای که سابقه دارد</b> — از ۱ ساله تا ۱۲ ساله، دست‌کم ۴ بازه — از هم طلا و هم دلار جلوتر بوده است (از ۱۳ ساله به بعد مبنای طلا/دلار در دسترس نیست و کنار گذاشته می‌شود). با دکمهٔ «فقط قهرمانِ طلا و دلار» همین نمادها فیلتر می‌شوند و شمارش‌شان در کادرهای آماری هم هست.</p>
       <p><b>بازه‌ها (بر مبنای روزِ معاملاتی):</b> روزانه = تغییر نسبت به «دیروز» همان روز؛ هفته = ۵، ماه = ۲۱، ۳ ماهه = ۶۳، ۶ ماهه = ۱۲۶، ۱ ساله = ۲۵۲، ۲ ساله = ۵۰۴، ۳ ساله = ۷۵۶، ۴ ساله = ۱٬۰۰۸، ۵ ساله = ۱٬۲۶۰، ۱۰ ساله = ۲٬۵۲۰، <b>۱۱ ساله = ۲٬۷۷۲، ۱۲ ساله = ۳٬۰۲۴، ۱۳ ساله = ۳٬۲۷۶، ۱۴ ساله = ۳٬۵۲۸</b>، ۱۵ ساله = ۳٬۷۸۰ و <b>۱۶ تا ۲۰ ساله = ۴٬۰۳۲ تا ۵٬۰۴۰ روزِ معاملاتی قبل</b>. لنگر هر بازه زیرِ جدول نوشته می‌شود. همهٔ این بازه‌ها در <b>«یک» ستونِ جدول</b> جمع شده‌اند — با فیلترِ «بازه»، بازهٔ مبنا را انتخاب کن؛ سرِ همان ستون نامِ بازه و لنگرش را نشان می‌دهد و مرتب‌سازی هم روی همان بازه انجام می‌شود.</p>
       <p><b>بازه‌های بدونِ سابقه = «—»:</b> نمادی که از تاریخِ لنگرِ یک بازه جوان‌تر است در آن بازه <b>هیچ عددی</b> نشان نمی‌دهد؛ با نوکِ نشانگر روی «—»، تاریخِ آغازِ دادهٔ همان نماد دیده می‌شود و در مرتب‌سازی هم این ردیف‌ها به تهِ فهرست می‌روند.</p>
@@ -7264,9 +7262,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     }
     h += r[0];
     if (r[10]) h += '<span class="tag" title="نماد تحت نظارت/شواهد">نظارت</span>';
+    /* نسخهٔ ۱۰۵: نشان‌ها بعد از نامِ کامل می‌آیند تا روی نام ننشینند */
+    h += '<span class="nm">' + r[2] + '</span>';
     if (champMap[r[16]]) h += '<span class="champ-tag" title="این نماد در همهٔ بازه‌های سالانه‌ای که سابقه دارد (از ۱ ساله تا ۱۲ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده است">قهرمان</span>';
     if (champStkMap[r[16]]) h += '<span class="champ-tag stk" title="قهرمانِ سهام — در همهٔ بازه‌های سالانه‌ای که سابقه دارد (۱ تا ۲۰ ساله)، بازدهی‌اش در ربعِ برترِ همان بازه در کلِ بازار بوده؛ دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر">قهرمانِ سهام</span>';
-    h += '<span class="nm">' + r[2] + '</span></td>';
+    h += '</td>';
     h += '<td>' + num(price, 0) + '</td>';
     /* نسخهٔ ۹۹: همهٔ بازه‌ها — از تغییر روز تا ۲۰ ساله — در «یک» ستون؛ فقط بازهٔ انتخابی (فیلترِ «بازه») نمایش داده می‌شود */
     if (view.per < 0) {
@@ -7304,32 +7304,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     }
     E('bnrTb').innerHTML = html + stockHtml;
     indexRows();
-    updateChips(rows);
   }
-  function updateChips(rows) {                      /* نسخهٔ ۹۸: کادرهای آماری جدا از جدول — با هر قلب تازه می‌شود، بدونِ ساختِ مجددِ جدول */
-    var pos = 0, neg = 0, best = null, worst = null;
-    for (var i2 = 0; i2 < rows.length; i2++) {
-      var r = rows[i2], d = r._daily != null ? r._daily : r[5];
-      if (d != null && isFinite(d)) {
-        if (d > 0.005) pos++; else if (d < -0.005) neg++;
-        if (!best || d > best[1]) best = [r[0], d];
-        if (!worst || d < worst[1]) worst = [r[0], d];
-      }
-    }
-    var nfav = 0, npe = 0;
-    for (var i3 = 0; i3 < rows.length; i3++) if (isFav(rows[i3])) nfav++;
-    for (var i4 = 0; i4 < DATA.rows.length; i4++) if (DATA.rows[i4][15] === 0 && DATA.rows[i4]._neype) npe++;
-    E('bnrCards').innerHTML =
-      '<span class="bnr-chip">نمادهای نمایش‌داده‌شده <b>' + FA.format(rows.length) + '</b></span>' +
-      '<span class="bnr-chip">♥ مورد علاقه <b>' + FA.format(nfav) + '</b></span>' +
-      (npe ? '<span class="bnr-chip dn" title="نمادهایی که در قیمتِ زنده P/E منفی دارند و طبق خواستهٔ شما پنهان شده‌اند">P/E منفیِ پنهان‌شده <b>' + FA.format(npe) + '</b></span>' : '') +
-      '<span class="bnr-chip up">▲ مثبتِ روز <b>' + FA.format(pos) + '</b></span>' +
-      '<span class="bnr-chip dn">▼ منفیِ روز <b>' + FA.format(neg) + '</b></span>' +
-      '<span class="bnr-chip">برترینِ روز <b>' + (best ? best[0] + ' ' + pct(best[1]) : '—') + '</b></span>' +
-      '<span class="bnr-chip">ضعیف‌ترینِ روز <b>' + (worst ? worst[0] + ' ' + pct(worst[1]) : '—') + '</b></span>' +
-      (Object.keys(champMap).length ? '<span class="bnr-chip champ-chip" title="نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند از هم طلا و هم دلار جلوتر بوده‌اند">قهرمانِ طلا و دلار <b>' + FA.format(Object.keys(champMap).length) + '</b></span>' : '') +
-      (Object.keys(champStkMap).length ? '<span class="bnr-chip stk-chip" title="قهرمانِ سهام: ربعِ برترِ بازار در همهٔ بازه‌های سالانه‌ای که سابقه دارند — نشانِ ثباتِ بلندمدت">قهرمانِ سهام <b>' + FA.format(Object.keys(champStkMap).length) + '</b></span>' : '');
-  }
+  /* نسخهٔ ۱۰۵: کادرهای آماریِ بالای جدول به خواستِ علی حذف شد */
 
   function anchorFor(r, pi) {
     if (calExt && calExt.length > PRW[pi]) {
@@ -7546,7 +7522,6 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       if (mine[ins]) { delete mine[ins]; b.textContent = '♡'; b.className = 'hf'; }
       else { mine[ins] = 1; b.textContent = '♥'; b.className = 'hf on'; }
       try { localStorage.setItem('bnrFav2', JSON.stringify(Object.keys(mine))); } catch (e) {}
-      updateChips(rowsFor());
       if (view.sortCol === 'fav') {                  /* «مورد علاقه‌ها اول»: فقط جابه‌جاییِ سبکِ ردیف‌های موجود */
         var rows = rowsFor(), tb = E('bnrTb');
         for (var i = 0; i < rows.length; i++) { var el = rowEl[rows[i][16]]; if (el) tb.appendChild(el); }
@@ -7555,6 +7530,23 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     E('bnrRefresh').onclick = function () { refreshLive(true); };
     buildHead(); render();
     refreshLive(false);
+    /* ── نسخهٔ ۱۰۵: وقتی بازارِ بورسِ تهران باز است، قیمت‌ها هر یک دقیقه خودکار بروز می‌شوند.
+       ساعتِ بازار به وقتِ تهران: شنبه تا چهارشنبه ۸:۴۵ تا ۱۲:۳۰، پنجشنبه ۸:۴۵ تا ۱۲:۰۰، جمعه تعطیل.
+       اگر تب پنهان باشد کاری نمی‌کند و با برگشتنِ تب، در تیکِ بعدی بروز می‌کند. دکمهٔ «بروزرسانی»
+       همچنان دستی در هر ساعتی کار می‌کند. ── */
+    function marketOpenNow() {
+      var d = new Date();
+      try { d = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Tehran' })); } catch (e) { /* وقتِ دستگاه */ }
+      var wd = d.getDay();                                  /* ۵=جمعه، ۴=پنجشنبه، ۶=شنبه */
+      if (wd === 5) return false;
+      var m = d.getHours() * 60 + d.getMinutes();
+      var end = (wd === 4) ? 12 * 60 + 2 : 12 * 60 + 32;
+      return m >= 8 * 60 + 45 && m <= end;
+    }
+    setInterval(function () {
+      if (document.hidden || !marketOpenNow()) return;
+      refreshLive(false);
+    }, 60000);
   }
 
 
@@ -7861,9 +7853,10 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var wn = warnList(o);
     var h = '<tr data-ins="' + r[16] + '"><td class="rk">' + (withRank ? faN(i) : '—') + '</td>' +
       '<td class="sym"><button class="peer-link" data-ins="' + r[16] + '" type="button" title="مقایسهٔ این نماد با هم‌گروهی‌هاش">' + r[0] + '</button>' +
+      '<span class="nm">' + r[2] + '</span>' +
       (champMap[r[16]] ? '<span class="champ-tag" title="برندهٔ طلا و دلار در همهٔ بازه‌های سالانهٔ موجود">قهرمان</span>' : '') +
       (champStkMap[r[16]] ? '<span class="champ-tag stk" title="قهرمانِ سهام — ربعِ برترِ بازار در همهٔ بازه‌های سالانهٔ موجود">قهرمانِ سهام</span>' : '') +
-      '<span class="nm">' + r[2] + '</span></td>' +
+      '</td>' +
       '<td class="sc">' + scoreCell(o) + '</td>' +
       '<td title="بازدهی و سابقهٔ رشد — صدکِ وزنیِ بازدهی در بازه‌های سالانهٔ ۱ تا ۲۰ ساله">' + (o.cons != null ? num(o.cons, 0) : '—') + '</td>' +
       czCells(o) +
