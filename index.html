@@ -1603,6 +1603,12 @@ body {
 #bnrSec .champ-tag,#fndSec .champ-tag{font-size:8.5px;background:hsl(150 55% 88%);color:#0b6f3d;border-radius:4px;padding:1px 4px;margin-right:3px;white-space:nowrap}
 [data-theme="dark"] #bnrSec .champ-tag,[data-theme="dark"] #fndSec .champ-tag{background:hsl(150 45% 18%);color:hsl(150 60% 65%)}
 #bnrSec .bnr-chip.champ-chip{border-color:hsl(150 45% 55%)}
+/* نسخهٔ ۱۰۴ — نشانِ قهرمانِ سهام (آبیِ ثبات) */
+#bnrSec .champ-tag.stk,#fndSec .champ-tag.stk{background:hsl(210 70% 88%);color:#14538f}
+[data-theme="dark"] #bnrSec .champ-tag.stk,[data-theme="dark"] #fndSec .champ-tag.stk{background:hsl(210 55% 18%);color:hsl(210 75% 68%)}
+#bnrSec .bnr-chip.stk-chip{border-color:hsl(210 60% 55%)}
+#bnrSec .bnr-btn.on.stk{color:#14538f;border-color:hsl(210 60% 50%);background:hsl(210 65% 55% / .12)}
+[data-theme="dark"] #bnrSec .bnr-btn.on.stk{color:#7cb7f5;border-color:hsl(210 45% 38%);background:hsl(210 50% 32% / .22)}
 #bnrSec .bnr-btn.on{color:#0b6f3d;border-color:hsl(150 50% 45%);background:hsl(150 55% 55% / .12)}
 [data-theme="dark"] #bnrSec .bnr-btn.on{color:#6ee7a8;border-color:hsl(150 40% 35%);background:hsl(150 45% 30% / .2)}
 #fndSec .fnd-note,#portSec .fnd-note{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px;margin:8px 0;color:var(--muted);font-size:11px;line-height:1.9}
@@ -1612,6 +1618,11 @@ body {
 .fnd-card{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--surface-solid);padding:6px 10px;font-size:11px;box-shadow:var(--shadow-soft)}
 .fnd-card.hot{border-color:hsl(45 70% 55%)}
 .fnd-card .rk{font-weight:800;color:var(--muted);min-width:20px;text-align:center}
+/* نسخهٔ ۱۰۴ — خطِ لینک‌های کارت (دسکتاپ): بورس · کدال · زروان · مفید */
+.fnd-card .cl{flex:1 1 100%;display:flex;gap:5px;flex-wrap:wrap}
+.fnd-card .cl a{font-size:9px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
+.fnd-card .cl a:hover{color:hsl(168 72% 28%);border-color:hsl(168 60% 55%);background:hsl(168 60% 55% / .12)}
+[data-theme="dark"] .fnd-card .cl a:hover{color:hsl(168 65% 65%)}
 .fnd-card .sy{font-size:12.5px}
 .fnd-card .gp{font-size:9px;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fnd-card .sc{font-weight:800;font-size:13px;color:var(--focus)}
@@ -1715,6 +1726,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   #fndSec .fnd-card .sy,#portSec .fnd-card .sy{font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0;flex:1 1 auto;white-space:nowrap}
   #fndSec .fnd-card .sc,#portSec .fnd-card .sc{font-size:11px;flex:none}
   #fndSec .fnd-card .pf-add,#portSec .fnd-card .pf-add{flex:1 1 100%;margin-right:0;text-align:center;padding:2px 4px;font-size:9px}
+  #fndSec .fnd-card .cl,#portSec .fnd-card .cl{flex:1 1 100%;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start}
+  #fndSec .fnd-card .cl a,#portSec .fnd-card .cl a{font-size:8.5px;padding:1px 5px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
 }
 </style>
 </head>
@@ -2053,6 +2066,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <select id="bnrPerSel" title="فیلترِ بازه — همهٔ بازه‌ها در یک ستون"></select>
       <select id="bnrSortSel"></select>
       <button class="bnr-btn" id="bnrChamp" type="button" title="فقط نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۱۲ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده‌اند">فقط قهرمانِ طلا و دلار</button>
+      <button class="bnr-btn stk" id="bnrChampStk" type="button" title="نسخهٔ ۱۰۴ — فقط قهرمان‌های سهام: نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۲۰ ساله)، بازدهی‌شان در ربعِ برترِ همان بازه در کلِ بازار بوده؛ دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر — برای پیدا کردنِ بهترین‌ها برای بازدهیِ بلندمدت">فقط قهرمانِ سهام</button>
     </div>
     <div class="bnr-box"><div class="bnr-scroll">
       <table><thead><tr id="bnrThr"></tr></thead><tbody id="bnrTb"></tbody></table>
@@ -2062,6 +2076,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <div class="bnr-note">
       <p><b>منبع داده:</b> zarvanfund.ir (API عمومی زروان‌فاند) — سریِ روزانهٔ <b>تعدیل‌شدهٔ رسمی</b> (<b>adj=1</b>؛ همان زنجیرهٔ priceYesterday خودِ TSETMC که چارت تعدیل‌شدهٔ کارگزاری از آن می‌خواند) برای نمادهای فایلِ MarketWatch. چون سودهای نقدی هم داخل همین زنجیره اعمال می‌شوند، اعداد جدول <b>هم‌مقیاس با چارت تعدیل‌شدهٔ کارگزاری/TSETMC</b> است.</p>
       <p><b>طلا و دلار برای مقایسه:</b> دو ردیفِ ثابتِ بالای جدول همان کارت‌های «طلا» و «دلار»اند (طلای ۱۸ عیار و دلارِ بازارِ آزاد از TGJU؛ عدد به ریال مثلِ نمادها). پایهٔ هر بازه آخرین قیمتِ ثبت‌شدهٔ TGJU در همان تاریخ است و با «به‌روزرسانی» قیمتِ لحظه‌ای‌شان هم از TGJU تازه می‌شود — پس مقایسه با سهام همیشه سرِ همین لنگرها عادلانه است.</p>
+      <p><b>قهرمانِ سهام (نشانِ آبی — نسخهٔ ۱۰۴):</b> برای هدفِ «بهترین سهام برای بازدهیِ بلندمدت» معیارِ <b>ثبات</b> به‌کار رفته است: نمادی که در <b>همهٔ بازه‌های سالانه‌ای که سابقه دارد</b> (۱ تا ۲۰ ساله) بازدهی‌اش در <b>ربعِ برترِ همان بازه در کلِ بازار</b> بوده — دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر. این نشان مستقل از طلا و دلار است و فقط رقابتِ نماد با خودِ بازار را می‌سنجد؛ نمادهایی که فقط یک سالِ خوب داشته‌اند واجدِ آن نمی‌شوند. با دکمهٔ «فقط قهرمانِ سهام» همین نمادها فیلتر می‌شوند و شمارش‌شان در کادرهای آماری است.</p>
       <p><b>قهرمانِ طلا و دلار (نشانِ سبز):</b> نمادی که در <b>همهٔ بازه‌های سالانه‌ای که سابقه دارد</b> — از ۱ ساله تا ۱۲ ساله، دست‌کم ۴ بازه — از هم طلا و هم دلار جلوتر بوده است (از ۱۳ ساله به بعد مبنای طلا/دلار در دسترس نیست و کنار گذاشته می‌شود). با دکمهٔ «فقط قهرمانِ طلا و دلار» همین نمادها فیلتر می‌شوند و شمارش‌شان در کادرهای آماری هم هست.</p>
       <p><b>بازه‌ها (بر مبنای روزِ معاملاتی):</b> روزانه = تغییر نسبت به «دیروز» همان روز؛ هفته = ۵، ماه = ۲۱، ۳ ماهه = ۶۳، ۶ ماهه = ۱۲۶، ۱ ساله = ۲۵۲، ۲ ساله = ۵۰۴، ۳ ساله = ۷۵۶، ۴ ساله = ۱٬۰۰۸، ۵ ساله = ۱٬۲۶۰، ۱۰ ساله = ۲٬۵۲۰، <b>۱۱ ساله = ۲٬۷۷۲، ۱۲ ساله = ۳٬۰۲۴، ۱۳ ساله = ۳٬۲۷۶، ۱۴ ساله = ۳٬۵۲۸</b>، ۱۵ ساله = ۳٬۷۸۰ و <b>۱۶ تا ۲۰ ساله = ۴٬۰۳۲ تا ۵٬۰۴۰ روزِ معاملاتی قبل</b>. لنگر هر بازه زیرِ جدول نوشته می‌شود. همهٔ این بازه‌ها در <b>«یک» ستونِ جدول</b> جمع شده‌اند — با فیلترِ «بازه»، بازهٔ مبنا را انتخاب کن؛ سرِ همان ستون نامِ بازه و لنگرش را نشان می‌دهد و مرتب‌سازی هم روی همان بازه انجام می‌شود.</p>
       <p><b>بازه‌های بدونِ سابقه = «—»:</b> نمادی که از تاریخِ لنگرِ یک بازه جوان‌تر است در آن بازه <b>هیچ عددی</b> نشان نمی‌دهد؛ با نوکِ نشانگر روی «—»، تاریخِ آغازِ دادهٔ همان نماد دیده می‌شود و در مرتب‌سازی هم این ردیف‌ها به تهِ فهرست می‌روند.</p>
@@ -7091,9 +7106,9 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   var PRW = [5, 21, 63, 126, 252, 504, 756, 1008, 1260, 1512, 1764, 2016, 2268, 2520, 2772, 3024, 3276, 3528, 3780, 4032, 4284, 4536, 4788, 5040];
   var DATA = null, calExt = null, live = {}, xlive = {}, liveFix = {}, inited = false;
   var mine = {};                                   /* نسخهٔ ۹۷: فقط قلب‌های خودِ علی */
-  var view = { q: '', sec: -1, per: -1, sortCol: 5, sortDir: -1 };   /* per: -1 = تغییر روز؛ ۰ تا ۱۹ = اندیسِ PER (نسخهٔ ۹۹) */
+  var view = { q: '', sec: -1, per: -1, sortCol: 5, sortDir: -1, champStk: false };   /* per: -1 = تغییر روز؛ ۰ تا ۲۳ = اندیسِ PER (نسخهٔ ۹۹ و ۱۰۳) */
   view.champ = false;                                /* نسخهٔ ۲ فایلِ مستقل: فقط قهرمان‌های طلا و دلار */
-  var champMap = {}, FNDSNAP = null, scoresCache = null, ROWBYINS = null, port = [];
+  var champMap = {}, champStkMap = {}, FNDSNAP = null, scoresCache = null, ROWBYINS = null, port = [];   /* نسخهٔ ۱۰۴: champStkMap = قهرمانِ سهام */
   /* نسخهٔ ۱۰۱ — دادهٔ بنیادیِ کدال: سریِ صورت‌های مالی + وضعیتِ واسطهٔ محلی */
   var CZ = null, CZLS = { v: 1, n: 0, jd: null, t: null, src: 'none', s: {} }, CZBUSY = false, CZSTOP = false, CZPROXY = null;
   var CZP = 'http://127.0.0.1:8787';
@@ -7191,6 +7206,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       if (r[15] !== 0) continue;                      /* ردیف‌های طلا/دلار جدا و همیشه بالا */
       if (r._neype) continue;                         /* نسخهٔ ۹۷: P/E منفیِ زنده = پنهان */
       if (view.champ && !champMap[r[16]]) continue;   /* نسخهٔ ۲ فایلِ مستقل: فقط قهرمان‌های طلا و دلار */
+      if (view.champStk && !champStkMap[r[16]]) continue;   /* نسخهٔ ۱۰۴: فقط قهرمان‌های سهام */
       if (view.sec >= 0 && r[1] !== view.sec) continue;
       if (q && nz(r[0]).indexOf(q) < 0 && nz(r[2]).indexOf(q) < 0) continue;
       out.push(r);
@@ -7249,6 +7265,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     h += r[0];
     if (r[10]) h += '<span class="tag" title="نماد تحت نظارت/شواهد">نظارت</span>';
     if (champMap[r[16]]) h += '<span class="champ-tag" title="این نماد در همهٔ بازه‌های سالانه‌ای که سابقه دارد (از ۱ ساله تا ۱۲ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده است">قهرمان</span>';
+    if (champStkMap[r[16]]) h += '<span class="champ-tag stk" title="قهرمانِ سهام — در همهٔ بازه‌های سالانه‌ای که سابقه دارد (۱ تا ۲۰ ساله)، بازدهی‌اش در ربعِ برترِ همان بازه در کلِ بازار بوده؛ دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر">قهرمانِ سهام</span>';
     h += '<span class="nm">' + r[2] + '</span></td>';
     h += '<td>' + num(price, 0) + '</td>';
     /* نسخهٔ ۹۹: همهٔ بازه‌ها — از تغییر روز تا ۲۰ ساله — در «یک» ستون؛ فقط بازهٔ انتخابی (فیلترِ «بازه») نمایش داده می‌شود */
@@ -7310,7 +7327,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       '<span class="bnr-chip dn">▼ منفیِ روز <b>' + FA.format(neg) + '</b></span>' +
       '<span class="bnr-chip">برترینِ روز <b>' + (best ? best[0] + ' ' + pct(best[1]) : '—') + '</b></span>' +
       '<span class="bnr-chip">ضعیف‌ترینِ روز <b>' + (worst ? worst[0] + ' ' + pct(worst[1]) : '—') + '</b></span>' +
-      (Object.keys(champMap).length ? '<span class="bnr-chip champ-chip" title="نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند از هم طلا و هم دلار جلوتر بوده‌اند">قهرمانِ طلا و دلار <b>' + FA.format(Object.keys(champMap).length) + '</b></span>' : '');
+      (Object.keys(champMap).length ? '<span class="bnr-chip champ-chip" title="نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند از هم طلا و هم دلار جلوتر بوده‌اند">قهرمانِ طلا و دلار <b>' + FA.format(Object.keys(champMap).length) + '</b></span>' : '') +
+      (Object.keys(champStkMap).length ? '<span class="bnr-chip stk-chip" title="قهرمانِ سهام: ربعِ برترِ بازار در همهٔ بازه‌های سالانه‌ای که سابقه دارند — نشانِ ثباتِ بلندمدت">قهرمانِ سهام <b>' + FA.format(Object.keys(champStkMap).length) + '</b></span>' : '');
   }
 
   function anchorFor(r, pi) {
@@ -7364,7 +7382,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       }
       r._rets = rets;
     });
-    computeChamps();
+    computeChamps(); computeStkChamps();   /* نسخهٔ ۱۰۴ */
   }
 
   async function refreshLive(manual) {
@@ -7577,6 +7595,45 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     if (b) b.textContent = 'فقط قهرمانِ طلا و دلار (' + FA.format(Object.keys(champMap).length) + ')';
   }
 
+  /* ── نسخهٔ ۱۰۴ — قهرمانِ سهام: هدفِ علی پیدا کردنِ بهترین سهام برای بازدهیِ بلندمدت است،
+     پس معیارِ این نشان «ثباتِ ماندن در ربعِ برترِ بازار» است: نمادی که در همهٔ بازه‌های
+     سالانه‌ای که سابقه دارد (۱ تا ۲۰ ساله) بازدهی‌اش بالاتر از آستانهٔ ۲۵٪ برترِ همان بازه در
+     کلِ بازار بوده — دست‌کم ۴ بازه و دست‌کم یک بازهٔ ۵ ساله یا بلندتر. یعنی نه یک سالِ خوب،
+     بلکه درجاتِ بالا در تمامِ عمرِ نماد؛ مستقل از طلا و دلار و مستقل از هر شاخصِ دیگر. ── */
+  function computeStkChamps() {
+    champStkMap = {};
+    var stock = [], retsBy = {};
+    DATA.rows.forEach(function (r) {
+      if (r[15] !== 0) return;
+      stock.push(r);
+      retsBy[r[16]] = effRets(r);
+    });
+    var q75 = [];
+    for (var i = 4; i <= 23; i++) {
+      var vals = [];
+      for (var j = 0; j < stock.length; j++) {
+        var v = retsBy[stock[j][16]][i];
+        if (v != null) vals.push(v);
+      }
+      if (vals.length < 8) { q75[i] = null; continue; }
+      vals.sort(function (a, b) { return a - b; });
+      q75[i] = vals[Math.ceil(0.75 * (vals.length - 1))];
+    }
+    stock.forEach(function (r) {
+      var rets = retsBy[r[16]], used = 0, ok = true, hasLong = false;
+      for (var i = 4; i <= 23; i++) {
+        var v = rets[i];
+        if (v == null) continue;
+        if (i >= 8) hasLong = true;
+        used++;
+        if (q75[i] == null || v < q75[i]) { ok = false; break; }
+      }
+      if (ok && used >= 4 && hasLong) champStkMap[r[16]] = 1;
+    });
+    var b2 = E('bnrChampStk');
+    if (b2) b2.textContent = 'فقط قهرمانِ سهام (' + FA.format(Object.keys(champStkMap).length) + ')';
+  }
+
   /* ── شاخص‌های بنیادی: اول قیمتِ زنده، بعد عکسِ داخلِ فایل، بعد مقدارِ قدیمیِ جدول ── */
   function fndVal(r, k, stat) {
     if (r['_' + k] != null) return r['_' + k];
@@ -7759,7 +7816,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       ['نقدشوندگی', 'وزنِ ۵ امتیاز'],
       ['غربالِ اولیه', 'از ۱۰۰ — چهار جزءِ گذشته'],
       ['P/E', 'عکسِ ' + (FNDSNAP ? FNDSNAP.jd : '—')], ['EPS', 'ریال'],
-      ['حاشیهٔ سود', 'سودِ هر سهم ÷ فروشِ هر سهم'], ['هشدارها', null], ['عملیات', null]];
+      ['حاشیهٔ سود', 'سودِ هر سهم ÷ فروشِ هر سهم'], ['هشدارها', null],
+      ['لینک‌ها', 'بورس · کدال · زروان‌فاند · مفید — نسخهٔ ۱۰۴'], ['عملیات', null]];
     hs.forEach(function (cd) {
       var th = document.createElement('th');
       th.innerHTML = cd[0] + (cd[1] ? '<span class="sm">' + cd[1] + '</span>' : '');
@@ -7804,6 +7862,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var h = '<tr data-ins="' + r[16] + '"><td class="rk">' + (withRank ? faN(i) : '—') + '</td>' +
       '<td class="sym"><button class="peer-link" data-ins="' + r[16] + '" type="button" title="مقایسهٔ این نماد با هم‌گروهی‌هاش">' + r[0] + '</button>' +
       (champMap[r[16]] ? '<span class="champ-tag" title="برندهٔ طلا و دلار در همهٔ بازه‌های سالانهٔ موجود">قهرمان</span>' : '') +
+      (champStkMap[r[16]] ? '<span class="champ-tag stk" title="قهرمانِ سهام — ربعِ برترِ بازار در همهٔ بازه‌های سالانهٔ موجود">قهرمانِ سهام</span>' : '') +
       '<span class="nm">' + r[2] + '</span></td>' +
       '<td class="sc">' + scoreCell(o) + '</td>' +
       '<td title="بازدهی و سابقهٔ رشد — صدکِ وزنیِ بازدهی در بازه‌های سالانهٔ ۱ تا ۲۰ ساله">' + (o.cons != null ? num(o.cons, 0) : '—') + '</td>' +
@@ -7815,6 +7874,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       '<td class="fnd">' + (o.eps != null ? num(o.eps, 0) : '—') + '</td>' +
       '<td class="' + (o.marg != null ? (o.marg >= 5 ? 'up' : 'dn') : 'zz') + '" title="سودِ هر سهم ÷ فروشِ هر سهم — حاشیهٔ سودِ سالانه؛ بدونِ فروش (مثل بانک‌ها) «—»">' + (o.marg != null ? num(o.marg, 1) + '٪' : '—') + '</td>' +
       '<td class="wrn">' + (wn.length ? wn.map(function (w) { return '<span class="wrn-chip ' + w[0] + '" title="' + w[2] + '">' + w[1] + '</span>'; }).join('') : '<span class="zz">—</span>') + '</td>' +
+      '<td class="lnk">' + (r[15] === 0 ? linksHtml(r) : '') + '</td>' +
       '<td><button class="peer-link bt" data-ins="' + r[16] + '" type="button">هم‌گروهی‌ها</button> ' +
       '<button class="cz-one" data-ins="' + r[16] + '" type="button" title="بروزرسانیِ همین نماد از صورت‌های مالیِ کدال — نیازمندِ واسطهٔ محلی (codal-proxy.py)">کدال ↻</button> ' +
       '<button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button" title="افزودن به سبدِ بخشِ ۳">' + (inPort ? '✓' : '+') + '</button></td></tr>';
@@ -7845,7 +7905,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       '<th>نماد</th><th>بنیادی<span class="sm">از ۱۰۰ · پوشش</span></th><th>P/E</th><th>EPS<span class="sm">ریال</span></th>' +
       '<th>فروشِ هر سهم<span class="sm">ریال — سالانه</span></th><th>حاشیهٔ سود</th>' +
       '<th>بازدهیِ ۵س</th><th>بازدهیِ ۱۰س</th><th>موقعیت از ۵۲ه<span class="sm">۰٪ کف · ۱۰۰٪ سقف</span></th>' +
-      '<th>هشدارها</th><th>سبد</th></tr></thead><tbody>';
+      '<th>هشدارها</th><th>لینک‌ها</th><th>سبد</th></tr></thead><tbody>';   /* نسخهٔ ۱۰۴ */
     members.forEach(function (o) {
       var r = o.r, rets = effRets(r);
       var inPort = port.some(function (p) { return p.ins === r[16]; });
@@ -7862,6 +7922,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<td>' + (r10 == null ? '<span class="zz" title="سابقهٔ کافی نیست">—</span>' : '<span class="' + heat(r10) + '">' + pct(r10) + '</span>') + '</td>' +
         '<td>' + (o.pos52 != null ? num(o.pos52, 0) + '٪' : '—') + '</td>' +
         '<td class="wrn">' + (wn.length ? wn.map(function (w) { return '<span class="wrn-chip ' + w[0] + '" title="' + w[2] + '">' + w[1] + '</span>'; }).join('') : '<span class="zz">—</span>') + '</td>' +
+        '<td class="lnk">' + linksHtml(r) + '</td>' +
         '<td><button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inPort ? '✓' : '+') + '</button></td></tr>';
     });
     h += '</tbody></table></div></div>';
@@ -7889,7 +7950,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<b class="sy">' + r[0] + '</b><span class="gp">' + DATA.sectors[r[1]] + '</span>' +
         '<span class="sc" title="امتیازِ بنیادیِ نرمال‌شده: مجموعِ نقاطِ اجزایِ داده‌دار ÷ وزنِ همان اجزا — اجزایِ بی‌داده هیچ امتیازی نمی‌گیرند">' + num(o.fnd.norm, 0) + '<i class="cov">پوشش ' + num(o.fnd.w, 0) + '٪</i></span>' +
         '<span class="why">' + (wn.length ? '<span class="wrn-chip ' + wn[0][0] + '" title="' + wn.map(function (w) { return w[1] + ': ' + w[2]; }).join(' | ') + '">' + faN(wn.length) + ' هشدار</span> ' : '') + why.join(' · ') + '</span>' +
-        '<button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inPort ? 'در سبد ✓' : 'به سبد +') + '</button></div>';
+        '<button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inPort ? 'در سبد ✓' : 'به سبد +') + '</button>' +
+        '<span class="cl" title="لینک‌های همین نماد: بورس (TSETMC) · کدال · زروان‌فاند · مفید">' + (r[15] === 0 ? linksHtml(r) : '') + '</span></div>';
     });
     E('fndTop').innerHTML = h || '<div class="fnd-card">هنوز نمادی واجدِ رتبه‌بندی نیست</div>';
     renderPeer();
@@ -8370,7 +8432,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
        لمسِ دوم را روی عنصرِ دیگری می‌انداشت و حسِ «پریدن از تب» می‌ساخت) */
     if (id === 'fnd' && !tabInited.fnd) {
       tabInited.fnd = true;
-      var ph = E('fndTb'); if (ph) ph.innerHTML = '<tr><td colspan="15" style="padding:18px;color:var(--muted)">در حال آماده‌سازیِ تحلیلِ بنیادی…</td></tr>';
+      var ph = E('fndTb'); if (ph) ph.innerHTML = '<tr><td colspan="16" style="padding:18px;color:var(--muted)">در حال آماده‌سازیِ تحلیلِ بنیادی…</td></tr>';
       setTimeout(function () { if (!scoresCache) buildScores(); fndHead(); renderFnd(); }, 30);
     }
     if (id === 'port' && !tabInited.port) { tabInited.port = true; setTimeout(renderPort, 30); }
@@ -8384,6 +8446,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     if (cb && !cb.dataset.w) {
       cb.dataset.w = '1';
       cb.onclick = function () { view.champ = !view.champ; cb.classList.toggle('on', view.champ); render(); };
+    }
+    var cb2 = E('bnrChampStk');   /* نسخهٔ ۱۰۴ */
+    if (cb2 && !cb2.dataset.w) {
+      cb2.dataset.w = '1';
+      cb2.onclick = function () { view.champStk = !view.champStk; cb2.classList.toggle('on', view.champStk); render(); };   /* رنگِ روشنِ جدا برای این دکمه در CSS */
     }
     Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
       b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
