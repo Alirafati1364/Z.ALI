@@ -8195,14 +8195,29 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       return x.text();
     });
   }
+  /* نسخهٔ ۱۰۶: پارسِ JSON با حذفِ BOM و تشخیصِ پاسخِ غیرJSON (وقتی کدال به‌جای داده، صفحهٔ HTML یا پیامِ محدودیت می‌دهد) */
+  function czJson(t) {
+    var s = String(t || '').replace(/^\uFEFF/, '').trim();
+    if (s.charAt(0) !== '{' && s.charAt(0) !== '[') throw new Error('کدال به‌جای JSON پاسخِ دیگری داد (احتمالِ محدودیتِ موقت)');
+    return JSON.parse(s);
+  }
+  function czSearchRetry(sym, page) {   /* نسخهٔ ۱۰۶: تا ۳ تلاش با خنک‌شدنِ بینِ تلاش‌ها */
+    var waits = [0, 4000, 9000];
+    function att(k) {
+      return czGet(CZQBASE + '&PageNumber=' + page + '&FromDate=1398/01/01&Symbol=' + encodeURIComponent(sym))
+        .then(function (t) { return czJson(t); })
+        .catch(function (e) {
+          if (k + 1 >= waits.length) throw e;
+          return new Promise(function (res) { setTimeout(res, waits[k + 1]); }).then(function () { return att(k + 1); });
+        });
+    }
+    return att(0);
+  }
   function czAbs(u) { return !u ? '' : (u.indexOf('http') === 0 ? u : 'https://www.codal.ir' + (u.charAt(0) === '/' ? u : '/' + u)); }
 
   /* ── جستجو و انتخابِ اطلاعیه‌ها ── */
   var CZQBASE = 'https://search.codal.ir/api/search/v2/q?Audited=true&AuditorRef=-1&Category=1&Childs=true&CompanyState=-1&CompanyType=-1&Consolidatable=true&IsNotAudited=false&Length=-1&LetterType=6&Mains=true&NotAudited=true&NotConsolidatable=true&Publisher=false&ReportingType=-1&TracingNo=-1&search=true';
-  function czSearchPage(sym, page) {
-    return czGet(CZQBASE + '&PageNumber=' + page + '&FromDate=1398/01/01&Symbol=' + encodeURIComponent(sym))
-      .then(function (t) { return JSON.parse(t); });
-  }
+  function czSearchPage(sym, page) { return czSearchRetry(sym, page); }   /* نسخهٔ ۱۰۶: با تلاشِ مجدد */
   function czClassify(title) {
     var t = window.CZC.keyOf(title);
     if (t.indexOf('سال مالی منتهی') >= 0) return 'a';
@@ -8368,18 +8383,30 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         if (q && nz(r[0]).indexOf(q) < 0 && nz(r[2]).indexOf(q) < 0) return;
         list.push(r);
       });
-      var est = Math.round(list.length * 9 * 2 / 60);
-      if (!list.length) return;
-      if (!confirm('استخراج از کدال برای ' + faN(list.length) + ' نماد — حدود ' + faN(est) + ' دقیقه (۹ درخواست برای هر نماد، فاصلهٔ مؤدبانه ۲ ثانیه). ادامه می‌دهی؟')) return;
+      /* نسخهٔ ۱۰۶: نمادهایی که همین امروز داده‌شان گرفته شده رد می‌شوند — اجرای دوباره فقط بقیه را می‌گیرد */
+      var jdToday = czToday();
+      var skip = 0;
+      list = list.filter(function (r) {
+        var sv = CZLS.s && CZLS.s[czKey(r[0])];
+        if (sv && sv.a && sv.a.length && CZLS.jd === jdToday) { skip++; return false; }
+        return true;
+      });
+      if (!list.length) {
+        var p0 = E('czProg');
+        if (p0) { p0.hidden = false; p0.textContent = 'همهٔ ' + faN(skip) + ' نمادِ این نما امروز داده دارند — چیزی برای گرفتن نیست'; setTimeout(function () { p0.hidden = true; }, 6000); }
+        return;
+      }
+      var est = Math.round(list.length * 16 / 60);
+      if (!confirm('استخراج از کدال برای ' + faN(list.length) + ' نماد — حدود ' + faN(est) + ' دقیقه' + (skip ? ' (و ' + faN(skip) + ' نمادِ داده‌دارِ امروز رد می‌شوند)' : '') + '. اگر وسطِ کار خطا زیاد شد یعنی کدال موقتاً محدود کرده؛ کار نیمه‌کاره ذخیره می‌شود و می‌توانی بعداً دوباره اجرا کنی — این‌بار فقط نمادهایِ بدونِ داده گرفته می‌شوند. ادامه می‌دهی؟')) return;
       CZBUSY = true; CZSTOP = false;
       var prog = E('czProg'), ab = E('czAbortBtn');
       if (ab) ab.hidden = false;
       if (prog) prog.hidden = false;
-      var i = 0, okN = 0, failN = 0;
+      var i = 0, okN = 0, failN = 0, skipN = 0;
       function step() {
         if (CZSTOP || i >= list.length) {
           CZBUSY = false;
-          if (prog) prog.hidden = true;
+          if (prog) { prog.hidden = false; prog.textContent = 'پایانِ استخراج — موفق: ' + faN(okN) + ' · خطا: ' + faN(failN) + (failN ? ' — دوباره اجرا کن؛ این‌بار فقط نمادهایِ بدونِ داده گرفته می‌شوند و خطاها معمولاً از محدودیتِ موقتِ کدال در چند دقیقه باز می‌شوند' : '') ; setTimeout(function () { prog.hidden = true; }, 9000); }
           if (ab) ab.hidden = true;
           CZLS.n = Object.keys(CZLS.s).length; CZLS.jd = czToday(); CZLS.t = czNowH(); CZLS.src = 'live';
           czSaveLS();
@@ -8387,10 +8414,18 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
           return;
         }
         var r = list[i++];
-        if (prog) prog.textContent = 'استخراج از کدال: ' + faN(i) + ' از ' + faN(list.length) + ' — ' + r[0] + (failN ? ' · ' + faN(failN) + ' خطا' : '');
+        if (prog) prog.textContent = 'استخراج از کدال: ' + faN(i) + ' از ' + faN(list.length) + ' — ' + r[0] + ' · موفق ' + faN(okN) + (failN ? ' · خطا ' + faN(failN) : '');
         czRefreshSymbol(r, false)
-          .then(function (ok2) { if (ok2) { okN++; CZLS.s[czKey(r[0])] = CZ.s[czKey(r[0])]; } else failN++; if (i % 5 === 0) czSaveLS(); setTimeout(step, 1900); })
-          .catch(function () { failN++; if (i % 5 === 0) czSaveLS(); setTimeout(step, 1900); });
+          .then(function (ok2) {
+            if (ok2) { okN++; CZLS.s[czKey(r[0])] = CZ.s[czKey(r[0])]; } else failN++;
+            if (i % 5 === 0) czSaveLS();
+            setTimeout(step, ok2 ? 1900 : 6500);   /* نسخهٔ ۱۰۶: بعد از خطا خنک‌شدنِ بیشتر */
+          })
+          .catch(function () {
+            failN++;
+            if (i % 5 === 0) czSaveLS();
+            setTimeout(step, 6500);                /* نسخهٔ ۱۰۶: بعد از خطا خنک‌شدنِ بیشتر */
+          });
       }
       step();
     });
