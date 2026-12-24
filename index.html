@@ -1456,6 +1456,7 @@ button.wbtn:active{background:hsl(168 60% 55% / .18)}
 .sk-tb th,.sk-tb td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .sk-tb th{color:var(--muted)}
 .sk-tb td.sym{text-align:right}
+.sk-cov{font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
 .sk-list{display:flex;flex-wrap:wrap;gap:6px}
 .sk-mini{border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:10.5px;background:var(--surface-solid);flex:1 1 240px}
 .sk-mini .gp{color:var(--muted);font-size:9.5px}
@@ -2187,7 +2188,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     </div>
       <div id="tab-shkar" hidden>
 <div id="shkarSec">
-    <details class="fnd-note"><summary>چه چیزی می‌یابیم؟ — باز کن</summary><p><b>شکارِ سهامِ ۱۰ سالِ آینده:</b> به جای دنبال‌کردنِ سهمی که در گذشته بیشترین رشد را داشته، این بخش دنبالِ شرکتی می‌گردد که احتمالِ بیشتری دارد در آینده <b>رشدِ سودآور و پایدار</b> داشته باشد: غربالِ همهٔ نمادها → ۳۰ نامزدِ برتر → بررسیِ کاملِ ۱۵ شرکت → ۷ سهمِ برتر با امتیازدهی و دلیلِ انتخاب. پنج معیارِ این بخش — پایداریِ رشد، کیفیتِ سود، ارزندگی، ثبات و ترکیبی — رویِ همین داده‌ها رتبه می‌خورند و نشانِ رتبه‌ها در کارت‌های «۲۰ شرکتِ برتر» بخشِ ۲ هم هست. روش‌شناسی و منابع، پایینِ همین صفحه.</p></details>
+    <details class="fnd-note"><summary>چه چیزی می‌یابیم؟ — باز کن</summary><p><b>شکارِ سهامِ ۱۰ سالِ آینده:</b> به جای دنبال‌کردنِ سهمی که در گذشته بیشترین رشد را داشته، این بخش دنبالِ شرکتی می‌گردد که احتمالِ بیشتری دارد در آینده <b>رشدِ سودآور و پایدار</b> داشته باشد: غربالِ همهٔ نمادها → ۳۰ نامزدِ برتر → بررسیِ کاملِ ۱۵ شرکت → ۷ سهمِ برتر با امتیازدهی و دلیلِ انتخاب. پنج معیارِ این بخش — پایداریِ رشد، کیفیتِ سود، ارزندگی، ثبات و ترکیبی — رویِ همین داده‌ها رتبه می‌خورند و نشانِ رتبه‌ها در کارت‌های «۲۰ شرکتِ برتر» بخشِ ۲ هم هست. از نسخهٔ ۱۰۹ امتیاز فقط رویِ دادهٔ معتبر ساخته می‌شود: معیارِ بی‌داده «—» می‌گیرد، وزنش با نرمال‌سازی از امتیازِ کل حذف می‌شود، پوششِ هر شرکت کنارِ امتیازش می‌آید و شرکتِ کم‌داده (زیرِ ۳ معیار یا بدونِ پایداریِ رشد) اصلاً رتبه نمی‌گیرد. روش‌شناسی و منابع، پایینِ همین صفحه.</p></details>
     <div id="shkarBody"></div>
 </div>
       </div></div>
@@ -7285,10 +7286,19 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var is = isinLive[r[0]] || (DATA && DATA.isin && DATA.isin[r[0]]) || '';
     return is ? MOFID_BASE + 'symbol/' + encodeURIComponent(is) : MOFID_BASE;
   }
-  /* ── نسخهٔ ۱۰۸ — شکارِ سهامِ ۱۰ سالِ آینده + رتبه‌های پنج‌گانه ──
-     منبعِ بنیادی: آرشیوِ سالانهٔ zarvanfund.ir (برگرفته از اطلاعیه‌های کدال) — پنجرهٔ ۱۴۰۱ تا ۱۴۰۴
-     (+ سال‌های مالیِ تمام‌شدهٔ ۱۴۰۵). جایگزین‌های صادقانه: «کیفیتِ سود» با نسبتِ سودِ عملیاتی ÷
-     سودِ خالص + حاشیهٔ سود (جریانِ نقدِ عملیاتی در این آرشیو نیست)؛ دادهٔ «بدهی» هم موجود نیست. */
+  /* ── نسخهٔ ۱۰۹ — شکارِ سهامِ ۱۰ سالِ آینده + رتبه‌های پنج‌گانه ──
+     تغییرهای نسبت به ۱۰۸، بر پایهٔ بازخوردِ علی:
+     ۱) پیوستگیِ واقعیِ سال‌ها: جفت‌سالِ «متوالی» فقط وقتی است که سالِ مالیِ سرِ دوم دقیقاً
+        سالِ مالیِ سرِ اول +۱ باشد؛ سالِ گم‌شده یا سالِ مالیِ تغییرکرده زنجیره را می‌شکند.
+     ۲) امتیاز فقط رویِ دادهٔ معتبر: هر معیار فقط میانِ شرکت‌هایِ داده‌دارِ همان معیار صدک
+        می‌خورد؛ معیارِ بی‌داده «—» است و وزنِ آن با نرمال‌سازی از امتیازِ کل خارج می‌شود —
+        هیچ داده‌ای با صفر وارد رقابت نمی‌شود.
+     ۳) پوششِ اطلاعاتی: شرکتِ بدونِ «پایداریِ رشد» یا با کمتر از ۳ معیارِ معتبر اصلاً رتبه
+        نمی‌گیرد؛ پوششِ هر شرکت (از ۵) کنارِ امتیازش نوشته می‌شود.
+     ۴) کیفیتِ سود تقویت شد: رشدِ سودِ عملیاتی + پایداریِ حاشیهٔ ناخالص (جانشینِ سادهٔ
+        توانِ قیمت‌گذاری) کنارِ نسبتِ سودِ عملیاتی به سودِ خالص.
+     ۵) نقشهٔ راه — در آرشیوِ zarvanfund نیست و با استخراجِ کاملِ کدال (نسخه‌های بعد) اضافه
+        می‌شود: جریانِ نقدِ عملیاتی، نسبتِ آن به سودِ خالص، بدهی و ROE. */
   var ZF = null, ZFR = null;
   function zfLoad() {
     if (ZF) return Promise.resolve(ZF);
@@ -7309,25 +7319,48 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var pe = (r._pe != null ? r._pe : r[12]);
     if (pe == null && rec.pe != null) pe = rec.pe;
     var m = {}, last = rec.y.length - 1, cm = rec.c || [];
-    /* پایداریِ رشد: سال‌های متوالیِ رشدِ همزمانِ فروش و سود (از آخرین سالِ مالی به عقب) */
-    var streak = 0;
+    /* ── پایداریِ رشد — فقط جفت‌سالِ «متوالیِ واقعی»: y[i] = y[i-1]+1 ── */
+    var streak = 0, pairN = 0;
     for (var i = last; i >= 1; i--) {
-      if (rec.r[i] == null || rec.r[i - 1] == null || rec.p[i] == null || rec.p[i - 1] == null || !cm[i]) break;
+      if (rec.y[i] !== rec.y[i - 1] + 1) break;                     /* شکافِ سال = نه متوالی */
+      if (rec.r[i] == null || rec.r[i - 1] == null || rec.p[i] == null || rec.p[i - 1] == null) break;
+      if (!cm[i]) break;                                            /* سالِ مالیِ تغییرکرده */
+      pairN++;
       if (rec.r[i] > rec.r[i - 1] && rec.p[i] > rec.p[i - 1]) streak++; else break;
     }
     m.streak = streak; m.years = rec.y.length;
-    m.npg = (last >= 1 && rec.p[last] != null && rec.p[last - 1] != null && rec.p[last - 1] > 0 && cm[last]) ? (rec.p[last] / rec.p[last - 1] - 1) * 100 : null;
-    m.rvg = (last >= 1 && rec.r[last] != null && rec.r[last - 1] != null && rec.r[last - 1] > 0 && cm[last]) ? (rec.r[last] / rec.r[last - 1] - 1) * 100 : null;
-    m.rev3 = (last >= 3 && rec.r[last] && rec.r[last - 3] > 0 && cm[last]) ? (Math.pow(rec.r[last] / rec.r[last - 3], 1 / 3) - 1) * 100 : null;
-    m.np3 = (last >= 3 && rec.p[last] && rec.p[last - 3] > 0 && cm[last]) ? (Math.pow(rec.p[last] / rec.p[last - 3], 1 / 3) - 1) * 100 : null;
-    /* کیفیتِ سود: سودِ عملیاتی ÷ سودِ خالص (میانهٔ سال‌ها) + حاشیهٔ ناخالصِ آخرین سال */
+    m.g1 = pairN > 0;   /* دست‌کم یک جفتِ متوالیِ قابلِ سنجش — وگرنه معیار «بی‌داده» است */
+    var okL = last >= 1 && rec.y[last] === rec.y[last - 1] + 1 && cm[last];
+    m.npg = (okL && rec.p[last] != null && rec.p[last - 1] != null && rec.p[last - 1] > 0) ? (rec.p[last] / rec.p[last - 1] - 1) * 100 : null;
+    m.rvg = (okL && rec.r[last] != null && rec.r[last - 1] != null && rec.r[last - 1] > 0) ? (rec.r[last] / rec.r[last - 1] - 1) * 100 : null;
+    var ok3 = last >= 3 && rec.y[last] === rec.y[last - 3] + 3 && cm[last];
+    m.rev3 = (ok3 && rec.r[last] && rec.r[last - 3] > 0) ? (Math.pow(rec.r[last] / rec.r[last - 3], 1 / 3) - 1) * 100 : null;
+    m.np3 = (ok3 && rec.p[last] && rec.p[last - 3] > 0) ? (Math.pow(rec.p[last] / rec.p[last - 3], 1 / 3) - 1) * 100 : null;
+    m.op3 = (ok3 && rec.o[last] != null && rec.o[last - 3] > 0) ? (Math.pow(rec.o[last] / rec.o[last - 3], 1 / 3) - 1) * 100 : null;
+    /* ── کیفیتِ سود — فقط اجزایِ موجود، با نرمال‌سازیِ وزن‌ها:
+       نسبتِ سودِ عملیاتی به سودِ خالص (۴۰٪) + رشدِ سودِ عملیاتی (۲۰٪)
+       + حاشیهٔ ناخالص (۲۰٪) + پایداریِ حاشیه (۲۰٪) ── */
     var rr = [];
     for (var i = 0; i <= last; i++) if (rec.o[i] != null && rec.p[i] != null && rec.p[i] > 0) rr.push(Math.max(0, Math.min(1.6, rec.o[i] / rec.p[i])));
     rr.sort(function (a, b) { return a - b; });
     m.opnp = rr.length ? rr[rr.length >> 1] : null;
-    m.marg = null;
-    for (var i = last; i >= 0; i--) if (rec.g[i] != null && rec.r[i] != null && rec.r[i] > 0) { m.marg = rec.g[i] / rec.r[i] * 100; break; }
-    /* ارزندگی: P/E فعلی نسبت به میانگینِ تاریخیِ خودش (قیمتِ لنگرِ k سال پیش ÷ EPSِ آخرین سالِ مالیِ کاملِ پیش از لنگر — تخمینی) و نسبت به صنعت */
+    var mgs = [];
+    for (var i = 0; i <= last; i++) if (rec.g[i] != null && rec.r[i] != null && rec.r[i] > 0) mgs.push(rec.g[i] / rec.r[i] * 100);
+    m.marg = mgs.length ? mgs[mgs.length - 1] : null;
+    if (mgs.length >= 2) {
+      var mu = 0; mgs.forEach(function (x) { mu += x; }); mu /= mgs.length;
+      var vs = 0; mgs.forEach(function (x) { vs += (x - mu) * (x - mu); }); vs = Math.sqrt(vs / mgs.length);
+      m.margCv = vs / Math.max(1, Math.abs(mu));    /* ضریبِ تغییرپذیریِ حاشیه — کم = پایدار */
+      m.margAvg = mu;
+    } else { m.margCv = null; m.margAvg = null; }
+    var q = [], qw = [];
+    if (m.opnp != null) { q.push(m.opnp / 1.6); qw.push(0.40); }
+    if (m.op3 != null) { q.push(clamp(m.op3, -30, 120) / 150 + 0.2); qw.push(0.20); }
+    if (m.marg != null) { q.push(clamp(m.marg, 0, 60) / 60); qw.push(0.20); }
+    if (m.margCv != null) { q.push(1 - Math.min(1, m.margCv / 0.5)); qw.push(0.20); }
+    m.q2 = null;
+    if (q.length) { var s2 = 0, w2 = 0; for (var i = 0; i < q.length; i++) { s2 += q[i] * qw[i]; w2 += qw[i]; } m.q2 = s2 / w2; }
+    /* ── ارزندگی — P/E خودِ شرکت (اولویت، ۶۰٪) + صنعت (۴۰٪)؛ نرمال‌سازی اگر یکی نبود ── */
     var own = [], jy = ZF.jy || 1405;
     for (var k = 1; k <= 4; k++) {
       var pa = r[11] && r[11][k];
@@ -7342,7 +7375,12 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     m.pe = pe;
     m.peD = (pe > 0 && m.ownPE != null && m.ownPE > 0) ? (1 - pe / m.ownPE) * 100 : null;
     m.speD = (pe > 0 && rec.spe != null && rec.spe > 0) ? (1 - pe / rec.spe) * 100 : null;
-    /* ثبات: فاصله از سقفِ ۵۲ هفته + جایگاه در بازهٔ ۵۲هفته + فاصله از بیشینهٔ لنگرهای بلندمدت */
+    var v3 = [], w3 = [];
+    if (m.peD != null) { v3.push(clamp(m.peD, -80, 80)); w3.push(0.6); }
+    if (m.speD != null) { v3.push(clamp(m.speD, -80, 80)); w3.push(0.4); }
+    m.q3 = null;
+    if (v3.length) { var s3 = 0, ww3 = 0; for (var i = 0; i < v3.length; i++) { s3 += v3[i] * w3[i]; ww3 += w3[i]; } m.q3 = s3 / ww3; }
+    /* ── ثبات — فاصله از سقفِ ۵۲ هفته و جایگاه در بازه ── */
     if (rec.hi && rec.lo && price) {
       m.dd = Math.max(0, 1 - price / rec.hi);
       m.pos = clamp((price - rec.lo) / Math.max(1, rec.hi - rec.lo), 0, 1);
@@ -7355,11 +7393,13 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     return m;
   }
 
-  function pctRank(vals) {
-    var idx = vals.map(function (v, i) { return i; }).sort(function (a, b) { return vals[a] - vals[b]; });
+  function pctF(vals) {   /* صدک فقط میانِ داده‌دارها؛ بدونِ داده → تعریف‌نشده */
+    var idx = [], v2 = [];
+    for (var i = 0; i < vals.length; i++) if (vals[i] != null && isFinite(vals[i])) { idx.push(i); v2.push(vals[i]); }
+    var order = v2.map(function (v, i) { return i; }).sort(function (a, b) { return v2[a] - v2[b]; });
     var out = {};
-    idx.forEach(function (vi, pos) { out[vi] = Math.round(pos / Math.max(1, vals.length - 1) * 100); });
-    return out;
+    order.forEach(function (oi, pos) { out[idx[oi]] = Math.round(pos / Math.max(1, v2.length - 1) * 100); });
+    return { p: out, n: v2.length };
   }
 
   function buildZfRanks() {
@@ -7381,39 +7421,60 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       m.ins = ins; m.rec = rec; m.row = r;
       elig.push(m);
     }
-    var N = elig.length;
-    if (!N) return;
-    function raw1(m) { return m.streak * 25 + (m.npg != null ? clamp(m.npg, 0, 120) / 2.4 : 0); }
-    function raw2(m) { return (m.opnp == null ? 0 : m.opnp / 1.6) * 62.5 + (m.marg == null ? 0 : clamp(m.marg, 0, 60) / 60) * 37.5; }
-    function raw3(m) { return (m.peD == null ? 0 : clamp(m.peD, -80, 80)) * 0.6 + (m.speD == null ? 0 : clamp(m.speD, -80, 80)) * 0.4; }
-    function raw4(m) { return (m.dd == null ? 0 : (1 - Math.min(1, m.dd / 0.65))) * 60 + (m.pos == null ? 0 : m.pos) * 40; }
-    var ret5v = elig.map(function (m) { return m.ret5 == null ? -1e9 : m.ret5; });
-    var ret10v = elig.map(function (m) { return m.ret10 == null ? -1e9 : m.ret10; });
-    var rev3v = elig.map(function (m) { return m.rev3 == null ? -1e9 : m.rev3; });
-    var np3v = elig.map(function (m) { return m.np3 == null ? -1e9 : m.np3; });
-    var pR5a = pctRank(ret5v), pR5b = pctRank(ret10v), pR5c = pctRank(rev3v), pR5d = pctRank(np3v);
-    var p1 = pctRank(elig.map(raw1)), p2 = pctRank(elig.map(raw2)), p3 = pctRank(elig.map(raw3)), p4 = pctRank(elig.map(raw4));
-    var r5raw = elig.map(function (m, i) { return pR5a[i] * 0.30 + pR5b[i] * 0.20 + pR5c[i] * 0.20 + pR5d[i] * 0.15 + p2[i] * 0.15; });
-    var p5 = pctRank(r5raw);
+    if (!elig.length) return;
+    function raw1(m) { if (!m.g1) return null; var sP = m.streak * 25; return m.npg != null ? sP + clamp(m.npg, 0, 120) / 2.4 : sP / 0.6; }
+    function raw2(m) { return m.q2; }
+    function raw3(m) { return m.q3; }
+    function raw4(m) { return m.dd == null ? null : (1 - Math.min(1, m.dd / 0.65)) * 60 + (m.pos == null ? 0.5 : m.pos) * 40; }
+    var F1 = pctF(elig.map(raw1)), F2 = pctF(elig.map(raw2)), F3 = pctF(elig.map(raw3)), F4 = pctF(elig.map(raw4));
+    var Fre5 = pctF(elig.map(function (m) { return m.ret5; }));
+    var Fre10 = pctF(elig.map(function (m) { return m.ret10; }));
+    var Frev3 = pctF(elig.map(function (m) { return m.rev3; }));
+    var Fnp3 = pctF(elig.map(function (m) { return m.np3; }));
     elig.forEach(function (m, i) {
-      m.R1 = p1[i]; m.R2 = p2[i]; m.R3 = p3[i]; m.R4 = p4[i]; m.R5 = p5[i];
-      m.tot = m.R1 * 0.30 + m.R2 * 0.20 + m.R3 * 0.20 + m.R4 * 0.15 + m.R5 * 0.15;
+      m.p1 = F1.p[i] === undefined ? null : F1.p[i];
+      m.p2 = F2.p[i] === undefined ? null : F2.p[i];
+      m.p3 = F3.p[i] === undefined ? null : F3.p[i];
+      m.p4 = F4.p[i] === undefined ? null : F4.p[i];
+      /* ترکیبی — فقط اجزایِ موجود با نرمال‌سازیِ وزن‌ها؛ دست‌کم ۲ جزء */
+      var parts = [], ws = [];
+      if (m.ret5 != null) { parts.push(Fre5.p[i]); ws.push(0.30); }
+      if (m.ret10 != null) { parts.push(Fre10.p[i]); ws.push(0.20); }
+      if (m.rev3 != null) { parts.push(Frev3.p[i]); ws.push(0.20); }
+      if (m.np3 != null) { parts.push(Fnp3.p[i]); ws.push(0.15); }
+      if (m.p2 != null) { parts.push(m.p2); ws.push(0.15); }
+      if (parts.length >= 2) { var s5 = 0, w5 = 0; for (var j = 0; j < parts.length; j++) { s5 += parts[j] * ws[j]; w5 += ws[j]; } m.p5pre = s5 / w5; }
+      else m.p5pre = null;
     });
-    var byTot = elig.slice().sort(function (a, b) { return b.tot - a.tot; });
-    byTot.forEach(function (m, i) { m.totRank = i + 1; });
-    [['rk1', raw1], ['rk2', raw2], ['rk3', raw3], ['rk4', raw4]].forEach(function (pk) {
-      elig.slice().sort(function (a, b) { return pk[1](b) - pk[1](a); }).forEach(function (m, i) { m[pk[0]] = i + 1; });
+    var F5 = pctF(elig.map(function (m) { return m.p5pre; }));
+    elig.forEach(function (m, i) {
+      m.p5 = F5.p[i] === undefined ? null : F5.p[i];
+      m.cov = [m.p1, m.p2, m.p3, m.p4, m.p5].filter(function (x) { return x != null; }).length;
+      m.ok = m.p1 != null && m.cov >= 3;   /* پوششِ کافی: پایداری + دست‌کم ۳ معیار */
     });
-    elig.slice().sort(function (a, b) { return b.R5 - a.R5; }).forEach(function (m, i) { m.rk5 = i + 1; });
+    var ranked = elig.filter(function (m) { return m.ok; });
+    var W = { p1: 30, p2: 20, p3: 20, p4: 15, p5: 15 };
+    ranked.forEach(function (m) {
+      var s = 0, w = 0;
+      for (var k in W) if (m[k] != null) { s += m[k] * W[k]; w += W[k]; }
+      m.tot = w ? s / w : null;
+    });
+    ranked.slice().sort(function (a, b) { return b.tot - a.tot; }).forEach(function (m, i) { m.totRank = i + 1; });
+    [['rk1', 'p1'], ['rk2', 'p2'], ['rk3', 'p3'], ['rk4', 'p4'], ['rk5', 'p5']].forEach(function (pk) {
+      ranked.filter(function (m) { return m[pk[1]] != null; })
+        .sort(function (a, b) { return b[pk[1]] - a[pk[1]]; })
+        .forEach(function (m, i) { m[pk[0]] = i + 1; });
+    });
     var map = {};
-    elig.forEach(function (m) { map[m.ins] = m; });
-    ZFR = { elig: elig, map: map, n: N };
+    ranked.forEach(function (m) { map[m.ins] = m; });
+    ZFR = { elig: ranked, map: map, n: ranked.length, n1: F1.n, n2: F2.n, n3: F3.n, n4: F4.n, n5: F5.n };
   }
 
+  function rkOrDash(m, k) { return m[k] != null ? faN(m[k]) : '—'; }
   function rankStrip(ins) {
     if (!ZFR || !ZFR.map[ins]) return '';
     var m = ZFR.map[ins];
-    return '<span class="rk5" title="رتبهٔ پنج معیار در میانِ ' + faN(ZFR.n) + ' شرکتِ واجدِ داده (۱ = بهترین): پایداریِ رشد · کیفیتِ سود · ارزندگی · ثبات · ترکیبی">🏆 پایداری <b>' + faN(m.rk1) + '</b> · کیفیت <b>' + faN(m.rk2) + '</b> · ارزندگی <b>' + faN(m.rk3) + '</b> · ثبات <b>' + faN(m.rk4) + '</b> · ترکیبی <b>' + faN(m.rk5) + '</b></span>';
+    return '<span class="rk5" title="رتبهٔ پنج معیار فقط میانِ شرکت‌هایِ داده‌دارِ همان معیار (۱ = بهترین)؛ «—» یعنی دادهٔ کافی برای آن معیار نیست. پوششِ این شرکت: ' + faN(m.cov) + ' از ۵">🏆 پایداری <b>' + rkOrDash(m, 'rk1') + '</b> · کیفیت <b>' + rkOrDash(m, 'rk2') + '</b> · ارزندگی <b>' + rkOrDash(m, 'rk3') + '</b> · ثبات <b>' + rkOrDash(m, 'rk4') + '</b> · ترکیبی <b>' + rkOrDash(m, 'rk5') + '</b></span>';
   }
 
   function shkarRun() {
@@ -7433,20 +7494,24 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
 
   function shkarReasons(m) {
     var rs = [];
-    if (m.streak >= 2) rs.push('<b>' + faN(m.streak) + ' سالِ متوالی</b> رشدِ همزمانِ فروش و سودِ خالص (تا ۱۴۰۴' + (m.years > 4 ? ' و ۱۴۰۵' : '') + ')');
-    else if (m.npg != null && m.npg > 0 && m.rvg != null && m.rvg > 0) rs.push('در آخرین سالِ مالی، هم فروش (+' + num(m.rvg, 0) + '٪) و هم سود (+' + num(m.npg, 0) + '٪) رشد کرده‌اند');
-    else if (m.rev3 != null && m.rev3 > 0 && m.np3 != null && m.np3 > 0) rs.push('رشدِ میانگینِ سالانهٔ فروش ' + num(m.rev3, 0) + '٪ و سود ' + num(m.np3, 0) + '٪ در ۳ سالِ اخیر');
-    if (m.opnp != null && m.opnp >= 0.8) rs.push('سودِ <b>پاکیزه</b>: حدودِ ' + num(m.opnp * 100, 0) + '٪ سودِ خالص از خودِ عملیاتِ شرکت می‌آید (بقیهٔ نسبت، سهمِ هزینه/مالیات)');
+    if (m.streak >= 2) rs.push('<b>' + faN(m.streak) + ' سالِ متوالی</b> رشدِ همزمانِ فروش و سودِ خالص — فقط با سال‌هایِ واقعاً پشت‌سرهم');
+    else if (m.npg != null && m.npg > 0 && m.rvg != null && m.rvg > 0) rs.push('در آخرین جفتِ سالِ متوالی، هم فروش (+' + num(m.rvg, 0) + '٪) و هم سود (+' + num(m.npg, 0) + '٪) رشد کرده‌اند');
+    else if (m.rev3 != null && m.rev3 > 0 && m.np3 != null && m.np3 > 0) rs.push('رشدِ میانگینِ سالانهٔ فروش ' + num(m.rev3, 0) + '٪ و سود ' + num(m.np3, 0) + '٪ در ۳ سالِ متوالیِ اخیر');
+    if (m.opnp != null && m.opnp >= 0.8) rs.push('سودِ <b>پاکیزه</b>: حدودِ ' + num(m.opnp * 100, 0) + '٪ سودِ خالص از خودِ عملیاتِ شرکت می‌آید');
     else if (m.opnp != null && m.opnp < 0.5) rs.push('⚠ بخشِ بزرگی از سود از خارجِ عملیاتِ اصلی است (' + num(m.opnp * 100, 0) + '٪ نسبتِ عملیاتی)');
+    if (m.op3 != null && m.op3 > 5) rs.push('سودِ عملیاتی هم سالانه ≈' + num(m.op3, 0) + '٪ رشد کرده (۳ سالِ متوالیِ اخیر)');
+    else if (m.op3 != null && m.op3 < -5) rs.push('⚠ سودِ عملیاتی رو به افت (≈' + num(m.op3, 0) + '٪ در سال)');
+    if (m.margCv != null && m.margAvg != null && m.margAvg >= 15 && m.margCv <= 0.15) rs.push('حاشیهٔ سود بالا و کم‌نوسان (≈' + num(m.margAvg, 0) + '٪) — جانشینِ سادهٔ توانِ قیمت‌گذاری');
     if (m.peD != null && m.peD > 10 && m.ownN >= 2) rs.push('P/E فعلی (' + num(m.pe, 1) + ') حدودِ <b>' + num(m.peD, 0) + '٪ زیرِ</b> میانگینِ ' + faN(m.ownN) + ' سالهٔ خودِ شرکت');
     else if (m.speD != null && m.speD > 10) rs.push('P/E فعلی از میانگینِ صنعت ارزان‌تر است (' + num(m.speD, 0) + '٪ زیرِ صنعت)');
     else if (m.peD != null && m.peD < -20) rs.push('⚠ P/E فعلی ' + num(-m.peD, 0) + '٪ گران‌تر از میانگینِ تاریخیِ خودش است');
     if (m.dd != null && m.dd <= 0.2) rs.push('تنها ' + num(m.dd * 100, 0) + '٪ زیرِ سقفِ ۵۲ هفته — روندِ قیمت سالم است');
-    else if (m.dd != null && m.dd > 0.4) rs.push('⚠ ' + num(m.dd * 100, 0) + '٪ زیرِ سقفِ ۵۲ هفته — خریدِ ضعف یا فرصتِ برگشت، با احتیاط');
+    else if (m.dd != null && m.dd > 0.4) rs.push('⚠ ' + num(m.dd * 100, 0) + '٪ زیرِ سقفِ ۵۲ هفته — یا ضعفِ واقعی یا فرصتِ برگشت، با احتیاط');
     if (m.ret5 != null && m.ret5 > 0) rs.push('بازدهیِ ۵ سالهٔ کل: ' + num(m.ret5, 0) + '٪' + (m.ret10 != null && m.ret10 > 0 ? ' و ۱۰ ساله: ' + num(m.ret10, 0) + '٪' : ''));
     if (m.marg != null && m.marg < 10) rs.push('⚠ حاشیهٔ سودِ نازک (' + num(m.marg, 1) + '٪) — حساس به هزینه و رکود');
-    if (m.years < 4) rs.push('⚠ فقط ' + faN(m.years) + ' سالِ دادهٔ مالی موجود است — داوری زودهنگام');
-    return rs.slice(0, 5);
+    if (m.years < 4) rs.push('⚠ فقط ' + faN(m.years) + ' سالِ مالی موجود است — داوری زودهنگام');
+    if (m.cov < 5) rs.push('⚠ پوششِ داده: ' + faN(m.cov) + ' از ۵ معیار — امتیازِ کل فقط رویِ همین معیارها نرمال شده');
+    return rs.slice(0, 6);
   }
 
   function skMiniTable(rec) {
@@ -7463,11 +7528,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   function skSmallCard(m, i) {
     var r = m.row;
     return '<div class="sk-mini"><b>' + faN(i + 1) + '. ' + r[0] + '</b> <span class="gp">' + DATA.sectors[r[1]] + '</span>' +
-      '<div>امتیاز ' + num(m.tot, 0) + '/۱۰۰ · P/E ' + (m.pe != null ? num(m.pe, 1) : '—') + (m.marg != null ? ' · حاشیه ' + num(m.marg, 0) + '٪' : '') + (m.ret5 != null ? ' · ۵س ' + num(m.ret5, 0) + '٪' : '') + '</div>' +
-      '<div class="sk-ranks">' + skRanksTxt(m) + '</div></div>';
+      '<div>امتیاز ' + num(m.tot, 0) + '/۱۰۰ · پوشش ' + faN(m.cov) + '/۵ · P/E ' + (m.pe != null ? num(m.pe, 1) : '—') + (m.marg != null ? ' · حاشیه ' + num(m.marg, 0) + '٪' : '') + (m.ret5 != null ? ' · ۵س ' + num(m.ret5, 0) + '٪' : '') + '</div>' +
+      '<div class="sk-ranks">🏆 ' + skRanksTxt(m) + '</div></div>';
   }
   function skRanksTxt(m) {
-    return 'پایداری ' + faN(m.rk1) + ' · کیفیت ' + faN(m.rk2) + ' · ارزندگی ' + faN(m.rk3) + ' · ثبات ' + faN(m.rk4) + ' · ترکیبی ' + faN(m.rk5);
+    return 'پایداری ' + rkOrDash(m, 'rk1') + ' · کیفیت ' + rkOrDash(m, 'rk2') + ' · ارزندگی ' + rkOrDash(m, 'rk3') + ' · ثبات ' + rkOrDash(m, 'rk4') + ' · ترکیبی ' + rkOrDash(m, 'rk5');
   }
 
   function shkarRender() {
@@ -7475,16 +7540,17 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     if (!box) return;
     var R = shkarRun();
     if (!R) { box.innerHTML = '<p class="fnd-note">دادهٔ بنیادی برای غربال در دسترس نیست.</p>'; return; }
-    var h = '<p class="sk-sum">از <b>' + faN(769) + ' نمادِ پالوده</b>، <b>' + faN(R.eligN) + ' شرکتِ واجدِ غربال</b> (سودمند، P/E مثبت، نقدشونده، ۵ ساله) → <b>۳۰ نامزد</b> → <b>' + faN(R.picked.length) + ' بررسیِ کامل</b> → <b>' + faN(R.top7.length) + ' سهمِ برتر</b>.</p>';
+    var h = '<p class="sk-sum">از <b>' + faN(769) + ' نمادِ پالوده</b>، <b>' + faN(R.eligN) + ' شرکتِ واجدِ رتبه‌بندی</b> (سودمند، P/E مثبت، نقدشونده، ۵ ساله، دست‌کم ۳ معیارِ معتبر + پایداریِ رشد) → <b>۳۰ نامزد</b> → <b>' + faN(R.picked.length) + ' بررسیِ کامل</b> → <b>' + faN(R.top7.length) + ' سهمِ برتر</b>.</p>';
     h += '<h3 class="sk-h">🏅 ' + faN(R.top7.length) + ' سهمِ برتر — با امتیاز و دلیلِ انتخاب</h3>';
     R.top7.forEach(function (m, i) {
       var r = m.row, rec = m.rec;
       var inP = port.some(function (p) { return p.ins === r[16]; });
       h += '<div class="sk-card' + (i === 0 ? ' gold' : '') + '">' +
         '<div class="sk-head"><span class="sk-pos">' + faN(i + 1) + '</span><b class="sy">' + r[0] + '</b><span class="nm">' + r[2] + '</span><span class="gp">' + DATA.sectors[r[1]] + '</span>' +
-        '<span class="sc" title="امتیازِ کل از ۱۰۰ = ۳۰٪ پایداری + ۲۰٪ کیفیت + ۲۰٪ ارزندگی + ۱۵٪ ثبات + ۱۵٪ ترکیبی (همه صدکِ میانِ ' + faN(R.eligN) + ' شرکت)">' + num(m.tot, 0) + '/۱۰۰</span>' +
+        '<span class="sc" title="امتیازِ کل از ۱۰۰ = میانگینِ وزنیِ صدکِ معیارهایِ موجود: پایداری ۳۰ + کیفیت ۲۰ + ارزندگی ۲۰ + ثبات ۱۵ + ترکیبی ۱۵ — معیارِ بی‌داده با نرمال‌سازی حذف می‌شود">' + num(m.tot, 0) + '/۱۰۰</span>' +
+        '<span class="sk-cov" title="پوششِ داده: تعدادِ معیارهایِ معتبر از ۵">پوشش ' + faN(m.cov) + '/۵</span>' +
         '<button class="pf-add' + (inP ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inP ? 'در سبد ✓' : 'به سبد +') + '</button></div>' +
-        '<div class="sk-ranks" title="رتبهٔ هر معیار در میانِ ' + faN(R.eligN) + ' شرکتِ واجد (۱ = بهترین)">🏆 ' + skRanksTxt(m) + '</div>' +
+        '<div class="sk-ranks" title="رتبهٔ هر معیار فقط میانِ شرکت‌هایِ داده‌دارِ همان معیار؛ «—» = بدونِ دادهٔ کافی">🏆 ' + skRanksTxt(m) + '</div>' +
         '<ul class="sk-why">' + shkarReasons(m).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
         skMiniTable(rec) +
         '<div class="cl">' + linksHtml(r) + '</div>' +
@@ -7493,16 +7559,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     h += '<h3 class="sk-h">🔍 ' + faN(R.picked.length) + ' شرکتِ بررسی‌شده (از میانِ ۳۰ نامزد — با پالایشِ کیفیتِ سود و سقفِ ۳ شرکت از هر گروه)</h3>';
     h += '<div class="sk-list">' + R.picked.map(function (m, i) { return skSmallCard(m, i); }).join('') + '</div>';
     h += '<h3 class="sk-h">📋 ۳۰ نامزدِ برترِ غربال</h3>';
-    h += '<div class="bnr-box"><div class="bnr-scroll"><table class="sk-tb"><thead><tr><th>#</th><th>نماد</th><th>گروه</th><th title="امتیازِ کل از ۱۰۰">امتیاز</th><th title="رتبهٔ پایداریِ رشد">پایداری</th><th title="رتبهٔ کیفیتِ سود">کیفیت</th><th title="رتبهٔ ارزندگی">ارزندگی</th><th title="رتبهٔ ثبات">ثبات</th><th title="رتبهٔ ترکیبی">ترکیبی</th><th>P/E</th><th title="بازدهیِ کلِ ۵ ساله">۵س</th></tr></thead><tbody>' +
+    h += '<div class="bnr-box"><div class="bnr-scroll"><table class="sk-tb"><thead><tr><th>#</th><th>نماد</th><th>گروه</th><th title="امتیازِ کل از ۱۰۰">امتیاز</th><th title="پوششِ داده از ۵ معیار">پوشش</th><th title="رتبهٔ پایداریِ رشد">پایداری</th><th title="رتبهٔ کیفیتِ سود">کیفیت</th><th title="رتبهٔ ارزندگی">ارزندگی</th><th title="رتبهٔ ثبات">ثبات</th><th title="رتبهٔ ترکیبی">ترکیبی</th><th>P/E</th><th title="بازدهیِ کلِ ۵ ساله">۵س</th></tr></thead><tbody>' +
       R.top30.map(function (m, i) {
-        return '<tr><td>' + faN(i + 1) + '</td><td class="sym">' + m.row[0] + '<span class="nm">' + m.row[2] + '</span></td><td>' + DATA.sectors[m.row[1]] + '</td><td><b>' + num(m.tot, 0) + '</b></td><td>' + faN(m.rk1) + '</td><td>' + faN(m.rk2) + '</td><td>' + faN(m.rk3) + '</td><td>' + faN(m.rk4) + '</td><td>' + faN(m.rk5) + '</td><td>' + (m.pe != null ? num(m.pe, 1) : '—') + '</td><td>' + (m.ret5 != null ? num(m.ret5, 0) + '٪' : '—') + '</td></tr>';
+        return '<tr><td>' + faN(i + 1) + '</td><td class="sym">' + m.row[0] + '<span class="nm">' + m.row[2] + '</span></td><td>' + DATA.sectors[m.row[1]] + '</td><td><b>' + num(m.tot, 0) + '</b></td><td>' + faN(m.cov) + '/۵</td><td>' + rkOrDash(m, 'rk1') + '</td><td>' + rkOrDash(m, 'rk2') + '</td><td>' + rkOrDash(m, 'rk3') + '</td><td>' + rkOrDash(m, 'rk4') + '</td><td>' + rkOrDash(m, 'rk5') + '</td><td>' + (m.pe != null ? num(m.pe, 1) : '—') + '</td><td>' + (m.ret5 != null ? num(m.ret5, 0) + '٪' : '—') + '</td></tr>';
       }).join('') +
       '</tbody></table></div></div>';
     h += '<details class="fnd-note"><summary>شکارِ سهام چگونه کار می‌کند؟ — باز کن</summary>' +
-      '<p><b>فلسفه:</b> به جای «بیشترینِ رشدِ گذشته»، شرکت‌هایی که احتمالِ بیشتری دارند در آینده <b>سودِ پایدار بسازند</b>. امتیازِ کل = ۳۰٪ پایداریِ رشد + ۲۰٪ کیفیتِ سود + ۲۰٪ ارزندگی + ۱۵٪ ثبات + ۱۵٪ ترکیبی؛ همه بر پایهٔ صدکِ میانِ ' + faN(R.eligN) + ' شرکتِ واجدِ داده، تا هیچ معیاری به خاطرِ واحدش غالب نشود.</p>' +
-      '<p><b>معیارها:</b> «پایداریِ رشد» = سال‌های متوالیِ رشدِ همزمانِ فروش و سودِ خالص از آخرین سالِ مالی به عقب. «کیفیتِ سود» = نسبتِ سودِ عملیاتی به سودِ خالص + حاشیهٔ سود — هرچه سودِ خالص از خودِ عملیات بیاید پاکیزه‌تر است. «ارزندگی» = P/E فعلی نسبت به میانگینِ تاریخیِ خودِ شرکت (قیمتِ لنگرهای سالانه ÷ EPSِ همان سال — تخمینی) و نسبت به میانگینِ صنعت. «ثبات» = فاصلهٔ قیمت از سقفِ ۵۲ هفته و جایگاه در بازهٔ ۵۲هفته. «ترکیبی» = صدکِ بازدهیِ ۵ و ۱۰ ساله + رشدِ ۳ سالهٔ فروش و سود + کیفیتِ سود.</p>' +
-      '<p><b>داده و محدودیت‌ها:</b> آرشیوِ بنیادیِ <b>zarvanfund.ir</b> (برگرفته از اطلاعیه‌های کدال) — پنجرهٔ ۱۴۰۱ تا ۱۴۰۴ (+ سال‌های مالیِ تمام‌شدهٔ ۱۴۰۵)؛ پس «۵ سالِ متوالی» در همین پنجره سنجیده می‌شود. جریانِ نقدِ عملیاتی و دادهٔ بدهی در این آرشیو نیست؛ کیفیتِ سود فعلاً با جانشینِ بالا سنجیده می‌شود و با کامل‌شدنِ «استخراجِ کدال» واقعی می‌گردد. قیمتِ زنده از همان موتورِ جدول می‌آید (TSETMC از طریقِ زروان‌فاند).</p>' +
-      '<p><b>غربالِ ورودی:</b> شرکتِ سودده با P/E مثبت، نقدشوندگیِ دست‌کم ۲۰۰ میلیون تومان در روز، بدونِ تابلوی نظارت، با سابقهٔ دست‌کم ۵ سال و دو سالِ مالیِ قابلِ مقایسه. <b>پالایشِ مرحلهٔ ۲:</b> حذفِ سودِ عمدتاً غیرِعملیاتی (نسبتِ عملیاتی زیرِ ۲۵٪) و حاشیهٔ زیرِ ۴٪، و بیش از ۳ شرکت از هر گروه نه — تا ۱۵ گزیده از صنایعِ مختلف باشد. این فهرست <b>توصیهٔ خرید نیست</b>؛ نقطهٔ شروعِ تحلیلِ خودِ علی است — برای هر کدام گزارشِ ماهانهٔ کدال را هم ببین.</p></details>';
+      '<p><b>فلسفه و قاعدهٔ امتیاز:</b> به جای «بیشترینِ رشدِ گذشته»، شرکت‌هایی که احتمالِ بیشتری دارند در آینده <b>سودِ پایدار بسازند</b>. هر معیار به صدکِ ۰ تا ۱۰۰ تبدیل می‌شود — اما <b>فقط میانِ شرکت‌هایِ داده‌دارِ همان معیار</b>؛ شرکتِ بی‌داده در آن معیار «—» می‌گیرد و وزنش با نرمال‌سازی از امتیازِ کل حذف می‌شود، پس هیچ داده‌ای با صفر وارد رقابت نمی‌شود. امتیازِ کل = میانگینِ وزنیِ معیارهایِ موجود: پایداری ۳۰٪ + کیفیت ۲۰٪ + ارزندگی ۲۰٪ + ثبات ۱۵٪ + ترکیبی ۱۵٪. برای اینکه شرکتِ کم‌داده امتیازِ ظاهراً خوب نگیرد، <b>پوششِ داده</b> (تعدادِ معیارهایِ معتبر از ۵) کنارِ امتیاز نوشته می‌شود و ورود به رتبه‌بندی فقط با <b>پایداریِ رشد + دست‌کم ۳ معیارِ معتبر</b> ممکن است.</p>' +
+      '<p><b>معیارها:</b> «پایداریِ رشد» = سال‌های <b>واقعاً پشت‌سرهم</b>ِ رشدِ همزمانِ فروش و سودِ خالص از آخرین سالِ مالی به عقب — اگر بینِ دو سالِ مالی فاصله بیفتد (مثلاً ۱۴۰۱ و ۱۴۰۳ با نبودِ ۱۴۰۲) یا سالِ مالی تغییر کرده باشد، زنجیره همان‌جا می‌شکند؛ رشدِ ۱۴۰۱ تا ۱۴۰۳ هرگز «یک سالِ متوالی» حساب نمی‌شود. «کیفیتِ سود» چهار جزء دارد — نسبتِ سودِ عملیاتی به سودِ خالص (۴۰٪)، رشدِ سودِ عملیاتی (۲۰٪)، حاشیهٔ ناخالص (۲۰٪) و پایداریِ حاشیه (۲۰٪، جانشینِ سادهٔ توانِ قیمت‌گذاری) — و فقط رویِ اجزایِ موجود نرمال می‌شود. «ارزندگی» = P/E فعلی نسبت به میانگینِ تاریخیِ خودِ شرکت (۶۰٪، قیمتِ لنگرهای سالانه ÷ EPSِ همان سال — تخمینی) و نسبت به میانگینِ صنعت (۴۰٪). «ثبات» = فاصلهٔ قیمت از سقفِ ۵۲ هفته و جایگاه در بازهٔ ۵۲هفته. «ترکیبی» = صدکِ بازدهیِ ۵ و ۱۰ ساله + رشدِ ۳ سالهٔ فروش و سود + کیفیت — فقط با اجزایِ موجود و دست‌کم ۲ جزء.</p>' +
+      '<p><b>داده، محدودیت‌ها و نقشهٔ راه:</b> آرشیوِ بنیادیِ <b>zarvanfund.ir</b> (برگرفته از اطلاعیه‌های کدال) — پنجرهٔ ۱۴۰۱ تا ۱۴۰۴ (+ سال‌های مالیِ تمام‌شدهٔ ۱۴۰۵)؛ پس «۵ سالِ متوالی» در همین پنجره سنجیده می‌شود و «رشدِ واقعی» (بعد از تورم) فعلاً اسمی است. <b>جریانِ نقدِ عملیاتی، نسبتِ آن به سودِ خالص، بدهی و ROE در این آرشیو نیست</b> — این‌ها با استخراجِ کاملِ صورت‌های مالیِ کدال در نسخه‌های بعد اضافه می‌شوند؛ «ریسکِ صنعت و وابستگیِ ارزی و موادِ اولیه» هم به داده و داوریِ جداگانه نیاز دارد و فعلاً جای‌گذاری نشده تا عددِ ساختگی ساخته نشود. قیمتِ زنده از همان موتورِ جدول می‌آید (TSETMC از طریقِ زروان‌فاند).</p>' +
+      '<p><b>غربالِ ورودی:</b> شرکتِ سودده با P/E مثبت، نقدشوندگیِ دست‌کم ۲۰۰ میلیون تومان در روز، بدونِ تابلوی نظارت، با سابقهٔ دست‌کم ۵ سال و دو سالِ مالیِ قابلِ مقایسه. <b>پالایشِ مرحلهٔ ۲:</b> حذفِ سودِ عمدتاً غیرِعملیاتی (نسبتِ عملیاتی زیرِ ۲۵٪، وقتی داده باشد) و حاشیهٔ زیرِ ۴٪، و بیش از ۳ شرکت از هر گروه نه. این فهرست <b>توصیهٔ خرید نیست</b>؛ نقطهٔ شروعِ تحلیلِ خودِ علی است — برای هر کدام گزارشِ ماهانهٔ کدال را هم ببین.</p></details>';
     box.innerHTML = h;
   }
 
