@@ -386,6 +386,7 @@ main { max-width: 980px; margin: 0 auto; padding: 4px 16px 24px; }
   background: linear-gradient(165deg, hsl(var(--h) 80% 97% / .92), hsl(var(--h) 65% 94% / .85));
   color: var(--ink); text-decoration: none; box-shadow: var(--shadow-soft);
   transition: transform .15s, border-color .15s;
+  position: relative;   /* نسخهٔ ۱۱۰: برای دکمهٔ ★ دیده‌بانِ مفیدِ گوشهٔ کارت */
 }
 [data-theme="dark"] .wcard {
   border-color: hsl(var(--h) 28% 22%);
@@ -514,6 +515,10 @@ button.wcard { width: 100%; appearance: none; -webkit-appearance: none; font: in
 .wcard.custom { position: relative; }
 .wc-del { position: absolute; top: 3px; inset-inline-end: 3px; width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-solid, #fff); color: #D43232; font-size: 13px; line-height: 1; cursor: pointer; padding: 0; display: grid; place-items: center; }
 [data-theme="dark"] .wc-del { background: #131A2C; }
+/* نسخهٔ ۱۱۰ — ★ افزودن به دیده‌بان مفید، گوشهٔ کارت‌های نمادهای بورس */
+.wc-mofid { position: absolute; top: 3px; inset-inline-start: 3px; width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-solid, #fff); color: #d9a400; font-size: 12px; line-height: 1; cursor: pointer; padding: 0; display: grid; place-items: center; opacity: .55; transition: opacity .15s; }
+[data-theme="dark"] .wc-mofid { background: #131A2C; }
+.wc-mofid:hover { opacity: 1; border-color: #d9a400; }
 
 /* ───────── پنل‌های دسته (کارت‌های شیشه‌ای) ───────── */
 .panel {
@@ -1430,6 +1435,31 @@ button.nb-btn.has{border-style:solid;border-color:hsl(42 90% 55%);color:hsl(35 9
 #noteSheet #noteCloseBtn{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;color:var(--muted);cursor:pointer}
 #noteSheet textarea{width:100%;min-height:84px;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
 #noteSheet .note-acts{display:flex;gap:8px;margin-top:8px}
+/* ═══ نسخهٔ ۱۱۰ — واچ‌لیست‌های چندگانه: دکمهٔ 🗂 ردیف‌ها، نقطه‌های رنگی و صفحه‌نمایشِ پایین ═══ */
+button.wl-btn{font:inherit;font-size:10px;line-height:1;padding:2px 5px;border-radius:7px;border:1px dashed var(--line);background:none;color:var(--muted);cursor:pointer;vertical-align:-1px;margin-left:3px}
+button.wl-btn:hover{color:hsl(199 72% 34%);border-color:hsl(199 60% 55%)}
+button.wl-btn.has{border-style:solid;border-color:hsl(199 60% 55%);background:hsl(199 60% 55% / .1)}
+[data-theme="dark"] button.wl-btn.has{color:hsl(199 70% 68%)}
+.wl-dots{display:inline-flex;gap:2px;vertical-align:-1px;margin-left:3px;white-space:nowrap}
+.wl-dots i{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgb(0 0 0 / .12)}
+#wlSheet{position:fixed;bottom:0;right:0;left:0;z-index:9999;background:var(--surface-solid);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgb(0 0 0 / .25);padding:12px 14px calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#wlSheet .note-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#wlSheet #wlCloseBtn{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;color:var(--muted);cursor:pointer}
+#wlSheet #wlRows{display:flex;flex-direction:column;gap:6px;max-height:45vh;overflow:auto}
+#wlSheet .wl-row{display:flex;gap:6px;align-items:stretch}
+#wlSheet .wl-chk{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font:inherit;font-size:12.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:right}
+#wlSheet .wl-chk i{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgb(0 0 0 / .15)}
+#wlSheet .wl-chk b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wlSheet .wl-chk .wl-n{margin-inline-start:auto;font-size:9.5px;color:var(--muted);flex:0 0 auto}
+#wlSheet .wl-chk .wl-yes{font-size:9.5px;color:hsl(150 62% 34%);background:hsl(150 55% 50% / .14);border-radius:999px;padding:1px 8px;flex:0 0 auto}
+[data-theme="dark"] #wlSheet .wl-chk .wl-yes{color:hsl(150 60% 62%)}
+#wlSheet .wl-chk.on{border-color:hsl(199 60% 55%);background:hsl(199 60% 55% / .1)}
+#wlSheet .wl-ren,#wlSheet .wl-del{width:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font-size:12px}
+#wlSheet .wl-del{color:#c33}
+#wlSheet .wl-empty{font-size:11.5px;color:var(--muted);padding:6px 2px}
+#wlSheet .wl-newrow{display:flex;gap:6px;margin-top:10px}
+#wlSheet .wl-newrow input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+#wlSheet .wl-hint{font-size:10px;color:var(--muted);line-height:1.9;margin:8px 0 0}
 #portSec td.w{white-space:nowrap}
 #portSec td.w input[type=number]{width:64px;padding:2px 4px;text-align:center}
 button.wbtn{width:26px;height:26px;line-height:1;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;padding:0;vertical-align:middle;margin:0 2px}
@@ -1675,6 +1705,11 @@ button.wbtn:active{background:hsl(168 60% 55% / .18)}
 #fndSec table{font-size:10.5px}
 #portSec table{font-size:11.5px}
 #portRows td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}
+/* نسخهٔ ۱۱۰ — پیوندِ «دیده‌بان ★» مفید در ردیف‌های سازندهٔ سبد */
+#portRows td.sym .cl{display:inline-flex;margin-inline-start:6px;vertical-align:middle}
+#portRows td.sym .cl a{font-size:9px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
+#portRows td.sym .cl a:hover{color:hsl(168 72% 28%);border-color:hsl(168 60% 55%);background:hsl(168 60% 55% / .12)}
+[data-theme="dark"] #portRows td.sym .cl a:hover{color:hsl(168 65% 65%)}
 #portRows td.sym{text-align:right;font-weight:800;min-width:104px}
 #portRows td.sym .nm{display:block;font-size:9.5px;color:var(--muted);font-weight:400}
 #portRows td.gp2{color:var(--muted);font-size:10px}
@@ -2100,6 +2135,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <input type="text" id="bnrQ" placeholder="جستجوی نماد یا نام شرکت…">
       <select id="bnrSecSel"><option value="-1">همهٔ گروه‌ها</option></select>
       <select id="bnrPerSel" title="فیلترِ بازه — همهٔ بازه‌ها در یک ستون"></select>
+      <select id="bnrTrendSel" title="فیلترِ روند — نسخهٔ ۱۱۰: فقط مثبت‌های روز / فقط منفی‌های روز / سهم‌های منفی و اصلاحیِ ۱ و ۳ ماه گذشته"></select>
+      <select id="bnrListSel" title="فیلترِ واچ‌لیست — نسخهٔ ۱۱۰: فقط نمادهای دستهٔ انتخابیِ خودت"></select>
       <select id="bnrSortSel"></select>
       <div class="champ-duo" title="دو فیلترِ قهرمان — نسخهٔ ۱۰۵: در دو ستونِ کنارِ هم">
         <button class="bnr-btn" id="bnrChamp" type="button" title="فقط نمادهایی که در همهٔ بازه‌های سالانه‌ای که سابقه دارند (۱ تا ۲۰ ساله — هر جا طلا و دلار پایه دارند) از هم طلا و هم دلار جلوتر بوده‌اند">فقط قهرمانِ طلا و دلار</button>
@@ -2120,10 +2157,13 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <p><b>بازه‌های بدونِ سابقه = «—»:</b> نمادی که از تاریخِ لنگرِ یک بازه جوان‌تر است در آن بازه <b>هیچ عددی</b> نشان نمی‌دهد؛ با نوکِ نشانگر روی «—»، تاریخِ آغازِ دادهٔ همان نماد دیده می‌شود و در مرتب‌سازی هم این ردیف‌ها به تهِ فهرست می‌روند.</p>
       <p><b>حذف‌شده‌ها:</b> <b>۷۶ نمادِ خاتمه‌یافته/تغییرنام‌یافته</b>، <b>۲۹ نمادِ معیوب</b> (زنجیرهٔ تعدیل‌شان معتبر نیست)، <b>۷۴ صندوقِ درآمد ثابت</b>، <b>۰ نمادِ غیرفعال</b> + <b>۲۰ نمادِ با P/E منفی</b> — جمعاً از ۱٬۰۷۵ به <b>۸۷۶ نماد</b>؛ و در نسخهٔ ۱۰۷ تعدادِ <b>۱۰۷ نمادِ با سابقهٔ زیرِ یک سال</b> (شاملِ ۶۳ صندوقِ قابلِ معاملهٔ جوان) هم کنار گذاشته شد — حالا <b>۷۷۱ نماد در ۴۶ گروه</b>. اگر در قیمتِ زندهٔ بعدی P/E نمادی منفی شود، همان لحظه از جدول پنهان می‌شود.</p>
       <p><b>ستون‌های P/E و EPS و حجم روز:</b> از فهرستِ زندهٔ نمادها. صندوق‌ها و شرکت‌های بدونِ مقدار «—» می‌گیرند؛ کلیک روی سرِ ستون مرتب‌سازیِ صعودی/نزولی می‌شود.</p>
-      <p><b>پیوندهای هر نماد:</b> آخرِ هر ردیف چهار پیوند: <b>بورس</b> (TSETMC)، <b>کدال</b> (اطلاعیه‌ها و صورت‌های مالی)، <b>زروان</b> (منبعِ دادهٔ همین جدول) و <b>مفید</b> (اطلاعاتِ همان نماد در مفید آنلاینِ موبایل — لمسش کن تا مستقیم به صفحهٔ همان نماد بروی)؛ ردیف‌های طلا و دلار به صفحهٔ همان قیمت در TGJU می‌روند.</p>
+      <p><b>پیوندهای هر نماد — حالا بعد از ستونِ تغییرِ روز:</b> از نسخهٔ ۱۱۰ ستونِ «لینک‌ها» درست بعد از ستونِ «تغییر روز» می‌آید و پنج پیوند دارد: <b>بورس</b> (TSETMC)، <b>کدال</b> (اطلاعیه‌ها و صورت‌های مالی)، <b>زروان</b> (منبعِ دادهٔ همین جدول)، <b>مفید</b> (اطلاعاتِ همان نماد در مفید آنلاینِ موبایل) و <b>دیده‌بان ★</b> — برای افزودن به دیده‌بانِ مفید: صفحهٔ نماد در مفید باز می‌شود و همان‌جا دکمهٔ ★ خودِ سامانه نماد را به دیده‌بانِ حسابِ تو می‌گذارد (دیده‌بانِ مفید پشتِ لاگین است و لینکِ عمومیِ «افزودنِ خودکار» ندارد؛ این سریع‌ترین راهِ موجود است). ردیف‌های طلا و دلار به صفحهٔ همان قیمت در TGJU می‌روند. همین پیوند در کارت‌های «بازار در یک نگاه» (★ گوشهٔ کارت)، سرِ چارتِ تمام‌صفحه، جدول‌های بنیادی و هم‌گروهی‌ها، کارت‌های شکار و سازندهٔ سبد هم هست.</p>
+      <p><b>فیلترِ روند — نسخهٔ ۱۱۰:</b> فیلترِ تازهٔ «روند» بالای جدول: <b>فقط مثبت‌های روز</b>، <b>فقط منفی‌های روز</b>، <b>اصلاحی: منفی در ۱ ماه گذشته</b>، <b>اصلاحی: منفی در ۳ ماه گذشته</b> و <b>منفی در هر دو ۱ و ۳ ماه</b>. مبنا همان اعدادِ خودِ جدول است (تغییرِ روز و بازه‌های «ماه» و «۳ ماهه» با پایه‌های تعدیل‌شدهٔ رسمی)؛ نمادی که برای بازهٔ ۱ یا ۳ ماه سابقهٔ کافی ندارد در فیلترهای اصلاحی نشان داده نمی‌شود تا عددِ ساختگی ساخته نشود. ترکیبِ این فیلتر با جستجو، گروه، بازه و قهرمان‌ها آزاد است.</p>
+      <p><b>واچ‌لیست‌های چندگانه — نسخهٔ ۱۱۰:</b> دکمهٔ 🗂 کنارِ قلبِ هر ردیف، صفحه‌ای باز می‌کند که همهٔ دسته‌های شخصیِ تو در آن است: با هر بار لمس، نماد در آن دسته روشن/خاموش می‌شود؛ از همان‌جا «لیستِ جدید» می‌سازی، با ✎ نام را عوض می‌کنی و با ✕ حذف می‌کنی. هر نماد می‌تواند هم‌زمان در چند دسته باشد — نقطه‌های رنگی کنارِ نامش نشانِ دسته‌هاست و فیلترِ «واچ‌لیست» بالای جدول فقط نمادهای دستهٔ انتخابی را می‌گذارد. لیست‌ها در همان مرورگر ذخیره می‌شوند و با «پشتیبانِ گنجینه» بینِ دستگاه‌ها هم جابه‌جا می‌شوند.</p>
+      <p><b>پشتیبانِ گنجینه:</b> دکمهٔ «پشتیبانِ گنجینه ⤓» در بخشِ ۲ (کنارِ دکمه‌های کدال) همهٔ داده‌های انباشتهٔ این دستگاه — صورت‌های مالیِ کدالِ استخراج‌شده، یادداشت‌ها، واچ‌لیست‌ها، علاقه‌ها و سبد — را در یک فایلِ JSON دانلود می‌کند؛ «بازگردانی ⤒» همان فایل را در هر دستگاهِ دیگری کامل می‌کند (دادهٔ موجود از بین نمی‌رود). پس گنجینهٔ چندساله‌ات همیشه قابلِ نگهداری و جابه‌جایی است.</p>
       <p><b>مورد علاقه‌ها — لیستِ خودت:</b> قلبِ کنارِ هر نماد را لمس کن؛ «مورد علاقه‌ها اول» قلب‌کرده‌هایت را بالای جدول می‌آورد. قلب بی‌درنگ پاسخ می‌دهد — فقط همان ردیف تازه می‌شود و اسکرول قفل نمی‌شود.</p>
       <p><b>برچسب «نظارت»:</b> نماد تحت نظارت/شواهد سازمان بورس.</p>
-      <p><b>زنده بودن:</b> جدول با «آخرین قیمت‌های ثبت‌شدهٔ» آخرین جلسه (داخلِ همین فایل) باز می‌شود — حتی آفلاین — و با هر باز شدنِ فایل، قیمتِ لحظه‌ایِ نمادها از زروان‌فاند و طلا و دلار از TGJU تازه می‌شود.</p>
+      <p><b>زنده بودن و ساعتِ معاملات — نسخهٔ ۱۱۰:</b> جدول با «آخرین قیمت‌های ثبت‌شدهٔ» آخرین جلسه (داخلِ همین فایل) باز می‌شود — حتی آفلاین — و با هر باز شدنِ فایل، قیمتِ لحظه‌ایِ نمادها از زروان‌فاند و طلا و دلار از TGJU تازه می‌شود. قیمتِ نمایش‌داده‌شده <b>«آخرین معامله»</b> است (قیمت پایانی نیست) — همان عددی که تابلوی معاملات نشان می‌دهد. به‌روزرسانیِ خودکارِ هر یک‌دقیقه در <b>هر دو جلسه</b> روشن است: جلسهٔ سهام (شنبه تا چهارشنبه ۹–۱۲:۳۰) و جلسهٔ صندوق‌های طلا (۱۲–۱۸)؛ یعنی بعد از بسته‌شدنِ سهام، صندوق‌های طلا تا ۱۸:۰۰ زنده می‌مانند و سهام همان «آخرین معاملهٔ» قطعیِ روزشان را نشان می‌دهند. وضعیتِ جلسه (در جریان / بسته) در نوارِ وضعیتِ بالای جدول نوشته می‌شود؛ پنجشنبه و جمعه کلِ بازار تعطیل است.</p>
       </div>
     </details>
   </div>
@@ -2144,6 +2184,9 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <input type="file" id="czFile" accept=".json,application/json" hidden>
       <button class="bnr-btn" id="czAbortBtn" type="button" hidden>توقف</button>
       <span class="cz-chip" id="czProg" hidden></span>
+      <button class="bnr-btn" id="czBakBtn" type="button" title="گنجینهٔ ۱۱۰ — ذخیرهٔ همهٔ داده‌های انباشتهٔ این دستگاه در یک فایل JSON: صورت‌های مالیِ کدال، یادداشت‌ها، واچ‌لیست‌ها، علاقه‌ها و سبد — برای نگهداریِ سال‌ها و جابه‌جاییِ بینِ دستگاه‌ها">پشتیبانِ گنجینه ⤓</button>
+      <button class="bnr-btn" id="czResBtn" type="button" title="بازگردانیِ پشتیبان از فایل JSON — داده‌های همین دستگاه را با آن کامل می‌کند؛ داده‌ای که هست دست نمی‌خورد">بازگردانی ⤒</button>
+      <input type="file" id="czBakFile" accept=".json,application/json" hidden>
     </div>
     <p class="fnd-lead">پیشنهادِ خودِ فایل برای شروعِ بررسی — ۲۰ نمادِ برتر بر پایهٔ امتیازِ بنیادی (پنج نمادِ اول با کادرِ طلایی؛ امتیاز فقط از اجزایِ داده‌دار ساخته می‌شود و «پوششِ داده» کنارش نوشته شده):</p>
     <div class="fnd-top" id="fndTop"></div>
@@ -4433,6 +4476,14 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
 
   /* ساخت کارت‌های پنل بازار؛ هر کارت یک دکمه است: لمسش چارت کندلی همان نماد را در برنامه باز می‌کند.
      نسخهٔ ۶۷: تابعی شد تا با افزودن/حذفِ نمادهای دیده‌بانِ رابین دوباره ساخته شود؛ کارت‌های شخصی × دارند */
+  /* ── نسخهٔ ۱۱۰ (خواستهٔ علی: «هر جا نام نمادی هست گزینه‌ای برای افزودن به دیده‌بان آنلاین پلاس مفید») ──
+     مفید برای دیده‌بانش لینکِ عمومیِ «افزودنِ خودکار» ندارد (دیده‌بان پشتِ لاگینِ حسابِ مفید است)،
+     پس پیوندِ ★ همان صفحهٔ نماد را در مفید آنلاینِ موبایل باز می‌کند — همان‌جا دکمهٔ ★ خودِ سامانه،
+     نماد را به دیده‌بانِ حسابِ تو می‌گذارد. نقشهٔ ISIN از موتورِ جدولِ بازدهی می‌آید (window.__bnrIsin). */
+  function mofidWatchUrl(name) {
+    var m = (window.__bnrIsin || {})[name];
+    return m ? 'https://mobile.mofidonline.com/symbol/' + encodeURIComponent(m) : 'https://mobile.mofidonline.com/';
+  }
   function mkWatchCard(w) {
       var b = el('button', 'wcard');
       b.type = 'button';
@@ -4458,6 +4509,14 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       svg.setAttribute('class', 'wc-spark'); svg.setAttribute('viewBox', '0 0 100 44');
       svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
       b.appendChild(head); b.appendChild(svg);
+      if (w.kind === 'tse') {   /* نسخهٔ ۱۱۰: ★ افزودن به دیده‌بان مفید — روی کارتِ هر نمادِ بورس */
+        var stm = el('button', 'wc-mofid');
+        stm.type = 'button'; stm.textContent = '★';
+        stm.setAttribute('aria-label', 'افزودن ' + w.name + ' به دیده‌بان مفید');
+        stm.setAttribute('title', 'افزودن به دیده‌بان مفید — صفحهٔ نماد در مفید باز می‌شود؛ همان‌جا دکمهٔ ★ را بزن');
+        stm.addEventListener('click', function (ev) { ev.stopPropagation(); window.open(mofidWatchUrl(w.name), '_blank', 'noopener'); });
+        b.appendChild(stm);
+      }
       if (w.custom) {
         b.classList.add('custom');
         var del = el('button', 'wc-del');
@@ -4856,10 +4915,18 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   function tseQuote(ins) {
     return getJSON(TSE + 'ClosingPrice/GetClosingPriceInfo/' + ins).then(function (j) {
       var c = j && j.closingPriceInfo;
-      var v = num(c && c.pClosing), py = num(c && c.priceYesterday);
+      /* ── نسخهٔ ۱۱۰ (خواستهٔ علی: «میخوام قیمت های روز جاری برابر ساعت های معاملات دقیق بر اساس
+         آخرین معامله نمایش داده بشن») — تا حالا «pClosing» (قیمت پایانی = میانگینِ وزنیِ معاملات)
+         نمایش داده می‌شد؛ از این نسخه «pDrCotVal» (آخرین معامله) ملاک است — همان عددی که تابلوی
+         دیده‌بانِ TSETMC و کارگزاری‌ها به‌عنوان «آخرین قیمت» نشان می‌دهند. اگر میزبانِ لحظه‌ای
+         آخرینِ معامله را نداد، پایانی جانشین می‌شود تا کارت هرگز خالی نماند. درصدِ تغییر هم بر
+         پایهٔ «priceYesterday» (پایانیِ دیروز) می‌ماند — همان قراردادِ خودِ بورس. ── */
+      var v = num(c && c.pDrCotVal), vclose = num(c && c.pClosing), py = num(c && c.priceYesterday);
+      if (!isFinite(v) || v <= 0) v = vclose;
       if (!isFinite(v) || v <= 0) throw new Error('bad quote');
       /* نسخهٔ ۹۰: priceYesterdayِ نرخِ زنده ذخیره می‌شود — پیوندِ «رویدادِ مؤثرِ امروز» (tseLinkF2) از همین می‌سازد */
       var q = { v: v, pct: isFinite(py) && py > 0 ? (v - py) / py * 100 : null, py: isFinite(py) && py > 0 ? py : null };
+      if (isFinite(vclose) && vclose > 0) q.cl = vclose;   /* پایانیِ امروز هم نگه داشته می‌شود — برای مقایسهٔ «آخرین vs پایانی» */
       /* نسخهٔ ۶۹ — دیتای زندهٔ امروز: میزبانِ تاریخچه (GetClosingPriceDailyList) فقط روزهای بسته‌شدهٔ
          معاملاتی را می‌دهد و کندلِ امروز هیچ‌وقت داخلش نیست (تستِ زنده: آخرین ردیفِ فملی = دیروز)؛
          اما همین پاسخِ لحظه‌ای dEven + باز/کمترین/بیشترین/پایانیِ امروز را دارد. پس کنارِ نرخ ذخیره
@@ -5474,6 +5541,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<div class="cm-head">' +
           '<span class="cm-name" id="cmName">—</span>' +
           '<span class="cm-price"><b class="cm-v" id="cmV">—</b><i class="cm-u" id="cmU"></i><span class="cm-chg" id="cmChg"></span></span>' +
+          '<button class="cm-btn" id="cmMofid" type="button" aria-label="افزودن به دیده‌بان مفید" title="افزودن به دیده‌بان مفید — صفحهٔ نماد در مفید باز می‌شود؛ همان‌جا دکمهٔ ★ را بزن" hidden>★</button>' +
           '<button class="cm-btn" id="cmFull" type="button" aria-label="تمام‌صفحه" title="تمام‌صفحه برای بررسی و تحلیل"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>' +
           '<button class="cm-close" id="cmClose" type="button" aria-label="بستن چارت"><svg aria-hidden="true"><use href="#i-x"/></svg></button>' +
         '</div>' +
@@ -5704,6 +5772,12 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     chartState = { id: id, range: keep, mode: keepMode || 'candle', view: null, data: null, viewData: null, res: keepRes, pending: false, extSeam: null };
     ensureChartModal();
     $('#cmName').textContent = 'چارت — ' + w.name;
+    /* نسخهٔ ۱۱۰: ★ افزودن به دیده‌بان مفید — فقط برای نمادهای بورس */
+    var cmMof = $('#cmMofid');
+    if (cmMof) {
+      cmMof.hidden = w.kind !== 'tse';
+      cmMof.onclick = w.kind === 'tse' ? function () { window.open(mofidWatchUrl(w.name), '_blank', 'noopener'); } : null;
+    }
     cmPaintHead(w);
     /* نسخهٔ ۸۱: تایم‌فریم‌های داخل‌روزی فقط برای رمزارزها؛ ردیفِ بازه‌ها در نمایِ داخل‌روزی جمع می‌شود */
     var rRow = $('#cmRes'); if (rRow) rRow.hidden = w.kind !== 'bp';
@@ -7150,7 +7224,9 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   var PRW = [5, 21, 63, 126, 252, 504, 756, 1008, 1260, 1512, 1764, 2016, 2268, 2520, 2772, 3024, 3276, 3528, 3780, 4032, 4284, 4536, 4788, 5040];
   var DATA = null, calExt = null, live = {}, xlive = {}, liveFix = {}, inited = false;
   var mine = {};                                   /* نسخهٔ ۹۷: فقط قلب‌های خودِ علی */
-  var view = { q: '', sec: -1, per: -1, sortCol: 5, sortDir: -1, champStk: false };   /* per: -1 = تغییر روز؛ ۰ تا ۲۳ = اندیسِ PER (نسخهٔ ۹۹ و ۱۰۳) */
+  /* view.trend (نسخهٔ ۱۱۰ — خواستهٔ علی): 'all' | 'dayup' | 'daydn' | 'm1dn' | 'm3dn' | 'm1m3dn'
+     view.list (نسخهٔ ۱۱۰): idِ واچ‌لیستِ انتخابی در فیلترِ «واچ‌لیست» یا null */
+  var view = { q: '', sec: -1, per: -1, sortCol: 5, sortDir: -1, champStk: false, trend: 'all', list: null };   /* per: -1 = تغییر روز؛ ۰ تا ۲۳ = اندیسِ PER (نسخهٔ ۹۹ و ۱۰۳) */
   view.champ = false;                                /* نسخهٔ ۲ فایلِ مستقل: فقط قهرمان‌های طلا و دلار */
   var champMap = {}, champStkMap = {}, FNDSNAP = null, scoresCache = null, ROWBYINS = null, port = [];   /* نسخهٔ ۱۰۴: champStkMap = قهرمانِ سهام */
   /* نسخهٔ ۱۰۱ — دادهٔ بنیادیِ کدال: سریِ صورت‌های مالی + وضعیتِ واسطهٔ محلی */
@@ -7203,8 +7279,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
 
   /* نسخهٔ ۹۸ — ستون‌ها: نماد | آخرین قیمت | بازدهیِ بازهٔ انتخابی | P/E | EPS | حجم روز | پیوند‌ها
      همهٔ بازه‌ها (تغییر روز، هفته، ماه، ۳ و ۶ ماهه، ۱ تا ۵ ساله، ۱۰ تا ۲۰ ساله) در «یک» ستون
-     با فیلترِ بازه (bnrPerSel) — به‌جای ۱۲ ستونِ عددی، جدولی جمع‌وجور */
-  var COLS = [['نماد',0],['آخرین قیمت',3],['بازدهی','per'],['P/E',17],['EPS',18],['حجم روز',19],['لینک‌ها',null]];
+     با فیلترِ بازه (bnrPerSel) — به‌جای ۱۲ ستونِ عددی، جدولی جمع‌وجور
+     نسخهٔ ۱۱۰ (خواستهٔ علی: «تب لینک ها را انتقال بده به بعد از تب تغییر روز») — ستونِ
+     «لینک‌ها» از انتهای جدول به درستِ بعد از ستونِ «تغییر روز/بازدهی» منتقل شد تا
+     بورس · کدال · زروان · مفید · دیده‌بان ★ بدونِ اسکرولِ افقی زیرِ چشم باشد */
+  var COLS = [['نماد',0],['آخرین قیمت',3],['بازدهی','per'],['لینک‌ها',null],['P/E',17],['EPS',18],['حجم روز',19]];
   function syncSortSel() {                          /* نسخهٔ ۹۸: همهٔ بازه‌ها یک گزینهٔ مرتب‌سازی دارند — «بازدهیِ بازهٔ انتخابی» */
     var v;
     if (view.sortCol === 'fav') v = 'fav';
@@ -7251,6 +7330,25 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       if (r._neype) continue;                         /* نسخهٔ ۹۷: P/E منفیِ زنده = پنهان */
       if (view.champ && !champMap[r[16]]) continue;   /* نسخهٔ ۲ فایلِ مستقل: فقط قهرمان‌های طلا و دلار */
       if (view.champStk && !champStkMap[r[16]]) continue;   /* نسخهٔ ۱۰۴: فقط قهرمان‌های سهام */
+      /* ── نسخهٔ ۱۱۰ — فیلترِ روند (خواستهٔ علی): فقط مثبت‌های روز / فقط منفی‌های روز /
+         سهم‌های منفی و اصلاحیِ یک و سه ماه گذشته. مبنای «روز» = تغییرِ امروز (همان ستونِ
+         «تغییر روز») و مبنای ۱/۳ ماه = بازه‌های «ماه» و «۳ ماهه» همان جدول (پایه‌های تعدیل‌شدهٔ
+         رسمی) — اگر دادهٔ بازه نباشد (سابقهٔ کم)، ردیف در آن فیلتر پنهان می‌شود تا چیزی
+         ساختگی نشان داده نشود. ── */
+      if (view.trend && view.trend !== 'all') {
+        var dv = (r._daily != null ? r._daily : r[5]);
+        var tr_ = (r._rets ? r._rets : r[6]) || [];
+        var v1 = tr_[1], v3 = tr_[2];
+        if (view.trend === 'dayup' && !(dv != null && dv > 0)) continue;
+        if (view.trend === 'daydn' && !(dv != null && dv < 0)) continue;
+        if (view.trend === 'm1dn' && !(v1 != null && v1 < 0)) continue;
+        if (view.trend === 'm3dn' && !(v3 != null && v3 < 0)) continue;
+        if (view.trend === 'm1m3dn' && !((v1 != null && v1 < 0) && (v3 != null && v3 < 0))) continue;
+      }
+      if (view.list) {                                /* نسخهٔ ۱۱۰: فقط نمادهای واچ‌لیستِ انتخابی */
+        var wl = WL.lists.filter(function (l) { return l.id === view.list; })[0];
+        if (!wl || !wl.ins[r[16]]) continue;
+      }
       if (view.sec >= 0 && r[1] !== view.sec) continue;
       if (q && nz(r[0]).indexOf(q) < 0 && nz(r[2]).indexOf(q) < 0) continue;
       out.push(r);
@@ -7285,6 +7383,12 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   function mofidUrl(r) {
     var is = isinLive[r[0]] || (DATA && DATA.isin && DATA.isin[r[0]]) || '';
     return is ? MOFID_BASE + 'symbol/' + encodeURIComponent(is) : MOFID_BASE;
+  }
+  /* نسخهٔ ۱۱۰ — نقشهٔ «نماد ← ISIN» برای بقیهٔ برنامه (کارت‌های «بازار در یک نگاه» و چارتِ
+     تمام‌صفحه): دکمهٔ ★ «افزودن به دیده‌بان مفید» در آن بخش‌ها از همین نقشه می‌خواند.
+     با قیمت‌های زنده هم تازه می‌شود. */
+  function shareIsin() {
+    try { window.__bnrIsin = Object.assign({}, (DATA && DATA.isin) || {}, isinLive); } catch (e) {}
   }
   /* ── نسخهٔ ۱۰۹ — شکارِ سهامِ ۱۰ سالِ آینده + رتبه‌های پنج‌گانه ──
      تغییرهای نسبت به ۱۰۸، بر پایهٔ بازخوردِ علی:
@@ -7619,7 +7723,135 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     if (ev.target && ev.target.closest && ev.target.closest('#noteCloseBtn')) noteClose();
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') { var sh = E('noteSheet'); if (sh && !sh.hidden) noteClose(); }
+    if (ev.key === 'Escape') { var sh = E('noteSheet'); if (sh && !sh.hidden) noteClose(); if (E('wlSheet') && !E('wlSheet').hidden) wlClose(); }
+  });
+
+  /* ═══ نسخهٔ ۱۱۰ — واچ‌لیست‌های چندگانه (خواستهٔ علی: «میخوام چند تا واچ لیست داشته باشم تا
+     بتونم هر نمادی را در دسته خودم مارک کنم») ═══
+     چند دستهٔ شخصی با نام و رنگِ خودش؛ هر نماد می‌تواند هم‌زمان در چند دسته باشد:
+       • دکمهٔ 🗂 کنارِ قلبِ هر ردیف → صفحه‌نمایشِ پایین با همهٔ دسته‌ها (روشن/خاموش با لمس)
+       • در همان صفحه: «لیستِ جدید»، تغییرِ نام (✎) و حذفِ لیست (✕) — حذفِ لیست، نمادها را نگه می‌دارد
+       • نقطه‌های رنگی کنارِ نامِ هر نماد = دسته‌هایی که آن نماد درشان است
+       • فیلترِ «واچ‌لیست» بالای جدول: فقط نمادهای دستهٔ انتخابی
+     همه‌چیز در localStorage (bnrListsV1) ذخیره می‌شود و با «پشتیبانِ گنجینه» جابه‌جا هم می‌شود. */
+  var WLKEY = 'bnrListsV1';
+  var WLC = ['#d9a400', '#2e9e6b', '#8e5cd9', '#e0731d', '#1188d4', '#c4425a', '#12a594', '#8a6a1f'];
+  var WL = { v: 1, lists: [] };
+  try { var _wl = JSON.parse(localStorage.getItem(WLKEY) || 'null'); if (_wl && Array.isArray(_wl.lists)) WL = _wl; } catch (e) {}
+  if (!WL.lists) WL.lists = [];
+  function wlSave() { try { localStorage.setItem(WLKEY, JSON.stringify(WL)); } catch (e) {} }
+  function wlUid() { return 'l' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
+  if (!WL.lists.length) { WL.lists.push({ id: wlUid(), name: 'لیست ۱', ins: {} }); wlSave(); }
+  function wlFind(id) { for (var i = 0; i < WL.lists.length; i++) if (WL.lists[i].id === id) return i; return -1; }
+  function wlColor(i) { return WLC[i % WLC.length]; }
+  function escAttr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function wlDotsHtml(ins) {
+    var h = '';
+    for (var i = 0; i < WL.lists.length; i++) {
+      if (!WL.lists[i].ins || !WL.lists[i].ins[ins]) continue;
+      h += '<i style="background:' + wlColor(i) + '" title="در واچ‌لیست: ' + escAttr(WL.lists[i].name) + '"></i>';
+    }
+    return h ? '<span class="wl-dots">' + h + '</span>' : '';
+  }
+  function wlBtn(r) {
+    return '<button class="wl-btn' + (wlDotsHtml(r[16]) ? ' has' : '') + '" data-ins="' + r[16] + '" type="button" title="واچ‌لیست‌ها — مارک کردنِ این نماد در دسته‌های خودت">🗂</button>' + wlDotsHtml(r[16]);
+  }
+  function wlOpen(ins) {
+    rowByIns();
+    var r = ROWBYINS[ins]; if (!r) return;
+    var sh = E('wlSheet'); if (!sh) return;
+    sh.setAttribute('data-ins', ins);
+    E('wlSym').textContent = r[0] + ' — ' + r[2];
+    wlPaint();
+    sh.hidden = false;
+  }
+  function wlClose() { var sh = E('wlSheet'); if (sh) sh.hidden = true; }
+  function wlPaint() {
+    var sh = E('wlSheet'); if (!sh) return;
+    var ins = sh.getAttribute('data-ins');
+    var rows = WL.lists.map(function (l, i) {
+      var on = l.ins && l.ins[ins];
+      return '<div class="wl-row">' +
+        '<button class="wl-chk' + (on ? ' on' : '') + '" data-wl="' + escAttr(l.id) + '" type="button" title="' + (on ? 'حذف از این لیست' : 'افزودن به این لیست') + '">' +
+        '<i style="background:' + wlColor(i) + '"></i><b>' + escAttr(l.name) + '</b>' + (on ? '<span class="wl-yes">✓ نماد این‌جاست</span>' : '') +
+        '<span class="wl-n">' + faN(Object.keys(l.ins || {}).length) + ' نماد</span></button>' +
+        '<button class="wl-ren" data-wl="' + escAttr(l.id) + '" type="button" title="تغییرِ نامِ لیست">✎</button>' +
+        '<button class="wl-del" data-wl="' + escAttr(l.id) + '" type="button" title="حذفِ کلِ لیست (نمادهای دیگر دست نمی‌خورد)">✕</button>' +
+        '</div>';
+    }).join('');
+    E('wlRows').innerHTML = rows || '<p class="wl-empty">هنوز لیستی نداری — با کادرِ پایین یکی بساز.</p>';
+  }
+  function wlToggle(id, ins) {
+    var i = wlFind(id); if (i < 0) return;
+    var l = WL.lists[i];
+    if (!l.ins) l.ins = {};
+    if (l.ins[ins]) delete l.ins[ins]; else l.ins[ins] = 1;
+    wlSave(); wlPaint(); wlRefreshRow(ins); wlFillFilter();
+  }
+  function wlCreate(name) {
+    name = String(name || '').replace(/^\s+|\s+$/g, '').slice(0, 40);
+    if (!name) { wlNewInputFocus(); return; }
+    WL.lists.push({ id: wlUid(), name: name, ins: {} });
+    wlSave();
+    E('wlNewName').value = '';
+    wlPaint(); wlFillFilter();
+    wlNewInputFocus();
+  }
+  function wlRename(id) {
+    var i = wlFind(id); if (i < 0) return;
+    var nn = prompt('نامِ تازهٔ لیست:', WL.lists[i].name);
+    if (nn == null) return;
+    nn = nn.replace(/^\s+|\s+$/g, '').slice(0, 40);
+    if (!nn) return;
+    WL.lists[i].name = nn;
+    wlSave(); wlPaint(); wlFillFilter();
+  }
+  function wlDelete(id) {
+    var i = wlFind(id); if (i < 0) return;
+    if (!confirm('لیستِ «' + WL.lists[i].name + '» حذف شود؟ (نمادهایش دست نمی‌خورند)')) return;
+    WL.lists.splice(i, 1);
+    if (view.list === id) { view.list = null; E('bnrListSel').value = ''; render(); }
+    wlSave(); wlPaint(); wlFillFilter();
+  }
+  function wlRefreshRow(ins) {                       /* نقاشیِ سبکِ فقطِ همان ردیف — مثلِ قلبِ پاسخ‌گو */
+    var el = rowEl[ins];
+    if (!el) return;
+    var d = el.querySelector('.wl-dots'), b = el.querySelector('.wl-btn');
+    if (d) d.remove();
+    if (b) { b.classList.toggle('has', !!wlDotsHtml(ins)); b.insertAdjacentHTML('afterend', wlDotsHtml(ins)); }
+    if (view.list) render();                          /* اگر فیلترِ لیست فعال است، جدول باید کامل شود */
+  }
+  function wlFillFilter() {                          /* گزینه‌های فیلترِ «واچ‌لیست» همیشه با لیست‌ها یکی است */
+    var sel = E('bnrListSel'); if (!sel) return;
+    var cur = view.list || '';
+    sel.innerHTML = '';
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'واچ‌لیست: همه'; sel.appendChild(o0);
+    WL.lists.forEach(function (l) {
+      var op = document.createElement('option'); op.value = l.id; op.textContent = 'واچ‌لیست: ' + l.name + ' (' + Object.keys(l.ins || {}).length + ')';
+      sel.appendChild(op);
+    });
+    sel.value = WL.lists.some(function (l) { return l.id === cur; }) ? cur : '';
+    if (!sel.value) view.list = null;
+  }
+  function wlNewInputFocus() { try { E('wlNewName').focus(); } catch (e) {} }
+  document.addEventListener('keydown', function (ev) {   /* Enter در کادرِ «لیستِ جدید» = ساختن */
+    var t = ev.target;
+    if (t && t.id === 'wlNewName' && ev.key === 'Enter') { ev.preventDefault(); wlCreate(t.value); }
+  });
+  document.addEventListener('click', function (ev) {
+    var sh = E('wlSheet');
+    var b = ev.target && ev.target.closest ? ev.target.closest('button.wl-btn') : null;
+    if (b) { wlOpen(b.getAttribute('data-ins')); return; }
+    if (!sh || sh.hidden) return;
+    var chk = ev.target && ev.target.closest ? ev.target.closest('button.wl-chk') : null;
+    if (chk) { wlToggle(chk.getAttribute('data-wl'), sh.getAttribute('data-ins')); return; }
+    var ren = ev.target && ev.target.closest ? ev.target.closest('button.wl-ren') : null;
+    if (ren) { wlRename(ren.getAttribute('data-wl')); return; }
+    var del = ev.target && ev.target.closest ? ev.target.closest('button.wl-del') : null;
+    if (del) { wlDelete(del.getAttribute('data-wl')); return; }
+    if (ev.target && ev.target.closest && ev.target.closest('#wlNewBtn')) { wlCreate(E('wlNewName').value); return; }
+    if (ev.target && ev.target.closest && ev.target.closest('#wlNewName')) return;
+    if (ev.target && ev.target.closest && ev.target.closest('#wlCloseBtn')) { wlClose(); return; }
   });
 
   function linksHtml(r) {
@@ -7632,6 +7864,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
            '<a target="_blank" rel="noopener" href="https://codal.ir/ReportList.aspx?search&Symbol=' + sym + '&PageSize=20&LetterType=-1" title="اطلاعیه‌ها و صورت‌های مالی در کدال">کدال</a>' +
            '<a target="_blank" rel="noopener" href="https://zarvanfund.ir/s/' + sym + '" title="صفحهٔ همین نماد در زروان‌فاند (نسخهٔ ۱۰۷: لینکِ مستقیمِ نماد)">زروان</a>' +
            '<a target="_blank" rel="noopener" href="' + mofidUrl(r) + '" title="اطلاعاتِ همین نماد در مفید آنلاینِ موبایل">مفید</a>' +
+           /* نسخهٔ ۱۱۰ (خواستهٔ علی: «هر جا نام نمادی هست گزینه‌ای برای افزودن به دیده‌بان آنلاین پلاس مفید»):
+              مفید برای دیده‌بانش لینکِ عمومیِ «افزودنِ خودکار» ندارد (دیده‌بان پشتِ لاگینِ حسابِ مفید است)،
+              پس این پیوند همان صفحهٔ نماد را در مفید باز می‌کند — همان‌جا دکمهٔ ★ خودِ سامانه، نماد را
+              به دیده‌بانِ حسابِ تو می‌گذارد؛ یک لمس بعد از باز شدن صفحه. */
+           '<a target="_blank" rel="noopener" href="' + mofidUrl(r) + '" title="افزودن به دیده‌بان مفید: صفحهٔ نماد در مفید باز می‌شود؛ همان‌جا دکمهٔ ★ (افزودن به دیده‌بان) را بزن">دیده‌بان ★</a>' +
            noteBtn(r);
   }
   function rowHtml(r, pinned) {
@@ -7640,6 +7877,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var h = '<tr data-ins="' + r[16] + '"' + (pinned ? ' class="xrow"' : '') + '><td class="sym">';
     if (r[15] === 0) {
       h += '<button class="hf' + (isFav(r) ? ' on' : '') + '" data-ins="' + r[16] + '" title="افزودن / حذف از مورد علاقه‌ها">' + (isFav(r) ? '♥' : '♡') + '</button>';
+      h += wlBtn(r);                                  /* نسخهٔ ۱۱۰: واچ‌لیست‌های چندگانه — مارک کردن در دسته‌های خودت */
     } else {
       h += '<span class="xtag" title="برای مقایسه با نمادها — همان کارت‌های طلا و دلارِ «بازار در یک نگاه»">طلا و ارز</span>';
     }
@@ -7664,10 +7902,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         h += '<td class="' + heat(v) + '">' + pct(v) + '</td>';
       }
     }
+    /* نسخهٔ ۱۱۰: ستونِ «لینک‌ها» به بعد از ستونِ «تغییر روز» منتقل شد (خواستهٔ علی) */
+    h += '<td class="lnk">' + linksHtml(r) + '</td>';
     h += '<td class="fnd">' + ((r._pe != null ? r._pe : r[12]) != null ? num(r._pe != null ? r._pe : r[12], 1) : '—') + '</td>';
     h += '<td class="fnd">' + ((r._eps != null ? r._eps : r[13]) != null ? num(r._eps != null ? r._eps : r[13], 0) : '—') + '</td>';
     h += '<td class="fnd">' + ((r._vol != null ? r._vol : r[14]) != null ? num(Math.round((r._vol != null ? r._vol : r[14]) / 1e5) / 10, 1) : '—') + '</td>';
-    h += '<td class="lnk">' + linksHtml(r) + '</td>';
     return h + '</tr>';
   }
   var rowEl = {};                                   /* نسخهٔ ۹۸: نقشهٔ «کدِ نماد ← ردیف» برای به‌روزرسانیِ بی‌درنگِ قلب */
@@ -7744,6 +7983,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     computeChamps(); computeStkChamps();   /* نسخهٔ ۱۰۴ */
   }
 
+  function bnrSessionLabel() {   /* نسخهٔ ۱۱۰: برچسبِ وضعیتِ جلسهٔ معاملاتی — سهم ۹–۱۲:۳۰، صندوق‌های طلا ۱۲–۱۸ */
+    var d = new Date();
+    try { d = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Tehran' })); } catch (e) {}
+    var wd = d.getDay();
+    if (wd === 4 || wd === 5) return 'بازار تعطیل است — نمایشِ آخرین معاملهٔ آخرین جلسه';
+    var m = d.getHours() * 60 + d.getMinutes();
+    if (m >= 8 * 60 + 45 && m <= 12 * 60 + 30) return 'جلسهٔ سهام در جریان است (۹–۱۲:۳۰) — نمایش بر پایهٔ آخرین معامله';
+    if (m >= 11 * 60 + 55 && m <= 18 * 60 + 5) return 'جلسهٔ صندوق‌های طلا در جریان است (۱۲–۱۸) — نمایش بر پایهٔ آخرین معامله';
+    return 'جلسهٔ معاملاتی بسته است — نمایشِ آخرین معاملهٔ ثبت‌شده';
+  }
   async function refreshLive(manual) {
     var btn = E('bnrRefresh'); btn.disabled = true;
     var st = E('bnrLive'), dot = E('bnrDot');
@@ -7791,6 +8040,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       live = {};
       if (DATA.snap && DATA.snap.p) { for (var k2 in DATA.snap.p) { var sp2 = DATA.snap.p[k2]; live[k2] = { PriceLast: sp2[0], PriceClose: sp2[0], PriceYesterday: sp2[1] }; } }
     }
+    shareIsin();   /* نسخهٔ ۱۱۰: نقشهٔ ISIN برای دکمهٔ ★ دیده‌بانِ مفیدِ کارت‌ها و چارت */
     var flagged = [];
     rows.forEach(function (r) {
       var L = live[r[0]]; if (!L) return;
@@ -7823,16 +8073,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var dd = maxDate || ((calExt && calExt[0]) || 0);
     if (nLive && gotAny) {
       dot.className = 'bnr-dot on';
-      st.textContent = 'قیمت‌های زنده فعال — ' + FA.format(nLive) + ' نماد' + (gotX ? ' + طلا و دلار از TGJU' : '') + (maxTime ? ' — ساعت ' + tStr(maxTime) : '') + (dd ? ' — ' + jStr(dd) : '');
+      st.textContent = 'قیمت‌های زنده فعال — ' + FA.format(nLive) + ' نماد' + (gotX ? ' + طلا و دلار از TGJU' : '') + (maxTime ? ' — ساعت ' + tStr(maxTime) : '') + (dd ? ' — ' + jStr(dd) : '') + ' — ' + bnrSessionLabel();
     } else if (gotX) {
       dot.className = 'bnr-dot off';
-      st.textContent = 'طلا و دلار از TGJU تازه شد — قیمتِ نمادها از زروان‌فاند نیامد؛ دادهٔ تاریخی: ' + jStr(DATA.lastD || DATA.day0);
+      st.textContent = 'طلا و دلار از TGJU تازه شد — قیمتِ نمادها از زروان‌فاند نیامد؛ دادهٔ تاریخی: ' + jStr(DATA.lastD || DATA.day0) + ' — ' + bnrSessionLabel();
     } else if (nLive) {
       dot.className = 'bnr-dot off';
-      st.textContent = 'بدون اینترنت — قیمت‌های ذخیره‌شدهٔ ' + jStr(DATA.snap ? DATA.snap.d : (DATA.lastD || DATA.day0)) + ' — ' + FA.format(nLive) + ' نماد';
+      st.textContent = 'بدون اینترنت — قیمت‌های ذخیره‌شدهٔ ' + jStr(DATA.snap ? DATA.snap.d : (DATA.lastD || DATA.day0)) + ' — ' + FA.format(nLive) + ' نماد — ' + bnrSessionLabel();
     } else {
       dot.className = 'bnr-dot off';
-      st.textContent = 'اتصال به زروان‌فاند نشد — دادهٔ تاریخی: ' + jStr(DATA.lastD || DATA.day0);
+      st.textContent = 'اتصال به زروان‌فاند نشد — دادهٔ تاریخی: ' + jStr(DATA.lastD || DATA.day0) + ' — ' + bnrSessionLabel();
     }
     btn.disabled = false;
     render();
@@ -7849,6 +8099,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       var txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
       DATA = JSON.parse(txt);
     } catch (e) { st.textContent = 'خطا در باز کردن داده‌های جدول'; return; }
+    shareIsin();   /* نسخهٔ ۱۱۰: نقشهٔ ISIN نمادها همین اول در دسترسِ دکمهٔ ★ دیده‌بانِ مفید باشد */
     calExt = DATA.calendar.slice();
     await loadFnd();   /* نسخهٔ ۲: عکسِ بنیادیِ داخلِ فایل */
     await czInitLoad();   /* نسخهٔ ۱۰۱: دادهٔ صورت‌های مالیِ کدال — عکسِ داخلِ فایل + ذخیرهٔ مرورگر */
@@ -7884,6 +8135,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       syncSortSel();
       render();
     };
+    /* ── نسخهٔ ۱۱۰ — فیلترِ روند (خواستهٔ علی): مثبت‌ها و منفی‌هایِ روز + اصلاحیِ ۱ و ۳ ماه ── */
+    var tsel = E('bnrTrendSel');
+    [['all','روند: همهٔ نمادها'],['dayup','فقط مثبت‌های روز'],['daydn','فقط منفی‌های روز'],
+     ['m1dn','اصلاحی: منفی در ۱ ماه گذشته'],['m3dn','اصلاحی: منفی در ۳ ماه گذشته'],['m1m3dn','منفی در هر دو ۱ و ۳ ماه']]
+      .forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; tsel.appendChild(op); });
+    tsel.value = 'all';
+    tsel.onchange = function () { view.trend = tsel.value; render(); };
+    /* ── نسخهٔ ۱۱۰ — فیلترِ واچ‌لیست (خواستهٔ علی): فقط نمادهای دستهٔ انتخابی ── */
+    wlFillFilter();
+    E('bnrListSel').onchange = function () { view.list = this.value || null; render(); };
     ss.onchange = function () {
       var v = ss.value;
       if (v === 'fav') { view.sortCol = 'fav'; view.sortDir = 1; }
@@ -7916,15 +8177,23 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     /* ── نسخهٔ ۱۰۵: وقتی بازارِ بورسِ تهران باز است، قیمت‌ها هر یک دقیقه خودکار بروز می‌شوند.
        ساعتِ بازار به وقتِ تهران: شنبه تا چهارشنبه ۸:۴۵ تا ۱۲:۳۰، پنجشنبه ۸:۴۵ تا ۱۲:۰۰، جمعه تعطیل.
        اگر تب پنهان باشد کاری نمی‌کند و با برگشتنِ تب، در تیکِ بعدی بروز می‌کند. دکمهٔ «بروزرسانی»
-       همچنان دستی در هر ساعتی کار می‌کند. ── */
+       همچنان دستی در هر ساعتی کار می‌کند.
+       ── نسخهٔ ۱۱۰ (خواستهٔ علی): «ساعت کاری سهام از ۹ تا ۱۲۳۰ و صندوق های طلا از ۱۲ تا ۱۸ هست
+       میخوام قیمت های روز جاری برابر این ساعت ها دقیق بر اساس آخرین معامله نمایش داده بشن» —
+       به‌روزرسانیِ خودکار حالا «اتحادِ دو جلسه» است: جلسهٔ سهام (۸:۴۵–۱۲:۳۵) و جلسهٔ صندوق‌های
+       طلا (۱۱:۵۵–۱۸:۰۵)؛ یعنی بعد از بسته‌شدنِ سهام در ۱۲:۳۰، تازه‌سازیِ هر یک‌دقیقه برای
+       صندوق‌های طلا ادامه پیدا می‌کند (تا ۱۸:۰۰). سهام بعد از بسته‌شدنِ جلسه‌شان همان
+       «آخرین معاملهٔ» قطعیِ روز را نشان می‌دهند — عدد دیگر تغییر نمی‌کند چون معامله‌ای نیست.
+       روزها: شنبه تا چهارشنبه؛ پنجشنبه و جمعه کلِ بازار تعطیل است. ── */
     function marketOpenNow() {
       var d = new Date();
       try { d = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Tehran' })); } catch (e) { /* وقتِ دستگاه */ }
       var wd = d.getDay();                                  /* ۵=جمعه، ۴=پنجشنبه، ۶=شنبه */
-      if (wd === 5) return false;
+      if (wd === 5 || wd === 4) return false;
       var m = d.getHours() * 60 + d.getMinutes();
-      var end = (wd === 4) ? 12 * 60 + 2 : 12 * 60 + 32;
-      return m >= 8 * 60 + 45 && m <= end;
+      var stock = m >= 8 * 60 + 45 && m <= 12 * 60 + 35;        /* جلسهٔ سهام: ۸:۴۵–۱۲:۳۵ (حاشیهٔ چنددقیقه‌ای) */
+      var gold  = m >= 11 * 60 + 55 && m <= 18 * 60 + 5;        /* جلسهٔ صندوق‌های طلا: ۱۱:۵۵–۱۸:۰۵ */
+      return stock || gold;
     }
     setInterval(function () {
       if (document.hidden || !marketOpenNow()) return;
@@ -8192,7 +8461,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       ['غربالِ اولیه', 'از ۱۰۰ — چهار جزءِ گذشته'],
       ['P/E', 'عکسِ ' + (FNDSNAP ? FNDSNAP.jd : '—')], ['EPS', 'ریال'],
       ['حاشیهٔ سود', 'سودِ هر سهم ÷ فروشِ هر سهم'], ['هشدارها', null],
-      ['لینک‌ها', 'بورس · کدال · زروان‌فاند · مفید — نسخهٔ ۱۰۴'], ['عملیات', null]];
+      ['لینک‌ها', 'بورس · کدال · زروان‌فاند · مفید · دیده‌بان ★'], ['عملیات', null]];
     hs.forEach(function (cd) {
       var th = document.createElement('th');
       th.innerHTML = cd[0] + (cd[1] ? '<span class="sm">' + cd[1] + '</span>' : '');
@@ -8327,7 +8596,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<span class="sc" title="امتیازِ بنیادیِ نرمال‌شده: مجموعِ نقاطِ اجزایِ داده‌دار ÷ وزنِ همان اجزا — اجزایِ بی‌داده هیچ امتیازی نمی‌گیرند">' + num(o.fnd.norm, 0) + '<i class="cov">پوشش ' + num(o.fnd.w, 0) + '٪</i></span>' +
         '<span class="why">' + (wn.length ? '<span class="wrn-chip ' + wn[0][0] + '" title="' + wn.map(function (w) { return w[1] + ': ' + w[2]; }).join(' | ') + '">' + faN(wn.length) + ' هشدار</span> ' : '') + why.join(' · ') + '</span>' +
         '<button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inPort ? 'در سبد ✓' : 'به سبد +') + '</button>' +
-        rankStrip(r[16]) + '<span class="cl" title="لینک‌های همین نماد: بورس (TSETMC) · کدال · زروان‌فاند · مفید">' + (r[15] === 0 ? linksHtml(r) : '') + '</span></div>';
+        rankStrip(r[16]) + '<span class="cl" title="لینک‌های همین نماد: بورس (TSETMC) · کدال · زروان‌فاند · مفید · دیده‌بان ★ مفید">' + (r[15] === 0 ? linksHtml(r) : '') + '</span></div>';
     });
     E('fndTop').innerHTML = h || '<div class="fnd-card">هنوز نمادی واجدِ رتبه‌بندی نیست</div>';
     renderPeer();
@@ -8472,7 +8741,9 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var h = '', wsum = port.reduce(function (a, p) { return a + (p.w || 0); }, 0);
     port.forEach(function (p) {
       var r = ROWBYINS[p.ins];
-      h += '<tr data-ins="' + p.ins + '"><td class="sym">' + r[0] + '<span class="nm">' + r[2] + '</span>' + noteBtn(r) + '</td>' +
+      /* نسخهٔ ۱۱۰: پیوندِ «دیده‌بان ★» مفید — همان قراردادِ جدول‌ها: صفحهٔ نماد در مفید باز می‌شود؛ همان‌جا ★ را بزن */
+      h += '<tr data-ins="' + p.ins + '"><td class="sym">' + r[0] + '<span class="nm">' + r[2] + '</span>' + noteBtn(r) +
+        '<span class="cl"><a target="_blank" rel="noopener" href="' + mofidUrl(r) + '" title="افزودن به دیده‌بان مفید — صفحهٔ نماد در مفید؛ همان‌جا دکمهٔ ★ را بزن">دیده‌بان ★</a></span></td>' +
         '<td class="gp2">' + DATA.sectors[r[1]] + '</td>' +
         '<td class="w"><button class="wbtn" data-ins="' + p.ins + '" data-d="-1" type="button" title="یک درصد کم کن">−</button>' +
         '<input type="number" min="0" max="100" step="0.5" value="' + (Math.round((p.w || 0) * 10) / 10) + '" data-ins="' + p.ins + '">' +
@@ -8863,6 +9134,78 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     });
   }
 
+  /* ═══ نسخهٔ ۱۱۰ — گنجینه: پشتیبان و بازگردانی (خواستهٔ علی: «فایل مثل یک گنجینه برای سالهای طولانی») ═══
+     همهٔ داده‌های انباشتهٔ این دستگاه — صورت‌های مالیِ کدالِ استخراج‌شده، یادداشتِ نمادها،
+     واچ‌لیست‌های چندگانه، مورد علاقه‌ها و سازندهٔ سبد — در یک فایلِ JSON ذخیره می‌شود؛
+     با بازگردانی، داده‌های دستگاهِ تازه با پشتیبان «کامل» می‌شود (دادهٔ موجود دست نمی‌خورد) —
+     پس سال‌ها داده از بین نمی‌رود و بینِ موبایل و کامپیوتر جابه‌جا می‌شود. */
+  var GANZ_KEYS = ['bazCodalV1', 'bnrNotesV1', 'bnrListsV1', 'bnrFav2', 'bazPortV1'];
+  function ganzinehBackup() {
+    var bak = { v: 1, app: 'mezkar-ali', made: new Date().toISOString(), data: {} };
+    GANZ_KEYS.forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v) bak.data[k] = v; } catch (e) {}
+    });
+    var nCz = 0, nNo = 0, nLi = 0;
+    try { nCz = Object.keys((JSON.parse(bak.data.bazCodalV1 || '{}') || {}).s || {}).length; } catch (e) {}
+    try { nNo = Object.keys(JSON.parse(bak.data.bnrNotesV1 || '{}') || {}).length; } catch (e) {}
+    try { nLi = ((JSON.parse(bak.data.bnrListsV1 || 'null') || {}).lists || []).length; } catch (e) {}
+    var blob = new Blob([JSON.stringify(bak)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ganzineh-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    var prog = E('czProg');
+    if (prog) { prog.hidden = false; prog.textContent = 'پشتیبانِ گنجینه دانلود شد — کدال: ' + faN(nCz) + ' نماد · یادداشت: ' + faN(nNo) + ' · واچ‌لیست: ' + faN(nLi); setTimeout(function () { prog.hidden = true; }, 6000); }
+  }
+  function ganzinehRestore(file) {
+    file.text().then(function (t) { return JSON.parse(t); }).then(function (j) {
+      if (!j || !j.data || typeof j.data !== 'object') throw new Error('فایلِ پشتیبانِ نامعتبر است');
+      var done = 0, czDone = Promise.resolve();
+      /* صورت‌های مالیِ کدال: ادغام با دادهٔ موجود — هیچ نمادِ داده‌داری از بین نمی‌رود */
+      if (j.data.bazCodalV1) {
+        czDone = czDone.then(function () {
+          var inc = JSON.parse(j.data.bazCodalV1);
+          if (inc && inc.s && typeof inc.s === 'object') {
+            for (var k in inc.s) CZLS.s[k] = inc.s[k];
+            CZLS.n = Object.keys(CZLS.s).length;
+            if (inc.jd && (!CZLS.jd || String(inc.jd) > String(CZLS.jd))) { CZLS.jd = inc.jd; CZLS.t = inc.t || CZLS.t; }
+            CZLS.src = 'import';
+            czSaveLS();
+            done++;
+          }
+          return czInitLoad();
+        });
+      }
+      /* یادداشت‌ها، واچ‌لیست‌ها، علاقه‌ها و سبد: ادغامِ ساده */
+      try {
+        if (j.data.bnrNotesV1) { var no = JSON.parse(j.data.bnrNotesV1); for (var a in no) NOTES[a] = no[a]; noteSave(); done++; }
+        if (j.data.bnrListsV1) {
+          var wl = JSON.parse(j.data.bnrListsV1);
+          if (wl && Array.isArray(wl.lists)) {
+            wl.lists.forEach(function (l) {
+              if (!l || !l.id || !l.name) return;
+              var i = wlFind(l.id);
+              if (i < 0) { WL.lists.push({ id: l.id, name: l.name, ins: l.ins || {} }); }
+              else { WL.lists[i].name = WL.lists[i].name || l.name; WL.lists[i].ins = Object.assign({}, WL.lists[i].ins, l.ins || {}); }
+            });
+            wlSave(); wlFillFilter(); done++;
+          }
+        }
+        if (j.data.bnrFav2) { (JSON.parse(j.data.bnrFav2) || []).forEach(function (x) { mine[x] = 1; }); try { localStorage.setItem('bnrFav2', JSON.stringify(Object.keys(mine))); } catch (e2) {} done++; }
+        if (j.data.bazPortV1) { try { localStorage.setItem('bazPortV1', j.data.bazPortV1); } catch (e3) {} portLoad(); done++; }
+      } catch (e4) {}
+      return czDone.then(function () {
+        render(); renderExtras();
+        var prog = E('czProg');
+        if (prog) { prog.hidden = false; prog.textContent = 'گنجینه بازگردانی شد — کدال: ' + faN(Object.keys(CZ.s).length) + ' نماد · ' + faN(done) + ' بخش؛ جدول‌ها تازه شدند'; setTimeout(function () { prog.hidden = true; }, 6000); }
+      });
+    }).catch(function (e) {
+      var prog = E('czProg');
+      if (prog) { prog.hidden = false; prog.textContent = 'خطا در بازگردانی: ' + (e && e.message ? e.message : 'فایلِ نامعتبر'); setTimeout(function () { prog.hidden = true; }, 5000); }
+    });
+  }
+
   /* ── زبانه‌ها و سیم‌کشی ── */
   function showTab(id) {
     ['hist', 'fnd', 'port', 'shkar'].forEach(function (t) {
@@ -9044,6 +9387,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       cib.onclick = function () { cf.click(); };
       cf.onchange = function () { if (cf.files && cf.files[0]) czImportFile(cf.files[0]); cf.value = ''; };
     }
+    /* ── نسخهٔ ۱۱۰ — گنجینه: پشتیبان و بازگردانیِ همهٔ داده‌های انباشتهٔ دستگاه ──
+       (خواستهٔ علی: «میخوام این فایل مثل یک گنجینه برای سالهای طولانی هر چیزی از صورت های مالی
+       و گزارش شرکتها از گذشته و آینده در آن ذخیره بشه») — صورت‌های مالیِ کدال، یادداشت‌ها،
+       واچ‌لیست‌ها، علاقه‌ها و سبد، همه در یک فایلِ JSON قابلِ نگهداری و جابه‌جایی. */
+    var cbb = E('czBakBtn'), crs = E('czResBtn'), cbf = E('czBakFile');
+    if (cbb) cbb.onclick = ganzinehBackup;
+    if (crs && cbf) {
+      crs.onclick = function () { cbf.click(); };
+      cbf.onchange = function () { if (cbf.files && cbf.files[0]) ganzinehRestore(cbf.files[0]); cbf.value = ''; };
+    }
     setTimeout(function () { czPing(); }, 1500);
   }
 
@@ -9061,6 +9414,13 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
   <div class="note-head"><b id="noteSym"></b><button id="noteCloseBtn" type="button" title="بستن">✕</button></div>
   <textarea id="noteTxt" placeholder="یادداشتت برای این نماد — مثلاً «برای خریدِ پله‌ای خوب است» یا «سهمِ مادر، بی‌حوصله»…"></textarea>
   <div class="note-acts"><button id="noteSave" class="bnr-btn on" type="button">ذخیره</button><button id="noteDel" class="bnr-btn" type="button">حذفِ یادداشت</button></div>
+</div>
+<!-- ═══ نسخهٔ ۱۱۰ — صفحه‌نمایشِ واچ‌لیست‌ها: مارک کردنِ هر نماد در دسته‌های شخصی ═══ -->
+<div id="wlSheet" hidden title="واچ‌لیست‌ها">
+  <div class="note-head"><b id="wlSym"></b><button id="wlCloseBtn" type="button" title="بستن">✕</button></div>
+  <div id="wlRows"></div>
+  <div class="wl-newrow"><input id="wlNewName" type="text" maxlength="40" placeholder="نامِ دستهٔ تازه… مثلاً «خریدِ تیر» یا «صنعتی‌ها»"><button id="wlNewBtn" class="bnr-btn on" type="button">لیستِ جدید</button></div>
+  <p class="wl-hint">هر نماد می‌تواند هم‌زمان در چند لیست باشد؛ نقطه‌های رنگی کنارِ نامِ نمادها نشانِ لیست‌هاست و فیلترِ «واچ‌لیست» بالای جدول فقط نمادهای دستهٔ انتخابی را می‌گذارد.</p>
 </div>
 </body>
 </html>
