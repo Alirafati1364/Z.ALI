@@ -1975,6 +1975,41 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
 #slimSheet .wl-hint{font-size:10px;color:var(--muted);line-height:1.9;margin:8px 0 0}
 #slimSheet #slimStatus{color:var(--ink);font-weight:700}
 </style>
+<style id="v118">
+/* ═══ نسخهٔ ۱۱۸ — هشت اصلاحِ خواستهٔ علی ═══ */
+/* ۲) سربرگِ ثابتِ جدول‌ها موقعِ اسکرول — P/E و EPS و… تا آخرِ فهرست دیده می‌شوند */
+.bnr-scroll table thead th{position:sticky;top:0;z-index:4;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 2px 5px rgb(0 0 0 / .07)}
+#bnrSec .bnr-scroll,#fndSec .bnr-scroll,#portSec .bnr-scroll{-webkit-overflow-scrolling:touch}
+@media (max-width:800px){
+  /* روی گوشی جعبهٔ جدول محدود می‌شود تا سربرگ واقعاً بچسبد */
+  #bnrSec .bnr-scroll,#fndSec .bnr-scroll,#portSec .bnr-scroll{max-height:70vh;max-height:70svh}
+}
+/* ۳ و ۴) کارتِ ۲۰ نمادِ برتر: فقط رتبه، نماد، گروه، امتیاز و یادداشت */
+#fndSec .fnd-card button.nb-btn,#portSec .fnd-card button.nb-btn{flex:none;margin:0;font-size:9px;padding:2px 8px;border-radius:999px;max-width:92px}
+@media (max-width:700px){
+  #fndSec .fnd-card button.nb-btn,#portSec .fnd-card button.nb-btn{font-size:9px;padding:2px 8px}
+}
+/* ۶) جستجوی تحلیلِ بنیادی روی گوشی: هم‌اندازهٔ بقیهٔ فیلترها — دیگر تمام‌عرض و کش‌آمده نیست */
+@media (max-width:700px){
+  #fndSec .bnr-ctl .ctl.wide{grid-column:auto;align-self:start;min-height:0}
+  #fndSec .bnr-ctl .ctl.wide input[type=text]{flex:0 0 auto;height:32px;min-height:30px;max-height:40px}
+  #fndSec .bnr-ctl input[type=text]{flex:0 0 auto;min-height:30px;max-height:40px}
+}
+/* ۷) ۷ سهمِ برتر: خطِ لینک‌ها حذف شد — فقط یادداشت در یک خطِ باریک */
+.sk-card .cl{margin-top:5px;padding-top:5px}
+/* ۸) یادداشت در ۱۵ بررسی‌شده و ۳۰ نامزدِ غربال */
+.sk-mini .sk-acts .cl button.nb-btn,.sk-tb td.lnk button.nb-btn{display:inline-flex;align-items:center;font-size:9.5px;line-height:1;padding:2px 7px;margin:0;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--muted);white-space:nowrap;cursor:pointer;font-family:inherit}
+.sk-mini .sk-acts .cl button.nb-btn.has,.sk-tb td.lnk button.nb-btn.has{border-style:solid;border-color:hsl(42 90% 55%);color:hsl(35 95% 38%);background:hsl(42 92% 55% / .12)}
+[data-theme="dark"] .sk-mini .sk-acts .cl button.nb-btn.has,[data-theme="dark"] .sk-tb td.lnk button.nb-btn.has{color:hsl(42 95% 68%)}
+@media (max-width:700px){
+  .sk-mini .sk-acts .cl button.nb-btn,.sk-tb td.lnk button.nb-btn{font-size:10px;padding:4px 9px;border-radius:8px}
+}
+/* ۱) روانیِ رندر: کارت‌هایِ دور از دید سنگین‌سازی نمی‌شوند */
+.fnd-card,.sk-card,.sk-mini{content-visibility:auto;contain-intrinsic-size:auto 54px}
+/* دکمهٔ «نمایشِ همهٔ …» تهِ جدول‌ها */
+.showall-row td{text-align:center;padding:10px 4px!important;border-top:1px dashed var(--line);background:var(--surface)}
+.showall-row .bnr-btn{min-width:220px;justify-content:center}
+</style>
 </head>
 
 <body>
@@ -2394,6 +2429,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       <p><b>نسخهٔ ۱۱۵ — سبک‌سازیِ فایل (خواستهٔ علی): «برای سبک شدن فایل…».</b> <b>۱) صندوق‌ها:</b> از ۲۲۰ صندوقِ قابلِ معامله فقط <b>۴۳ صندوقِ کالایی</b> (طلا، نقره، زعفران — همهٔ «صندوق س.کالای …» و پشتوانه‌های طلا مثلِ عیار، طلا، کهربا، مثقال، گنج، گلدا، جام طلا، قیراط، سافرون، مروارید و…) و <b>صندوق‌های اهرمی</b> (اهرم، نارنج، جهش، توان، موج، شتاب، بیدار، دوایکس، پیشران) ماندند؛ ۱۷۷ صندوقِ سهامی/شاخصی/بخشی/درآمدِ ثابت/املاک/درصندوق حذف شد. <b>۲) گروه‌ها:</b> شش گروهِ «سلامت انسان و مددکاری اجتماعی، هتل و رستوران، انتشار چاپ و تکثیر، محصولات کاغذی، محصولات چوبی، منسوجات» کامل حذف شدند (۱۵ شرکت). <b>۳) زراعتِ خالی:</b> آن گروهی که در فهرستِ گروه‌ها خالی دیده می‌شد، در واقعِ پیامِ «گروهِ تکراریِ زراعت» بود که فقط ردیف‌های طلا و دلار در آن نشسته بود — این تکرار حذف شد و طلا و دلار گروهِ اختصاصیِ خودشان («طلا و دلار — لنگرهای مقایسه») را گرفتند؛ زراعتِ واقعی با ۱۸ شرکتِ کشاورزی سرِ جایش ماند. <b>۴) حجم:</b> دادهٔ صورت‌های مالی و بنیادیِ نمادهایِ حذف‌شده هم از بسته‌های داخلِ فایل پاک شد تا فایل واقعاً سبک شود؛ هیچ کارکردی کم نشده — نمادهایی که کد به آن‌ها ارجاعِ ثابت دارد (عیار و صندوق‌های اهرمیِ واچ و ردیف‌های طلا و دلار) همه محفوظ‌اند.</p>
       <p><b>نسخهٔ ۱۱۶ — هفت اصلاحِ هم‌زمان (خواسته‌هایِ تازهٔ علی).</b> <b>۱) صندوق‌ها:</b> از ۴۳ صندوقِ نسخهٔ قبل فقط <b>۱۵ صندوق</b> ماند — شش صندوقِ نام‌بردهشده (عیار، طلا، کهربا، زر، مثقال، گوهر) + همهٔ صندوق‌هایِ اهرمی (اهرم، نارنج، جهش، توان، موج، شتاب، بیدار، دوایکس، پیشران)؛ ۲۸ صندوقِ دیگر حذف شد و دادهٔ بنیادیِ آن‌ها هم از بسته‌ها پاک شد. <b>۲) گروه‌هایِ تک‌سهمی:</b> پنج گروهی که فقط یک نماد داشتند کامل حذف شدند — حمل و نقل آبی (حخزر)، پیمانکاریِ صنعتی (بالاس)، ساخت دستگاه‌ها و وسایل ارتباطی (لپارس)، دباغی و چرم (وملی) و استخراج نفت و گاز (حفاری) — فایل سبک‌تر شد. <b>۳) بارگذاریِ اکسلِ صورت‌های مالی:</b> داخلِ «＋ گزارش» دکمهٔ تازهٔ «📁 بارگذاریِ اکسلِ صورت‌های مالی» نشست — فایلِ xlsx را که با «دریافت اکسل» کدال دانلود می‌کنی همین‌جا انتخاب کن؛ خوانندهٔ داخلیِ فایل (بدونِ هیچ کتابخانهٔ بیرونی و کاملاً آفلاین) همهٔ شیت‌ها را به ترتیب می‌خواند، همان پیش‌نمایشِ فروش/سود/جریانِ نقد/ترازنامه می‌آید و با «افزودن به گنجینه ✓» داده در همان قالبِ رسمی ذخیره می‌شود — دیگر لازم نیست جدول‌ها را کپی و بچسبانی؛ csv هم خوانده می‌شود. <b>۴) فهرستِ ۳۰ نامزدِ غربال:</b> نماد و نامِ شرکت از هم جدا شد (نامِ شرکت حالا خطِ دومِ کوچکِ خواناست)، روی گوشی هر نامزد یک کارتِ کامل شد (جدولِ عریضِ بیرون‌زده از حاشیه حذف شد)، همهٔ اعداد با برچسبِ خودشان نوشته می‌شوند و هر کارت هر پنج لینک + «📑 مالیِ حسابرسی‌شده» را دارد. <b>۵) لینک‌های ۷ سهمِ برتر:</b> همه در یک ردیفِ کادردارِ یکدست با دکمه‌هایِ لمس‌پذیر. <b>۶) کادرِ ۲۰ نمادِ برتر:</b> روی گوشی دو ستونِ مرتب شد؛ نامِ گروه هر نماد زیرِ نماد می‌آید و کادر دیگر فشرده و درهم نیست. <b>۷) فیلترها:</b> همهٔ فیلترهایِ بازدهیِ تاریخی، تحلیلِ بنیادی، سازندهٔ سبد و شکار حالا برچسبِ بالای هر کادر دارند (جستجو، گروه، بازه، روند، واچ‌لیست، ترتیب، قهرمان‌ها) و روی گوشی در دو ستونِ نفس‌کش می‌نشینند — دیگر معلوم است هر کدام چه‌کار می‌کنند.</p>
       <p><b>نسخهٔ ۱۱۷ — سه خواستهٔ تازهٔ علی.</b> <b>۱) کادرِ ۲۰ نمادِ برترِ بنیادی:</b> روی گوشی دیگر کارت‌هایِ دوستونهٔ حجیم نیست — هر نماد یک مستطیلِ گردِ کوچکِ سطری به عرضِ گوشی: رتبه و نماد و گروه و امتیاز در یک خط و لینک‌ها با دکمهٔ سبد در خطِ دومِ باریک؛ نوارِ رتبه‌هایِ پنج‌گانه روی گوشی پنهان شد (در جدولِ بنیادی و فهرستِ ۳۰ نامزد سرِ جایش هست) و کادرِ جستجو و فیلترها هم کوتاه‌تر و کم‌حجم‌تر شدند. <b>۲) لینک‌هایِ ۷ سهمِ برتر و ۱۵ بررسی‌شده و ۳۰ نامزد:</b> همهٔ قرصِ لینک‌ها کوچک شد و برچسبِ «مالیِ حسابرسی‌شده» به «مالی» کوتاه شد (توضیحِ کامل با نگه‌داشتنِ انگشت روی لینک دیده می‌شود) تا همه — از 📈 بورس تا 📱 مفید — در امتدادِ هم در یک خط بمانند و کادرها کوتاه شوند. <b>۳) پاک‌سازیِ پایدارِ نمادها با واچ‌لیست:</b> دکمهٔ تازهٔ «پاک‌سازیِ نمادها 🗑» سرِ نوارِ تحلیلِ بنیادی — واچ‌لیستِ «حذف» خودت (همان ۱۸۱ نماد) را با یک لمس از همهٔ جدول‌ها بیرون می‌ریزد و روی دستگاه پایدار می‌ماند؛ گروهِ «اطلاعات و ارتباطات» هم کامل از فایل حذف شد (اسیاتک، آواک، اپرداز، اوان — ۵۴۲ نماد ماند) و با «⤓ ذخیرهٔ فایلِ سبک‌شده» خودِ index.html هم از نو ساخته و سبک می‌شود؛ «بازگردانیِ همهٔ نمادها» هم برای پشیمانی هست.</p>
+      <p><b>نسخهٔ ۱۱۸ — هشت خواستهٔ تازهٔ علی: سرعت، سربرگِ ثابت، کادرهایِ سبک و یادداشت.</b> <b>۱) روانیِ تعویضِ تب‌ها:</b> تیکِ خودکارِ قیمت‌ها (هر یک‌دقیقه) دیگر کلِ جدول را از نو نمی‌سازد — فقط خانه‌هایِ عوض‌شدهٔ هر ردیف نوشته می‌شود؛ جدولِ بازدهی و جدولِ بنیادی هم برای بچه‌نسازیِ سریع‌تر اول ۲۲۰ و ۱۲۰ ردیفِ اول را می‌سازند و با دکمهٔ «نمایشِ همهٔ …» تهِ جدول بقیه هم می‌آید — تعویضِ تب و اسکرول روی گوشی روان‌تر می‌شود. <b>۲) سربرگِ ثابت:</b> سربرگِ همهٔ جدول‌ها (نماد، قیمت، بازه، P/E، EPS، حجم و…) موقعِ اسکرول بالای جدول می‌ماند — تا آخرِ فهرست معلوم است هر عدد مالِ کدام ستون است. <b>۳) کادرِ ۲۰ نمادِ برتر:</b> همهٔ آیکون‌هایِ لینک (📈 بورس، 📄 کدال، 📑 مالی، 🌐 زروان، 📱 مفید) و دکمهٔ «🧺 به سبد» از کارت‌ها حذف شد — کارت فقط رتبه، نماد، گروه، امتیاز و یادداشت دارد و جمع‌وجور در عرضِ گوشی می‌نشیند. <b>۴) یادداشت:</b> دکمهٔ «📝 یادداشت» به کارت‌هایِ ۲۰ نمادِ برتر اضافه شد — همان یادداشتِ مشترکِ همهٔ بخش‌ها. <b>۵) لینک‌هایِ ناقص:</b> چون لینک‌ها از کارت‌ها رفتند، دیگر هیچ نمادی در کارت لینکِ ناقص ندارد؛ لینکِ کاملِ پنج‌گانهٔ هر نماد همیشه در جدولِ پایین، هم‌گروهی‌ها و فهرست‌های شکار هست. <b>۶) جستجوی بنیادی:</b> روی گوشی هم‌اندازهٔ بقیهٔ فیلترها شد — دیگر تمام‌عرض نیست و کش‌آمده و حجیم نمی‌شود. <b>۷) ۷ سهمِ برتر:</b> آیکون‌هایِ لینک حذف شدند تا «📝 یادداشت» دیگر به زیرِ صفحه نرود — قلب، واچ‌لیست و دکمهٔ سبد سرِ جایشان هستند. <b>۸) یادداشت در شکار:</b> دکمهٔ «📝 یادداشت» به ۱۵ بررسی‌شده و ۳۰ نامزدِ غربال هم اضافه شد.</p>
       <p><b>هشدارها — فقط با دادهٔ واقعی روشن می‌شوند:</b> زیانِ هر سهم (EPS منفی)، فروشِ بی‌سود، حاشیهٔ سودِ ناچیز (زیرِ ۵٪ فروش)، قیمتِ نزدیکِ سقفِ ۵۲ هفته، نقدشوندگیِ ضعیف و سابقهٔ بازدهیِ ضعیف — از دادهٔ زروان‌فاند؛ و هشدارهایِ صورت‌های مالی: <b>نقدِ عملیاتیِ منفی</b> (سودِ مثبت ولی خروجِ نقد از عملیات)، <b>سودِ بدونِ نقد</b> (پوششِ نقدِ زیرِ ۳۰٪)، <b>بدهیِ بالا</b> (۷۵٪ دارایی‌ها به بالا)، <b>سودِ بدونِ فروش</b> (سودِ ۳س رشد کرده ولی فروشِ ۳س افت کرده — رشد از کُنترلِ هزینه است)، <b>افتِ میان‌دورهٔ اخیر</b> (سودِ آخرین میان‌دوره ۲۵٪ به پایین‌تر از همان فصلِ سالِ قبل) و <b>ROEِ ضعیف</b> (زیرِ ۸٪).</p>
       <p><b>برچسبِ ریسکِ صنعت:</b> در مقایسهٔ هم‌گروهی‌ها، برای گروه‌هایی با ریسکِ ساختاریِ شناخته‌شده (قطعِ گازِ زمستانیِ پتروشیمی و پالایشی‌ها، برقِ صناعتی و نرخِ انرژیِ فولاد و سیمان، قیمت‌گذاریِ دستوریِ دارو و خودرو و بانک و مخابرات، نهاده‌های وارداتیِ غذایی و قند، نرخِ جهانیِ کشتیرانی و...) برچسبِ کیفی می‌چسبد — تحلیلی است، عددی نیست، و برای گروه‌های بی‌برچسب هیچ ساخته نمی‌شود.</p>
       <p><b>مقایسهٔ هم‌گروهی‌ها:</b> روی نامِ هر نماد یا دکمهٔ «هم‌گروهی‌ها» بزن تا همهٔ اعضایِ گروهش کنارِ هم بیایند — بر پایهٔ امتیازِ بنیادی، با P/E و EPS و فروشِ هر سهم و حاشیهٔ سود و بازدهیِ ۵ و ۱۰ ساله و موقعیتِ ۵۲ هفته و میانهٔ P/E گروه؛ نمونهٔ آمادهٔ بالای جدول: دفرا، کاسپین و دعبید.</p>
@@ -7830,7 +7866,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       '<div>امتیاز ' + num(m.tot, 0) + '/۱۰۰ · پوشش ' + faN(m.cov) + '/۵ · P/E ' + (m.pe != null ? num(m.pe, 1) : '—') + (m.marg != null ? ' · حاشیه ' + num(m.marg, 0) + '٪' : '') + (m.ret5 != null ? ' · ۵س ' + num(m.ret5, 0) + '٪' : '') + '</div>' +
       '<div class="sk-ranks">🏆 ' + skRanksTxt(m) + '</div>' +
       /* نسخهٔ ۱۱۲: قلب + 🗂 + چهار پیوندِ آیکون‌دار — همان امکاناتِ نسخهٔ ۱۱۰، حالا در شکار */
-      '<div class="sk-acts">' + heartBtn(r) + wlBtn(r) + '<span class="cl">' + linksOnlyHtml(r) + '</span></div></div>';
+      '<div class="sk-acts">' + heartBtn(r) + wlBtn(r) + '<span class="cl">' + linksOnlyHtml(r) + noteBtn(r) + '</span></div></div>';
   }
   function skRanksTxt(m) {
     return 'پایداری ' + rkOrDash(m, 'rk1') + ' · کیفیت ' + rkOrDash(m, 'rk2') + ' · ارزندگی ' + rkOrDash(m, 'rk3') + ' · ثبات ' + rkOrDash(m, 'rk4') + ' · ترکیبی ' + rkOrDash(m, 'rk5');
@@ -7854,7 +7890,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<div class="sk-ranks" title="رتبهٔ هر معیار فقط میانِ شرکت‌هایِ داده‌دارِ همان معیار؛ «—» = بدونِ دادهٔ کافی">🏆 ' + skRanksTxt(m) + '</div>' +
         '<ul class="sk-why">' + shkarReasons(m).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
         skMiniTable(rec) +
-        '<div class="cl">' + linksHtml(r) + '</div>' +
+        /* نسخهٔ ۱۱۸: لینک‌ها از کارتِ ۷ سهمِ برتر حذف شد تا «📝 یادداشت» گم نشود — لینک‌ها در ۱۵ و ۳۰ و جدول‌ها هست */
+        '<div class="cl">' + noteBtn(r) + '</div>' +
         '</div>';
     });
     h += '<h3 class="sk-h">🔍 ' + faN(R.picked.length) + ' شرکتِ بررسی‌شده (از میانِ ۳۰ نامزد — با پالایشِ کیفیتِ سود و سقفِ ۳ شرکت از هر گروه)</h3>';
@@ -7872,7 +7909,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         var trv = (rr._rets ? rr._rets : rr[6]) || [];
         return '<tr data-dv="' + (dv == null ? '' : dv.toFixed(2)) + '" data-v1="' + (trv[1] == null ? '' : trv[1].toFixed(2)) + '" data-v3="' + (trv[2] == null ? '' : trv[2].toFixed(2)) + '">' +
           '<td>' + faN(i + 1) + '</td><td class="sym">' + heartBtn(rr) + wlBtn(rr) + rr[0] + '<span class="nm">' + rr[2] + '</span></td><td>' + DATA.sectors[rr[1]] + '</td><td><b>' + num(m.tot, 0) + '</b></td><td>' + faN(m.cov) + '/۵</td><td>' + rkOrDash(m, 'rk1') + '</td><td>' + rkOrDash(m, 'rk2') + '</td><td>' + rkOrDash(m, 'rk3') + '</td><td>' + rkOrDash(m, 'rk4') + '</td><td>' + rkOrDash(m, 'rk5') + '</td><td>' + (m.pe != null ? num(m.pe, 1) : '—') + '</td><td>' + (m.ret5 != null ? num(m.ret5, 0) + '٪' : '—') + '</td>' +
-          '<td class="lnk">' + linksOnlyHtml(rr) + '</td></tr>';
+          '<td class="lnk">' + linksOnlyHtml(rr) + noteBtn(rr) + '</td></tr>';
       }).join('') +
       '</tbody></table></div></div>';
     h += '<details class="fnd-note"><summary>شکارِ سهام چگونه کار می‌کند؟ — باز کن</summary>' +
@@ -8341,12 +8378,16 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     var rows = rowsFor(), html = '', i;
     for (i = 0; i < DATA.rows.length; i++) if (DATA.rows[i][15] === 1) html += rowHtml(DATA.rows[i], true);
     var stockHtml = '';
-    for (i = 0; i < rows.length; i++) stockHtml += rowHtml(rows[i], false);
+    /* نسخهٔ ۱۱۸: برای روانیِ تعویضِ تب و اسکرول، جدول اول ۲۲۰ ردیفِ اول را می‌سازد؛ بقیه با «نمایشِ همه» */
+    var capHist118 = (view && view.all) ? rows.length : Math.min(rows.length, 220);
+    for (i = 0; i < capHist118; i++) stockHtml += rowHtml(rows[i], false);
+    if (capHist118 < rows.length) stockHtml += '<tr class="showall-row"><td colspan="7"><button id="bnrShowAll" class="bnr-btn" type="button">نمایشِ همهٔ ' + faN(rows.length) + ' نماد</button></td></tr>';
     if (!stockHtml && (view.q || view.sec >= 0)) {
       stockHtml = '<tr><td colspan="7" style="padding:18px;color:var(--muted)">موردی مطابق فیلترها یافت نشد</td></tr>';
     }
     E('bnrTb').innerHTML = html + stockHtml;
     indexRows();
+    var sa118 = E('bnrShowAll'); if (sa118) sa118.onclick = function () { view.all = true; render(); };
   }
   /* نسخهٔ ۱۰۵: کادرهای آماریِ بالای جدول به خواستِ علی حذف شد */
 
@@ -8414,6 +8455,68 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
     if (m >= 11 * 60 + 55 && m <= 18 * 60 + 5) return 'جلسهٔ صندوق‌های طلا در جریان است (۱۲–۱۸) — نمایش بر پایهٔ آخرین معامله';
     return 'جلسهٔ معاملاتی بسته است — نمایشِ آخرین معاملهٔ ثبت‌شده';
   }
+  /* ═══ نسخهٔ ۱۱۸ — به‌روزرسانیِ جراحیِ جدولِ بازدهی: به‌جای رندرِ کاملِ همهٔ ردیف‌ها در هر تیکِ
+     یک‌دقیقه‌ایِ قیمت، فقط خانه‌هایِ عوض‌شدهٔ هر ردیف نوشته می‌شود؛ رندرِ کامل فقط وقتی
+     ترتیبِ مرتب‌سازی واقعاً عوض شده باشد یا فیلتری فعال باشد — تعویضِ تب و اسکرول روان‌تر ═══ */
+  var LIVESNAP = null;
+  function snapLiveCells() {
+    if (!DATA) return null;
+    var m = {};
+    for (var i = 0; i < DATA.rows.length; i++) {
+      var r = DATA.rows[i];
+      m[r[16]] = [r._price != null ? r._price : r[3], r._daily != null ? r._daily : r[5],
+        r._pe != null ? r._pe : r[12], r._eps != null ? r._eps : r[13], r._vol != null ? r._vol : r[14], r._rets];
+    }
+    return m;
+  }
+  function liveCellsApply() {
+    if (!LIVESNAP || !rowEl || !DATA) return false;
+    var n = 0;
+    for (var i = 0; i < DATA.rows.length; i++) {
+      var r = DATA.rows[i], tr = rowEl[r[16]], old = LIVESNAP[r[16]];
+      if (!tr || !old) continue;
+      var c = tr.cells; if (!c || c.length < 7) continue;
+      var np = r._price != null ? r._price : r[3];
+      var nd = r._daily != null ? r._daily : r[5];
+      var npe = r._pe != null ? r._pe : r[12];
+      var ne = r._eps != null ? r._eps : r[13];
+      var nv = r._vol != null ? r._vol : r[14];
+      if (old[0] !== np) c[1].textContent = num(np, 0);
+      if (old[1] !== nd || old[5] !== r._rets) {
+        if (view.per < 0) { c[2].className = cls(nd); c[2].textContent = pct(nd); }
+        else {
+          var v = retVal(r, view.per);
+          if (v == null) { c[2].className = 'zz'; c[2].textContent = '—'; }
+          else { c[2].className = heat(v); c[2].textContent = pct(v); }
+        }
+      }
+      if (old[2] !== npe) c[4].textContent = npe != null ? num(npe, 1) : '—';
+      if (old[3] !== ne) c[5].textContent = ne != null ? num(ne, 0) : '—';
+      if (old[4] !== nv) c[6].textContent = nv != null ? num(Math.round(nv / 1e5) / 10, 1) : '—';
+      n++;
+    }
+    return n > 0;
+  }
+  function liveSortDirty118() {
+    if (view.sortCol == null || view.sortCol === 0 || view.sortCol === 'fav') return false;
+    var key = view.sortCol === 'per' ? perCol() : view.sortCol;
+    for (var i = 0; i < DATA.rows.length; i++) {
+      var r = DATA.rows[i], o = LIVESNAP ? LIVESNAP[r[16]] : null;
+      if (!o) return true;
+      var nv, ov;
+      if (key === 3) { nv = r._price != null ? r._price : r[3]; ov = o[0]; }
+      else if (key === 5) { nv = r._daily != null ? r._daily : r[5]; ov = o[1]; }
+      else if (key === 17) { nv = r._pe != null ? r._pe : r[12]; ov = o[2]; }
+      else if (key === 18) { nv = r._eps != null ? r._eps : r[13]; ov = o[3]; }
+      else if (key === 19) { nv = r._vol != null ? r._vol : r[14]; ov = o[4]; }
+      else if (key >= 100) { var p = key - 100; var nr = r._rets ? r._rets : r[6]; nv = nr ? nr[p] : null; ov = o[5] ? o[5][p] : (r[6] ? r[6][p] : null); }
+      else continue;
+      if ((nv == null) !== (ov == null)) return true;
+      if (nv != null && Math.abs(nv - ov) > 0.005) return true;
+    }
+    return false;
+  }
+
   async function refreshLive(manual) {
     var btn = E('bnrRefresh'); btn.disabled = true;
     var st = E('bnrLive'), dot = E('bnrDot');
@@ -8488,6 +8591,7 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         }
       } catch (e) {}
     }
+    LIVESNAP = snapLiveCells();   /* نسخهٔ ۱۱۸: عکسِ خانه‌ها قبل از تازه‌سازی — برایِ به‌روزرسانیِ جراحی */
     applyLive();
     var nLive = 0; rows.forEach(function (r3) { if (live[r3[0]]) nLive++; });
     var dd = maxDate || ((calExt && calExt[0]) || 0);
@@ -8505,7 +8609,15 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       st.textContent = 'اتصال به زروان‌فاند نشد — دادهٔ تاریخی: ' + jStr(DATA.lastD || DATA.day0) + ' — ' + bnrSessionLabel();
     }
     btn.disabled = false;
-    render();
+    /* نسخهٔ ۱۱۸ — تیکِ خودکارِ قیمت: فقط خانه‌هایِ عوض‌شده تازه می‌شوند؛ رندرِ کامل فقط
+       با فیلترِ فعال، جستجو، مرتب‌سازیِ عوض‌شده یا لمسِ دستیِ «تازه‌سازی» */
+    var lite118 = !manual && !view.q && view.sec < 0 && !view.list && !view.champ && !view.champStk &&
+      (!view.trend || view.trend === 'all');
+    var refreshed118 = false;
+    if (lite118) { try { refreshed118 = liveCellsApply(); } catch (e118) { refreshed118 = false; } }   /* نسخهٔ ۱۱۸: هر خطا = رندرِ کاملِ مطمئن */
+    var dirty118 = false;
+    if (refreshed118 && view.sortCol != null) { try { dirty118 = liveSortDirty118(); } catch (e118b) { dirty118 = true; } }
+    if (!refreshed118 || dirty118) render();
     renderExtras();   /* نسخهٔ ۲: تازه‌سازیِ برترین‌ها و سبدِ باز */
   }
 
@@ -9016,8 +9128,11 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         '<b class="sy">' + r[0] + '</b><span class="gp">' + DATA.sectors[r[1]] + '</span>' +
         '<span class="sc" title="امتیازِ بنیادیِ نرمال‌شده: مجموعِ نقاطِ اجزایِ داده‌دار ÷ وزنِ همان اجزا — اجزایِ بی‌داده هیچ امتیازی نمی‌گیرند">' + num(o.fnd.norm, 0) + '<i class="cov">پوشش ' + num(o.fnd.w, 0) + '٪</i></span>' +
         '<span class="why">' + (wn.length ? '<span class="wrn-chip ' + wn[0][0] + '" title="' + wn.map(function (w) { return w[1] + ': ' + w[2]; }).join(' | ') + '">' + faN(wn.length) + ' هشدار</span> ' : '') + why.join(' · ') + '</span>' +
-        '<button class="pf-add' + (inPort ? ' in' : '') + '" data-ins="' + r[16] + '" type="button">' + (inPort ? '🧺 در سبد ✓' : '🧺 به سبد +') + '</button>' +
-        rankStrip(r[16]) + '<span class="cl" title="لینک‌های همین نماد: 📈 بورس (TSETMC) · 📄 کدال · 📑 مالیِ حسابرسی‌شده · 🌐 زروان‌فاند · 📱 مفید">' + (r[15] === 0 ? linksHtml(r) : '') + '</span></div>';
+        /* نسخهٔ ۱۱۸ (خواستهٔ علی): لینک‌ها و دکمهٔ سبد از کارت‌هایِ ۲۰ برتر حذف شد — کارت فقط
+           رتبه، نماد، گروه، امتیاز و یادداشت دارد؛ لینک‌هایِ کاملِ هر نماد در جدولِ پایین و
+           هم‌گروهی‌ها هست — کارت جمع‌وجور و در عرضِ گوشی */
+        noteBtn(r) +
+        rankStrip(r[16]) + '</div>';
     });
     E('fndTop').innerHTML = h || '<div class="fnd-card">هنوز نمادی واجدِ رتبه‌بندی نیست</div>';
     renderPeer();
@@ -9030,7 +9145,8 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
       return (b.fnd.norm == null ? -1 : b.fnd.norm) - (a.fnd.norm == null ? -1 : a.fnd.norm);
     });
     for (var ir = 0; ir < sortedAll.length; ir++) sortedAll[ir].grank = ir + 1;
-    var tb = '';
+    var tb = '', matched118 = 0, shown118 = 0;
+    var fndCap118 = (fndView && fndView.all) ? Infinity : 120;   /* نسخهٔ ۱۱۸: جدولِ بنیادی هم اول ۱۲۰ ردیف */
     sortedAll.forEach(function (o) {
       var r = o.r;
       if (fndView.sec >= 0 && r[1] !== fndView.sec) return;
@@ -9047,9 +9163,14 @@ details.fnd-note[open] summary{padding-bottom:6px;border-bottom:1px dashed var(-
         if (fndView.trend === 'm3dn' && !(v3 != null && v3 < 0)) return;
         if (fndView.trend === 'm1m3dn' && !((v1 != null && v1 < 0) && (v3 != null && v3 < 0))) return;
       }
+      matched118++;
+      if (shown118 >= fndCap118) return;
+      shown118++;
       tb += fndRow(o, o.grank, true);
     });
+    if (matched118 > shown118) tb += '<tr class="showall-row"><td colspan="16"><button id="fndShowAll" class="bnr-btn" type="button">نمایشِ همهٔ ' + faN(matched118) + ' نماد</button></td></tr>';
     E('fndTb').innerHTML = tb || '<tr><td colspan="15" style="padding:18px;color:var(--muted)">موردی مطابق فیلترها یافت نشد</td></tr>';
+    var fsa118 = E('fndShowAll'); if (fsa118) fsa118.onclick = function () { fndView.all = true; renderFnd(); };
   }
 
   /* ── بخش ۳: سازندهٔ سبد (حداکثر ۶ نماد، وزن، مقایسهٔ تاریخی با طلا و دلار) ── */
