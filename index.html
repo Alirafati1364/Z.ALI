@@ -2099,6 +2099,62 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
 [data-theme="dark"] .pf-add{color:hsl(230 80% 74%);border-color:hsl(232 45% 46%)}
 [data-theme="dark"] .pf-add.in{color:hsl(232 85% 82%);border-color:hsl(232 50% 56%)}
 </style>
+<style id="v121">
+/* ═══ نسخهٔ ۱۲۱ — ستونِ ردیف، نامِ بزرگ‌ترِ نمادها، و نشانِ رنگیِ «برد» در بازه‌ها ═══ */
+/* ۱) ستونِ «ردیف» در جدولِ بازدهی — چسبان مثلِ نماد (نسخهٔ ۱۲۰)؛ ستونِ نماد یک‌قدم عقب می‌رود */
+#bnrTb td.rn{position:sticky;right:0;z-index:2;width:32px;min-width:32px;background-color:var(--surface-solid);color:var(--muted);font-size:9.5px;box-shadow:-1px 0 0 var(--line)}
+#bnrTb td.sym{right:32px}
+#bnrThr th:first-child{width:32px;min-width:32px;font-size:9.5px}
+#bnrThr th:nth-child(2){position:sticky;right:32px;z-index:5}
+#bnrTb tr.xrow td.rn{background-color:hsl(45 65% 94%)}
+[data-theme="dark"] #bnrTb tr.xrow td.rn{background-color:hsl(45 35% 12%)}
+#bnrTb tbody tr:hover td.rn{background-image:linear-gradient(hsl(168 45% 55% / .06),hsl(168 45% 55% / .06))}
+/* ۲) نامِ نمادها کمی بزرگ‌تر — هر سه بخش (بازدهی، تحلیلِ بنیادی، شکار) و کارت‌ها */
+#bnrSec td.sym,#fndSec td.sym,#portSec td.sym{font-size:13px}
+.sk-tb td.sym{font-size:13px}
+#bnrSec td.sym .nm,#fndSec td.sym .nm,#portSec td.sym .nm{font-size:10px}
+.fnd-card .sy{font-size:14px}
+.sk-card .sy{font-size:14px}
+.sk-mini>b{font-size:12px}
+@media(max-width:800px){#bnrSec td.sym,#fndSec td.sym,#portSec td.sym{font-size:12px}}
+@media(max-width:700px){#fndSec .fnd-card .sy,#portSec .fnd-card .sy{font-size:12.5px}}
+/* ۳) نشانِ «برد» کنارِ نام — تعدادِ بازه‌هایی که نماد جزو ۴۰ نمادِ برترِ آن بازه بوده؛ رنگ = شدت */
+#bnrSec td.sym .wb{display:inline-block;font-size:9px;font-weight:800;line-height:1.5;padding:0 5px;margin:0 2px;border-radius:999px;border:1px solid;vertical-align:1px;font-variant-numeric:tabular-nums}
+#bnrSec td.sym .wb.t0{color:hsl(265 55% 45%);border-color:hsl(265 55% 62%);background:hsl(265 70% 55% / .10)}
+#bnrSec td.sym .wb.t1{color:hsl(210 65% 38%);border-color:hsl(210 60% 58%);background:hsl(210 75% 55% / .12)}
+#bnrSec td.sym .wb.t2{color:hsl(150 60% 30%);border-color:hsl(150 55% 55%);background:hsl(150 70% 50% / .12)}
+#bnrSec td.sym .wb.t3{color:hsl(38 85% 28%);border-color:hsl(42 85% 52%);background:hsl(45 90% 55% / .18);text-shadow:0 0 6px hsl(45 90% 55% / .35)}
+[data-theme="dark"] #bnrSec td.sym .wb.t0{color:hsl(265 70% 74%);border-color:hsl(265 45% 45%)}
+[data-theme="dark"] #bnrSec td.sym .wb.t1{color:hsl(210 80% 72%);border-color:hsl(210 50% 46%)}
+[data-theme="dark"] #bnrSec td.sym .wb.t2{color:hsl(150 70% 68%);border-color:hsl(150 45% 44%)}
+[data-theme="dark"] #bnrSec td.sym .wb.t3{color:hsl(45 95% 70%);border-color:hsl(45 75% 48%)}
+/* ستونِ «برد در بازه‌ها» — رتبهٔ نماد در ۴۰ برترِ هر بازه؛ رنگِ هر خانه = بازهٔ خودش */
+#bnrSec td.wins{white-space:nowrap;font-size:9px}
+#bnrSec td.wins .wp,.wins-legend .wp{display:inline-block;min-width:15px;padding:1px 3px;margin:0 1px;border-radius:5px;border:1px solid var(--line);font-style:normal;font-weight:800;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
+#bnrSec td.wins .wp.no,.wins-legend .wp.no{color:var(--muted);border:1px dashed var(--line);background:none;font-weight:400;min-width:12px}
+#bnrSec td.wins .wp.w0,.wins-legend .wp.w0{color:hsl(205 70% 30%);border-color:hsl(205 60% 55%);background:hsl(205 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w0,[data-theme="dark"] .wins-legend .wp.w0{color:hsl(205 80% 74%);border-color:hsl(205 50% 42%);background:hsl(205 70% 55% / .16)}
+#bnrSec td.wins .wp.w1,.wins-legend .wp.w1{color:hsl(150 70% 30%);border-color:hsl(150 60% 55%);background:hsl(150 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w1,[data-theme="dark"] .wins-legend .wp.w1{color:hsl(150 80% 74%);border-color:hsl(150 50% 42%);background:hsl(150 70% 55% / .16)}
+#bnrSec td.wins .wp.w2,.wins-legend .wp.w2{color:hsl(262 70% 30%);border-color:hsl(262 60% 55%);background:hsl(262 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w2,[data-theme="dark"] .wins-legend .wp.w2{color:hsl(262 80% 74%);border-color:hsl(262 50% 42%);background:hsl(262 70% 55% / .16)}
+#bnrSec td.wins .wp.w3,.wins-legend .wp.w3{color:hsl(335 70% 30%);border-color:hsl(335 60% 55%);background:hsl(335 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w3,[data-theme="dark"] .wins-legend .wp.w3{color:hsl(335 80% 74%);border-color:hsl(335 50% 42%);background:hsl(335 70% 55% / .16)}
+#bnrSec td.wins .wp.w4,.wins-legend .wp.w4{color:hsl(42 70% 30%);border-color:hsl(42 60% 55%);background:hsl(42 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w4,[data-theme="dark"] .wins-legend .wp.w4{color:hsl(42 80% 74%);border-color:hsl(42 50% 42%);background:hsl(42 70% 55% / .16)}
+#bnrSec td.wins .wp.w5,.wins-legend .wp.w5{color:hsl(185 70% 30%);border-color:hsl(185 60% 55%);background:hsl(185 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w5,[data-theme="dark"] .wins-legend .wp.w5{color:hsl(185 80% 74%);border-color:hsl(185 50% 42%);background:hsl(185 70% 55% / .16)}
+#bnrSec td.wins .wp.w6,.wins-legend .wp.w6{color:hsl(25 70% 30%);border-color:hsl(25 60% 55%);background:hsl(25 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w6,[data-theme="dark"] .wins-legend .wp.w6{color:hsl(25 80% 74%);border-color:hsl(25 50% 42%);background:hsl(25 70% 55% / .16)}
+#bnrSec td.wins .wp.w7,.wins-legend .wp.w7{color:hsl(320 70% 30%);border-color:hsl(320 60% 55%);background:hsl(320 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w7,[data-theme="dark"] .wins-legend .wp.w7{color:hsl(320 80% 74%);border-color:hsl(320 50% 42%);background:hsl(320 70% 55% / .16)}
+#bnrSec td.wins .wp.w8,.wins-legend .wp.w8{color:hsl(95 70% 30%);border-color:hsl(95 60% 55%);background:hsl(95 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w8,[data-theme="dark"] .wins-legend .wp.w8{color:hsl(95 80% 74%);border-color:hsl(95 50% 42%);background:hsl(95 70% 55% / .16)}
+#bnrSec td.wins .wp.w9,.wins-legend .wp.w9{color:hsl(8 70% 30%);border-color:hsl(8 60% 55%);background:hsl(8 70% 55% / .12)}
+[data-theme="dark"] #bnrSec td.wins .wp.w9,[data-theme="dark"] .wins-legend .wp.w9{color:hsl(8 80% 74%);border-color:hsl(8 50% 42%);background:hsl(8 70% 55% / .16)}
+.wins-legend{font-size:10px;color:var(--muted);margin:4px 0 2px;line-height:2.2}
+.wins-legend .wp{min-width:0;padding:1px 7px}
+</style>
 </head>
 
 <body>
@@ -2444,6 +2500,7 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
     <div class="bnr-box"><div class="bnr-scroll">
       <table><thead><tr id="bnrThr"></tr></thead><tbody id="bnrTb"></tbody></table>
     </div></div>
+    <div class="wins-legend">🏅 عددِ رنگیِ کنارِ هر نماد = «برد»: نماد در چند بازه جزو ۴۰ نمادِ برترِ بازار بوده (۱۳+ طلایی، ۴–۶ سبز، ۲–۳ آبی، ۱ بنفش). خانه‌های ستونِ «برد در بازه‌ها» رتبهٔ همان نماد در هر بازه است — رنگِ هر بازه: <i class="wp w0">هفته</i><i class="wp w1">ماه</i><i class="wp w2">۳ ماهه</i><i class="wp w3">۶ ماهه</i><i class="wp w4">۱ ساله</i><i class="wp w5">۲ ساله</i><i class="wp w6">۳ ساله</i><i class="wp w7">۴ ساله</i><i class="wp w8">۵ ساله</i><i class="wp w9">۱۰ ساله</i></div>
     <div class="bnr-anchor" id="bnrAnchor"></div>
     <details><summary>روش‌شناسی و نکته‌ها</summary>
       <div class="bnr-note">
@@ -2521,6 +2578,7 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
       <p><b>نسخهٔ ۱۱۸ — هشت خواستهٔ تازهٔ علی: سرعت، سربرگِ ثابت، لینک‌هایِ سبک و یادداشت.</b> <b>۱) روانیِ تعویضِ تب‌ها:</b> تیکِ خودکارِ قیمت‌ها (هر یک‌دقیقه) دیگر کلِ جدول را از نو نمی‌سازد — فقط خانه‌هایِ عوض‌شدهٔ هر ردیف نوشته می‌شود؛ جدولِ بازدهی و جدولِ بنیادی هم برای بچه‌نسازیِ سریع‌تر اول ۲۲۰ و ۱۲۰ ردیفِ اول را می‌سازند و با دکمهٔ «نمایشِ همهٔ …» تهِ جدول بقیه هم می‌آید — تعویضِ تب و اسکرول روی گوشی روان‌تر می‌شود. <b>۲) سربرگِ ثابت:</b> سربرگِ همهٔ جدول‌ها (نماد، قیمت، بازه، P/E، EPS، حجم و…) موقعِ اسکرول بالای جدول می‌ماند — تا آخرِ فهرست معلوم است هر عدد مالِ کدام ستون است. <b>۳) لینک‌ها همه سرِ جایشان — فقط سبک‌تر:</b> طبقِ توضیحِ خودت، خودِ لینک‌ها حذف نشدند؛ فقط عکسِ آیکون‌ها (ایموجی‌های 📈 📄 📑 🌐 📱 💱 و 🧺) از همهٔ لینک‌ها و دکمه‌هایِ سبد حذف شد و لینک‌ها فقط با نامِ کوتاه‌شان ماندند (بورس، کدال، مالی، زروان، مفید) — کوچک‌تر و یک‌خطی‌تر؛ توضیحِ کاملِ هر لینک با نگه‌داشتنِ انگشت روی آن دیده می‌شود. <b>۴) کارتِ ۲۰ نمادِ برتر:</b> لینک‌هایِ بی‌ایموجی داخلِ یک نوارِ کوچکِ لغزنده و دکمهٔ «به سبد» و «📝 یادداشت» کنارشان — یادداشت بیرونِ نوارِ لغزنده نشسته تا همیشه پیدا باشد؛ کارت جمع‌وجور در عرضِ گوشی و دیگر هیچ چیزی به زیرِ صفحه نمی‌رود. <b>۵) یادداشت:</b> دکمهٔ «📝 یادداشت» به کارت‌هایِ ۲۰ نمادِ برتر اضافه شد — همان یادداشتِ مشترکِ همهٔ بخش‌ها. <b>۶) جستجوی بنیادی:</b> علتِ حجیم‌بودنش پیدا و درست شد — روی گوشی هم‌اندازهٔ بقیهٔ فیلترهاست (دیگر تمام‌عرض و کش‌آمده نیست). <b>۷) ۷ سهمِ برتر:</b> همان چیدمانِ تازه — لینک‌هایِ بی‌ایموجی در یک نوار و «📝 یادداشت» کنارشان. <b>۸) یادداشت در شکار:</b> دکمهٔ «📝 یادداشت» به ۱۵ بررسی‌شده و ۳۰ نامزدِ غربال هم اضافه شد.</p></p>
       <p><b>نسخهٔ ۱۱۹ — رنگِ اختصاصیِ هر لینک (خواستهٔ علی): «مثل رنگِ مالی که قهوه‌ای است برای هر لینک یه رنگ قرار بده».</b> تا حالا همهٔ قرص‌هایِ لینک خاکستری بودند و فقط «مالی» قهوه‌ای/کهربایی؛ حالا هر پیوند رنگِ خودش را دارد تا با یک نگاه شناخته شود: <b>بورس</b> آبی (رنگِ TSETMC)، <b>کدال</b> سبز، <b>مالیِ حسابرسی‌شده</b> همان قهوه‌ایِ قبلی (دست نخورد)، <b>زروان</b> بنفش، <b>مفید</b> سرخابی — و لینکِ <b>TGJU</b> ردیف‌هایِ طلا و دلار هم قرمزِ آجری شد. هر رنگ حالتِ لمس (کمی پررنگ‌تر) و رنگِ مخصوصِ حالتِ شب هم دارد و در همهٔ بخش‌ها یکدست است: جدولِ بازدهی، جدولِ بنیادی و هم‌گروهی‌ها، کارت‌های ۲۰ نمادِ برتر و شکار، ۱۵ بررسی‌شده، ۳۰ نامزدِ غربال و ردیف‌هایِ سازندهٔ سبد. هیچ چیزِ دیگری عوض نشده — فقط رنگ؛ همان لینک‌ها، همان اندازه، همان ترتیب.</p>
       <p><b>نسخهٔ ۱۲۰ — ستونِ نمادِ چسبان و رنگِ دکمه‌ها (دو خواستهٔ علی).</b> <b>۱) نامِ نمادها هنگامِ اسکرولِ افقی هم ثابت:</b> همان‌طور که سربرگِ «P/E و EPS و…» از نسخهٔ ۱۱۸ با اسکرولِ عمودی بالا می‌ماند، حالا ستونِ «نماد» هم با اسکرولِ افقی چسبان است — تا انتهایِ جدول بروی، اسمِ هر ردیف جلوی چشم می‌ماند؛ در هر سه بخش: جدولِ بازدهیِ تاریخی، جدولِ تحلیلِ بنیادی (ستونِ «رتبه» هم چسبان است و نماد کنارش می‌نشیند)، مقایسهٔ هم‌گروهی‌ها و جدولِ ۳۰ نامزدِ غربال روی صفحهٔ بزرگ (روی گوشی همان کارت‌هایِ قبلی). یک خطِ جداکنندهٔ ظریف هم لبهٔ ستونِ چسبان را نشان می‌دهد و ردیف‌هایِ طلا و دلار رنگِ خودشان را نگه می‌دارند. <b>۲) رنگِ دکمه‌ها مثلِ رنگِ لینک‌ها:</b> دکمهٔ «یادداشت» فیروزه‌ای شد — وقتی یادداشت داشته باشد پررنگ‌تر و توپُرتر می‌شود — و دکمهٔ «به سبد» نیلی؛ وقتی نماد در سبد باشد پررنگ‌تر دیده می‌شود.</p>
+      <p><b>نسخهٔ ۱۲۱ — ردیف عددی، نامِ بزرگ‌ترِ نمادها و برندگانِ همهٔ بازه‌ها (سه خواستهٔ علی).</b> <b>۱) ستونِ «ردیف»:</b> جدولِ بازدهی حالا مثلِ بقیهٔ جدول‌ها شمارهٔ ردیف دارد — عددِ هر ردیف با ترتیبِ انتخابیِ تو شماره می‌خورد و ستونش هم چسبان است (مثلِ نماد) تا با اسکرولِ افقی گم نشود. <b>۲) نامِ نمادها کمی بزرگ‌تر:</b> در هر سه بخش (بازدهی، تحلیلِ بنیادی، شکار) و کارت‌ها؛ نامِ کاملِ شرکت هم یک‌پله بزرگ‌تر شد. <b>۳) برندگانِ همهٔ بازه‌ها — خواستهٔ اصلی:</b> در هر یک از ۱۰ بازهٔ اصلی (هفته، ماه، ۳ و ۶ ماهه، ۱ تا ۵ ساله و ۱۰ ساله) چهل نمادِ برترِ بازار حساب می‌شود؛ حالا کنارِ نامِ هر نماد یک <b>عددِ رنگی</b> می‌بینی: «برد» — یعنی این نماد در چند بازه جزو چهل نمادِ برترِ بازار بوده (۷ برد و بیشتر طلاییِ درخشان، ۴ تا ۶ سبز، ۲ و ۳ آبی، ۱ برد بنفش؛ با نگه‌داشتنِ انگشت، فهرستِ بازه‌ها و رتبهٔ دقیق هر کدام را می‌بینی). ستونِ تازهٔ «برد در بازه‌ها» هم رتبهٔ نماد در هر بازه را با رنگِ خودِ آن بازه نشان می‌دهد — ده بازه، ده رنگ؛ عددِ داخلِ هر خانه = رتبهٔ نماد در آن بازه (۱ = صدرِ آن بازه) و «—» یعنی جزو چهل‌تایِ برتر نیست. راهنمای رنگ‌ها زیرِ جدول هست. و در فیلترِ «ترتیب» گزینهٔ تازهٔ <b>«بیشترین برد — برنده در چند بازه»</b> اضافه شد: نمادها بر اساسِ همین تعدادِ برد رتبه‌بندی می‌شوند — سهام‌هایِ پیشرو و برندهٔ همهٔ بازه‌ها بالای فهرست می‌نشینند.</p>
       <p><b>هشدارها — فقط با دادهٔ واقعی روشن می‌شوند:</b> زیانِ هر سهم (EPS منفی)، فروشِ بی‌سود، حاشیهٔ سودِ ناچیز (زیرِ ۵٪ فروش)، قیمتِ نزدیکِ سقفِ ۵۲ هفته، نقدشوندگیِ ضعیف و سابقهٔ بازدهیِ ضعیف — از دادهٔ زروان‌فاند؛ و هشدارهایِ صورت‌های مالی: <b>نقدِ عملیاتیِ منفی</b> (سودِ مثبت ولی خروجِ نقد از عملیات)، <b>سودِ بدونِ نقد</b> (پوششِ نقدِ زیرِ ۳۰٪)، <b>بدهیِ بالا</b> (۷۵٪ دارایی‌ها به بالا)، <b>سودِ بدونِ فروش</b> (سودِ ۳س رشد کرده ولی فروشِ ۳س افت کرده — رشد از کُنترلِ هزینه است)، <b>افتِ میان‌دورهٔ اخیر</b> (سودِ آخرین میان‌دوره ۲۵٪ به پایین‌تر از همان فصلِ سالِ قبل) و <b>ROEِ ضعیف</b> (زیرِ ۸٪).</p>
       <p><b>برچسبِ ریسکِ صنعت:</b> در مقایسهٔ هم‌گروهی‌ها، برای گروه‌هایی با ریسکِ ساختاریِ شناخته‌شده (قطعِ گازِ زمستانیِ پتروشیمی و پالایشی‌ها، برقِ صناعتی و نرخِ انرژیِ فولاد و سیمان، قیمت‌گذاریِ دستوریِ دارو و خودرو و بانک و مخابرات، نهاده‌های وارداتیِ غذایی و قند، نرخِ جهانیِ کشتیرانی و...) برچسبِ کیفی می‌چسبد — تحلیلی است، عددی نیست، و برای گروه‌های بی‌برچسب هیچ ساخته نمی‌شود.</p>
       <p><b>مقایسهٔ هم‌گروهی‌ها:</b> روی نامِ هر نماد یا دکمهٔ «هم‌گروهی‌ها» بزن تا همهٔ اعضایِ گروهش کنارِ هم بیایند — بر پایهٔ امتیازِ بنیادی، با P/E و EPS و فروشِ هر سهم و حاشیهٔ سود و بازدهیِ ۵ و ۱۰ ساله و موقعیتِ ۵۲ هفته و میانهٔ P/E گروه؛ نمونهٔ آمادهٔ بالای جدول: دفرا، کاسپین و دعبید.</p>
@@ -7589,10 +7647,11 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
      با فیلترِ بازه (bnrPerSel) — به‌جای ۱۲ ستونِ عددی، جدولی جمع‌وجور
      نسخهٔ ۱۱۲: پیوندها یکدست با آیکون شدند (📈 بورس · 📄 کدال · 🌐 زروان · 📱 مفید) و «دیده‌بان ★» — که لینکش
      با «مفید» یکی بود — از همهٔ بخش‌ها حذف شد؛ بدونِ اسکرولِ افقی زیرِ چشم */
-  var COLS = [['نماد',0],['آخرین قیمت',3],['بازدهی','per'],['لینک‌ها',null],['P/E',17],['EPS',18],['حجم روز',19]];
+  var COLS = [['ردیف',null],['نماد',0],['آخرین قیمت',3],['بازدهی','per'],['برد',null],['لینک‌ها',null],['P/E',17],['EPS',18],['حجم روز',19]];
   function syncSortSel() {                          /* نسخهٔ ۹۸: همهٔ بازه‌ها یک گزینهٔ مرتب‌سازی دارند — «بازدهیِ بازهٔ انتخابی» */
     var v;
     if (view.sortCol === 'fav') v = 'fav';
+    else if (view.sortCol === 'wins') v = 'wins';
     else if (view.sortCol === 5 || view.sortCol >= 100) v = 'per';
     else v = String(view.sortCol);
     E('bnrSortSel').value = v;
@@ -7608,6 +7667,7 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
       else if (cd[1] === 17) th.innerHTML = 'P/E<span class="sm">قیمت به سود</span>';
       else if (cd[1] === 18) th.innerHTML = 'EPS<span class="sm">ریال</span>';
       else if (cd[1] === 19) th.innerHTML = 'حجم روز<span class="sm">میلیون سهم</span>';
+      else if (cd[0] === 'برد') th.innerHTML = 'برد در بازه‌ها<span class="sm">رتبه در ۴۰ برترِ هر بازه</span>';
       else th.textContent = cd[0];
       if (cd[1] != null) th.onclick = function () {
         var col = (cd[1] === 'per') ? perCol() : cd[1];
@@ -7665,6 +7725,24 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
         var fa = isFav(a) ? 0 : 1, fb = isFav(b) ? 0 : 1;
         if (fa !== fb) return fa - fb;
         var av = dispVal(a, perCol()), bv = dispVal(b, perCol());   /* نسخهٔ ۹۸: مبنا = بازهٔ انتخابی */
+        if (av == null && bv == null) return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;
+        if (av == null) return 1; if (bv == null) return -1;
+        return bv - av;
+      });
+      return out;
+    }
+    /* ── نسخهٔ ۱۲۱ — ترتیبِ «بیشترین برد»: تعدادِ بازه‌هایی که نماد جزو ۴۰ برترِ آن بازه بوده؛
+       تساوی = میانگینِ بهترِ رتبه، بعد بازدهیِ بازهٔ انتخابی، بعد نام ── */
+    if (c === 'wins') {
+      var W121 = winsBuild(); WINS = W121;
+      out.sort(function (a, b) {
+        var wa = W121.count[a[16]] || 0, wb = W121.count[b[16]] || 0;
+        if (wa !== wb) return wb - wa;
+        var ra = W121.avg[a[16]], rb = W121.avg[b[16]];
+        if (ra != null && rb != null && ra !== rb) return ra - rb;
+        if (ra == null && rb != null) return 1;
+        if (rb == null && ra != null) return -1;
+        var av = dispVal(a, perCol()), bv = dispVal(b, perCol());
         if (av == null && bv == null) return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;
         if (av == null) return 1; if (bv == null) return -1;
         return bv - av;
@@ -8420,10 +8498,66 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
   function heartBtn(r) {
     return '<button class="hf' + (isFav(r) ? ' on' : '') + '" data-ins="' + r[16] + '" title="افزودن / حذف از مورد علاقه‌ها">' + (isFav(r) ? '♥' : '♡') + '</button>';
   }
-  function rowHtml(r, pinned) {
+  /* ── نسخهٔ ۱۲۱ — برندگانِ همهٔ بازه‌ها (خواستهٔ علی): «اگر جلوِ ۴۰ نمادِ برترِ هر بازه‌ی زمانی
+     یه عددِ رنگی داشته باشه می‌فهمم این نماد در چند بازه‌ی زمانی جزو سهامِ پیشرو و برنده بوده …
+     بعد بر این اساس براشون رتبه بندی بشه» ──
+     در هر یک از ۱۰ بازهٔ اصلی (هفته، ماه، ۳ و ۶ ماهه، ۱ تا ۵ ساله و ۱۰ ساله) چهل نمادِ برترِ
+     بازار (فقط سهام‌هایِ دارایِ سابقهٔ همان بازه) حساب می‌شود؛ نشانِ رنگیِ کنارِ نام = تعدادِ
+     بازه‌هایی که نماد جزو چهل‌تایِ برتر بوده، ستونِ «برد در بازه‌ها» خودِ رتبه را با رنگِ همان
+     بازه نشان می‌دهد و مرتب‌سازیِ «بیشترین برد» بر اساسِ همین تعداد رتبه‌بندی می‌کند. */
+  var WINPER = [[0,'هفته'],[1,'ماه'],[2,'۳ ماهه'],[3,'۶ ماهه'],[4,'۱ ساله'],[5,'۲ ساله'],[6,'۳ ساله'],[7,'۴ ساله'],[8,'۵ ساله'],[13,'۱۰ ساله']];
+  var WIN40 = 40, WINS = null;
+  function winsBuild() {
+    var rank = [], count = {}, sum = {}, n = {};
+    for (var i = 0; i < WINPER.length; i++) {
+      var p = WINPER[i][0], arr = [];
+      for (var k = 0; k < DATA.rows.length; k++) {
+        var r = DATA.rows[k];
+        if (r[15] !== 0) continue;                    /* فقط سهام‌ها — طلا و دلار پایهٔ مقایسه‌اند، نه رقیب */
+        var rr = r._rets ? r._rets : r[6];
+        if (!rr) continue;
+        var v = rr[p];
+        if (v == null) continue;                      /* سابقهٔ کافی برای این بازه ندارد */
+        arr.push([v, r[16]]);
+      }
+      arr.sort(function (a, b) { return b[0] - a[0]; });
+      var m = {};
+      for (var t = 0; t < arr.length && t < WIN40; t++) {
+        m[arr[t][1]] = t + 1;
+        count[arr[t][1]] = (count[arr[t][1]] || 0) + 1;
+        sum[arr[t][1]] = (sum[arr[t][1]] || 0) + t + 1;
+        n[arr[t][1]] = (n[arr[t][1]] || 0) + 1;
+      }
+      rank.push(m);
+    }
+    var avg = {};
+    for (var ins in sum) avg[ins] = sum[ins] / n[ins];
+    return { rank: rank, count: count, avg: avg };
+  }
+  function winsTier(c) { return c >= 7 ? 't3' : c >= 4 ? 't2' : c >= 2 ? 't1' : 't0'; }
+  function winsTitle(ins) {
+    if (!WINS) return '';
+    var c = WINS.count[ins] || 0, ps = [];
+    for (var i = 0; i < WINPER.length; i++) if (WINS.rank[i][ins]) ps.push(WINPER[i][1] + ' ' + faN(WINS.rank[i][ins]));
+    return c ? 'این نماد در ' + faN(c) + ' بازه جزو ۴۰ نمادِ برترِ بازار بوده: ' + ps.join(' · ')
+             : 'در هیچ‌یک از ۱۰ بازهٔ اصلی جزو ۴۰ نمادِ برتر نیست';
+  }
+  function winsCell(r) {
+    if (r[15] !== 0 || !WINS) return '<i class="wp no">—</i>';
+    var c = WINS.count[r[16]] || 0;
+    if (!c) return '<i class="wp no" title="در هیچ‌یک از ۱۰ بازهٔ اصلی جزو ۴۰ نمادِ برتر نیست">—</i>';
+    var s = '';
+    for (var i = 0; i < WINPER.length; i++) {
+      var rk = WINS.rank[i][r[16]];
+      s += rk ? '<i class="wp w' + i + '" title="رتبهٔ ' + faN(rk) + ' از ۴۰ در بازهٔ ' + WINPER[i][1] + '">' + faN(rk) + '</i>'
+              : '<i class="wp no" title="در ۴۰ برترِ بازهٔ ' + WINPER[i][1] + ' نیست">·</i>';
+    }
+    return s;
+  }
+  function rowHtml(r, pinned, rn) {
     var price = r._price != null ? r._price : r[3];
     var daily = r._daily != null ? r._daily : r[5];
-    var h = '<tr data-ins="' + r[16] + '"' + (pinned ? ' class="xrow"' : '') + '><td class="sym">';
+    var h = '<tr data-ins="' + r[16] + '"' + (pinned ? ' class="xrow"' : '') + '><td class="rn">' + (rn ? faN(rn) : '') + '</td><td class="sym">';
     if (r[15] === 0) {
       h += heartBtn(r);                               /* نسخهٔ ۱۱۲: قلبِ یکدستِ همهٔ بخش‌ها */
       h += wlBtn(r);                                  /* نسخهٔ ۱۱۰: واچ‌لیست‌های چندگانه — مارک کردن در دسته‌های خودت */
@@ -8431,6 +8565,8 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
       h += '<span class="xtag" title="برای مقایسه با نمادها — همان کارت‌های طلا و دلارِ «بازار در یک نگاه»">طلا و ارز</span>';
     }
     h += r[0];
+    /* نسخهٔ ۱۲۱ — نشانِ «برد»: تعدادِ بازه‌هایی که نماد جزو ۴۰ نمادِ برترِ آن بازه بوده */
+    if (WINS && r[15] === 0) { var wc121 = WINS.count[r[16]] || 0; if (wc121 > 0) h += '<b class="wb ' + winsTier(wc121) + '" title="' + winsTitle(r[16]) + '">' + faN(wc121) + '</b>'; }
     if (r[10]) h += '<span class="tag" title="نماد تحت نظارت/شواهد">نظارت</span>';
     /* نسخهٔ ۱۰۵: نشان‌ها بعد از نامِ کامل می‌آیند تا روی نام ننشینند */
     h += '<span class="nm">' + r[2] + '</span>';
@@ -8451,6 +8587,8 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
         h += '<td class="' + heat(v) + '">' + pct(v) + '</td>';
       }
     }
+    /* نسخهٔ ۱۲۱ — ستونِ «برد در بازه‌ها»: رتبهٔ نماد در ۴۰ برترِ هر بازه، با رنگِ همان بازه */
+    h += '<td class="wins">' + winsCell(r) + '</td>';
     /* نسخهٔ ۱۱۰: ستونِ «لینک‌ها» به بعد از ستونِ «تغییر روز» منتقل شد (خواستهٔ علی) */
     h += '<td class="lnk">' + linksHtml(r) + '</td>';
     h += '<td class="fnd">' + ((r._pe != null ? r._pe : r[12]) != null ? num(r._pe != null ? r._pe : r[12], 1) : '—') + '</td>';
@@ -8467,14 +8605,15 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
   function render() {
     if (!DATA) return;
     var rows = rowsFor(), html = '', i;
+    WINS = winsBuild();   /* نسخهٔ ۱۲۱: رتبه‌های ۴۰ برترِ هر بازه برای نشانِ «برد» و ستونِ رنگی */
     for (i = 0; i < DATA.rows.length; i++) if (DATA.rows[i][15] === 1) html += rowHtml(DATA.rows[i], true);
     var stockHtml = '';
     /* نسخهٔ ۱۱۸: برای روانیِ تعویضِ تب و اسکرول، جدول اول ۲۲۰ ردیفِ اول را می‌سازد؛ بقیه با «نمایشِ همه» */
     var capHist118 = (view && view.all) ? rows.length : Math.min(rows.length, 220);
-    for (i = 0; i < capHist118; i++) stockHtml += rowHtml(rows[i], false);
-    if (capHist118 < rows.length) stockHtml += '<tr class="showall-row"><td colspan="7"><button id="bnrShowAll" class="bnr-btn" type="button">نمایشِ همهٔ ' + faN(rows.length) + ' نماد</button></td></tr>';
+    for (i = 0; i < capHist118; i++) stockHtml += rowHtml(rows[i], false, i + 1);   /* نسخهٔ ۱۲۱: شمارهٔ ردیف */
+    if (capHist118 < rows.length) stockHtml += '<tr class="showall-row"><td colspan="9"><button id="bnrShowAll" class="bnr-btn" type="button">نمایشِ همهٔ ' + faN(rows.length) + ' نماد</button></td></tr>';
     if (!stockHtml && (view.q || view.sec >= 0)) {
-      stockHtml = '<tr><td colspan="7" style="padding:18px;color:var(--muted)">موردی مطابق فیلترها یافت نشد</td></tr>';
+      stockHtml = '<tr><td colspan="9" style="padding:18px;color:var(--muted)">موردی مطابق فیلترها یافت نشد</td></tr>';
     }
     E('bnrTb').innerHTML = html + stockHtml;
     indexRows();
@@ -8566,24 +8705,24 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
     for (var i = 0; i < DATA.rows.length; i++) {
       var r = DATA.rows[i], tr = rowEl[r[16]], old = LIVESNAP[r[16]];
       if (!tr || !old) continue;
-      var c = tr.cells; if (!c || c.length < 7) continue;
+      var c = tr.cells; if (!c || c.length < 9) continue;   /* نسخهٔ ۱۲۱: دو ستونِ تازه (ردیف، برد) */
       var np = r._price != null ? r._price : r[3];
       var nd = r._daily != null ? r._daily : r[5];
       var npe = r._pe != null ? r._pe : r[12];
       var ne = r._eps != null ? r._eps : r[13];
       var nv = r._vol != null ? r._vol : r[14];
-      if (old[0] !== np) c[1].textContent = num(np, 0);
+      if (old[0] !== np) c[2].textContent = num(np, 0);
       if (old[1] !== nd || old[5] !== r._rets) {
-        if (view.per < 0) { c[2].className = cls(nd); c[2].textContent = pct(nd); }
+        if (view.per < 0) { c[3].className = cls(nd); c[3].textContent = pct(nd); }
         else {
           var v = retVal(r, view.per);
-          if (v == null) { c[2].className = 'zz'; c[2].textContent = '—'; }
-          else { c[2].className = heat(v); c[2].textContent = pct(v); }
+          if (v == null) { c[3].className = 'zz'; c[3].textContent = '—'; }
+          else { c[3].className = heat(v); c[3].textContent = pct(v); }
         }
       }
-      if (old[2] !== npe) c[4].textContent = npe != null ? num(npe, 1) : '—';
-      if (old[3] !== ne) c[5].textContent = ne != null ? num(ne, 0) : '—';
-      if (old[4] !== nv) c[6].textContent = nv != null ? num(Math.round(nv / 1e5) / 10, 1) : '—';
+      if (old[2] !== npe) c[6].textContent = npe != null ? num(npe, 1) : '—';
+      if (old[3] !== ne) c[7].textContent = ne != null ? num(ne, 0) : '—';
+      if (old[4] !== nv) c[8].textContent = nv != null ? num(Math.round(nv / 1e5) / 10, 1) : '—';
       n++;
     }
     return n > 0;
@@ -8744,7 +8883,7 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
     var sel = E('bnrSecSel');
     DATA.sectors.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s; sel.appendChild(o); });
     var ss = E('bnrSortSel');
-    var opts = [[0,'نماد'],['fav','مورد علاقه‌ها اول (لیستِ خودت)'],[3,'آخرین قیمت'],['per','بازدهیِ بازهٔ انتخابی'],[17,'P/E (کمترین/بیشترین)'],[18,'EPS'],[19,'حجم روز']];
+    var opts = [[0,'نماد'],['fav','مورد علاقه‌ها اول (لیستِ خودت)'],[3,'آخرین قیمت'],['per','بازدهیِ بازهٔ انتخابی'],['wins','بیشترین برد — برنده در چند بازه'],[17,'P/E (کمترین/بیشترین)'],[18,'EPS'],[19,'حجم روز']];
     opts.forEach(function (o) { var op = document.createElement('option'); op.value = String(o[0]); op.textContent = 'مرتب‌سازی: ' + o[1]; ss.appendChild(op); });
     /* نسخهٔ ۹۹ — فیلترِ بازه: همهٔ بازه‌ها (از تغییر روز تا ۲۰ ساله) در یک ستون؛ بازهٔ انتخابی «مبنای» مرتب‌سازی هم می‌شود */
     var ps = E('bnrPerSel');
@@ -8773,6 +8912,7 @@ button.nb-btn.has{border-color:hsl(185 60% 48%);color:hsl(185 75% 28%);backgroun
       var v = ss.value;
       if (v === 'fav') { view.sortCol = 'fav'; view.sortDir = 1; }
       else if (v === 'per') { view.sortCol = perCol(); view.sortDir = -1; }
+      else if (v === 'wins') { view.sortCol = 'wins'; view.sortDir = -1; }   /* نسخهٔ ۱۲۱: بیشترین برد */
       else { view.sortCol = +v; view.sortDir = (view.sortCol === 0 ? 1 : -1); }
       render();
     };
